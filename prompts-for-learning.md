@@ -37,3 +37,7 @@ Every prompt that changed this app, word for word. (Spoken prompts are transcrib
 > Just read this https://github.com/navgurukul/ella_mobile/tree/main/design_src
 
 > Yes copy everything which is in design to our repo
+
+## 2026-12-16: Today → section → path → question
+
+> When I click on today, it goes on main page. Then I continue, it directly opens the question, but when I go back, it shows the quest kind of path. So I am wondering if after clicking on, for example, there are 2-3 cards where it shows aptitude, DSA, DSA concept, DSA coding, like cards kind of setup. And when I enter, then it shows the progress, the quest path. And once I start on click on the section, it shows the question. So I think it's somewhere it's broken, like the flow needs to be improved.

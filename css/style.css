@@ -152,3 +152,6 @@ code { background: var(--bg); padding: 1px 5px; border-radius: 5px; font-size: .
 .avatar-pick button.chosen { border-color: var(--accent); background: var(--lilac); }
 .avatar-pick img { width: 56px; height: 56px; object-fit: contain; display: block; margin: 0 auto 4px; }
 @media (prefers-reduced-motion: reduce) { .chest:not(.opened) .closed { animation: none; } .chest img { transition: none; } }
+.track-foot { display: flex; justify-content: space-between; align-items: center; }
+.chev { font-size: 1.8rem; line-height: 1; color: var(--accent); font-weight: 700; }
+a.card.track:active { transform: scale(.99); }

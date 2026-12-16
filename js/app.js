@@ -57,18 +57,16 @@ function home() {
   const st = E.streak(p);
   const cards = Object.keys(TRACKS).map(track => {
     const lvl = E.unlockedLevel(state.questions, p, track);
-    const status = E.levelStatus(state.questions, p, track)[lvl];
-    const next = E.nextQuestion(state.questions, p, track);
+    const path = E.lessonPath(state.questions, p, track);
+    const lessonsDone = path.filter(l => l.state === 'done').length;
+    const cur = E.currentLesson(state.questions, p, track);
     return `
-      <article class="card track">
-        <a class="track-link" href="#/path/${track}">
-          <div class="track-head"><h2>${TRACKS[track]}</h2><span class="pill">Level ${lvl} · ${LEVELS[lvl]}</span></div>
-          <p class="muted">${TRACK_BLURB[track]}</p>
-          <div class="bar"><span style="width:${status.total ? 100 * status.solved / status.total : 0}%"></span></div>
-          <p class="muted">${status.solved} of ${status.total} solved at this level · <span class="link-text">See your path →</span></p>
-        </a>
-        ${(() => { const cur = E.currentLesson(state.questions, p, track); return cur ? `<a class="button primary block" href="#/lesson/${track}/${cur.key}">${cur.solved ? 'Continue' : 'Start'} lesson ${cur.number}</a>` : next ? `<a class="button ghost block" href="#/path/${track}">Practise again</a>` : '<p class="muted">No questions yet</p>'; })()}
-      </article>`;
+      <a class="card track" href="#/path/${track}" aria-label="${TRACKS[track]}: open the path">
+        <div class="track-head"><h2>${TRACKS[track]}</h2><span class="pill">Level ${lvl} · ${LEVELS[lvl]}</span></div>
+        <p class="muted">${TRACK_BLURB[track]}</p>
+        <div class="bar"><span style="width:${path.length ? 100 * lessonsDone / path.length : 0}%"></span></div>
+        <div class="track-foot"><span class="muted">${lessonsDone} of ${path.length} lessons done${cur ? ` · next: lesson ${cur.number}` : ''}</span><span class="chev" aria-hidden="true">›</span></div>
+      </a>`;
   }).join('');
   view().innerHTML = `
     <section class="hero">
