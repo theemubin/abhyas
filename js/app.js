@@ -1,4 +1,5 @@
-import { parseQuestions, merge, toRow, normalise, COLUMNS, TRACKS, TRACK_BLURB, LEVELS } from './content.js';
+import { parseQuestions, merge, toRow, normalise, COLUMNS, TRACKS, TRACK_BLURB } from './content.js';
+import { levelNums, levelName, levelLabel, levelDays, PHASE_FOR_SKILL } from './tracks.js';
 import * as E from './engine.js';
 import * as S from './store.js';
 import { toCSV, parseCSV } from './csv.js';
@@ -12,6 +13,12 @@ const view = () => $('#view');
 const AVATARS = { 'purple-pebble': 'Purple Pebble', 'orange-capsule': 'Orange Capsule', 'blue-gem': 'Blue Gem', 'pink-capsule': 'Pink Capsule', 'green-orb': 'Green Orb', 'teal-arch': 'Teal Arch' };
 const avatar = () => { const a = S.load('da.avatar', 'purple-pebble'); return AVATARS[a] ? a : 'purple-pebble'; };
 const shellIcon = '<img src="assets/rewards/shell.svg" alt="" width="26" height="26">';
+// The first line of a question is prose; anything after it is code or a
+// sample pattern, shown in a code block.
+const questionHtml = text => {
+  const i = text.indexOf('\n');
+  return i < 0 ? `<p class="question">${esc(text)}</p>` : `<p class="question">${esc(text.slice(0, i))}</p><pre class="snippet">${esc(text.slice(i + 1))}</pre>`;
+};
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
 const state = { questions: [], progress: S.loadProgress(), user: null, admin: false, current: null };
@@ -62,7 +69,7 @@ function home() {
     const cur = E.currentLesson(state.questions, p, track);
     return `
       <a class="card track" href="#/path/${track}" aria-label="${TRACKS[track]}: open the path">
-        <div class="track-head"><h2>${TRACKS[track]}</h2><span class="pill">Level ${lvl} · ${LEVELS[lvl]}</span></div>
+        <div class="track-head"><h2>${TRACKS[track]}</h2><span class="pill">${esc(levelLabel(track, lvl))}</span></div>
         <p class="muted">${TRACK_BLURB[track]}</p>
         <div class="bar"><span style="width:${path.length ? 100 * lessonsDone / path.length : 0}%"></span></div>
         <div class="track-foot"><span class="muted">${lessonsDone} of ${path.length} lessons done${cur ? ` · next: lesson ${cur.number}` : ''}</span><span class="chev" aria-hidden="true">›</span></div>
@@ -96,12 +103,12 @@ function pathScreen(track) {
   const status = E.levelStatus(state.questions, state.progress, track);
   const done = nodes.filter(n => n.state === 'done').length;
   let html = '', i = 0;
-  for (const level of [1, 2, 3, 4]) {
+  for (const level of levelNums(track)) {
     const items = nodes.filter(n => n.level === level);
     if (!items.length) continue;
     const locked = level > max;
     html += `<div class="stage ${locked ? 'locked' : ''} ${status[level].done ? 'cleared' : ''}">
-      <div class="stage-head"><img class="stage-badge" src="assets/badges/level-${level}.webp" alt="Level ${level} badge"><div><b>${LEVELS[level]}</b><br><span class="muted">${locked ? `Finish ${LEVELS[level - 1]} to unlock` : `${items.filter(n => n.state === 'done').length} of ${items.length} lessons done${status[level].done ? ' · cleared' : ''}`}</span></div></div>
+      <div class="stage-head">${track === 'aptitude' ? `<img class="stage-badge" src="assets/badges/level-${level}.webp" alt="Level ${level} badge">` : `<span class="stage-num">${level}</span>`}<div><b>${esc(levelName(track, level))}</b>${levelDays(track, level) ? ` <span class="days">${levelDays(track, level)}</span>` : ''}<br><span class="muted">${locked ? `Finish ${esc(levelName(track, level - 1))} to unlock` : `${items.filter(n => n.state === 'done').length} of ${items.length} lessons done${status[level].done ? ' · cleared' : ''}`}</span></div></div>
       <ol class="trail">${items.map(n => {
         const offset = [0, 1, 2, 1, 0, -1, -2, -1][i++ % 8];
         const label = n.state === 'done' ? STAR : n.state === 'locked' ? LOCK : String(n.number);
@@ -150,7 +157,7 @@ function lessonHead() {
   return `
     <div class="q-head">
       <a href="#/path/${s.track}" class="back">← Path</a>
-      <span class="pill">Lesson ${s.number} · ${LEVELS[s.level]}${s.review ? ' · practice' : ''}</span>
+      <span class="pill">Lesson ${s.number} · ${esc(levelName(s.track, s.level))}${s.review ? ' · practice' : ''}</span>
     </div>
     <div class="q-progress"><span>${TRACKS[s.track]}</span><span>${doneCount} of ${s.total}</span></div>
     <div class="bar lesson"><span style="width:${s.total ? 100 * doneCount / s.total : 0}%"></span></div>`;
@@ -167,7 +174,7 @@ function renderStep() {
   if (q.type === 'mcq') {
     view().innerHTML = `${head}
       <article class="card">
-        <p class="question">${esc(q.question)}</p>
+        ${questionHtml(q.question)}
         <div class="options">${q.options.map((o, i) => `<button class="option" data-letter="${String.fromCharCode(65 + i)}"><b>${String.fromCharCode(65 + i)}</b> ${esc(o)}</button>`).join('')}</div>
         <div id="feedback"></div>
       </article>`;
@@ -175,7 +182,7 @@ function renderStep() {
   } else {
     view().innerHTML = `${head}
       <article class="card">
-        <p class="question">${esc(q.question)}</p>
+        ${questionHtml(q.question)}
         <p class="muted">Write JavaScript. Your function is checked against ${q.tests.length} test cases on your device.</p>
         <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off">${esc(S.load('da.draft.' + q.id, q.starterCode))}</textarea>
         <div class="row"><button id="run" class="primary">Run tests</button><button id="hint" class="ghost">Hint</button><button id="skip" class="ghost">Skip for now</button></div>
@@ -255,7 +262,9 @@ async function answerCode() {
   let html = res.error ? `<p class="bad">${esc(res.error)}</p>` :
     `<p class="${all ? 'ok' : 'bad'}">${passed} of ${cur.q.tests.length} tests passed.</p>
      <ul class="tests">${res.results.map(r => `<li class="${r.pass ? 'ok' : 'bad'}">${r.pass ? 'Pass' : 'Fail'}: ${esc(cur.q.functionName)}(${esc(r.args.map(a => JSON.stringify(a)).join(', '))})
-       ${r.pass ? '' : `<br><span class="muted">expected ${esc(JSON.stringify(r.expected))}, got ${r.error ? 'error: ' + esc(r.error) : esc(JSON.stringify(r.got))}</span>`}</li>`).join('')}</ul>`;
+       ${r.pass ? '' : r.error ? `<br><span class="muted">error: ${esc(r.error)}</span>` : 'output' in r
+         ? `<div class="cmp"><div><span class="muted">expected</span><pre>${esc(r.output)}</pre></div><div><span class="muted">you printed</span><pre>${esc(r.printed || '(nothing)')}</pre></div></div>`
+         : `<br><span class="muted">expected ${esc(JSON.stringify(r.expected))}, got ${esc(JSON.stringify(r.got))}</span>`}</li>`).join('')}</ul>`;
   if (res.logs?.length) html += `<pre class="logs">${esc(res.logs.join('\n'))}</pre>`;
   if (all && !cur.done) {
     cur.done = true;
@@ -281,10 +290,10 @@ function lessonComplete() {
     <section class="complete">
       <div class="chest" id="chest"><img class="closed" src="assets/rewards/chest-daily-closed.svg" alt=""><img class="open" src="assets/rewards/chest-daily-open.svg" alt=""></div>
       <h1>${s.review ? 'Practice done' : 'Lesson complete'}</h1>
-      <p class="muted">${TRACKS[s.track]} · Lesson ${s.number} · ${LEVELS[s.level]}</p>
+      <p class="muted">${TRACKS[s.track]} · Lesson ${s.number} · ${esc(levelLabel(s.track, s.level))}</p>
       ${earned ? `<p class="reward">+${earned} <img src="assets/rewards/shell.svg" alt="shells"> shells</p>` : ''}
       ${badge ? `<div class="new-badge"><img src="assets/badges/streak-${badge}.webp" alt=""><h3>New badge: ${badge}-day streak</h3><p class="muted">${badge} days in a row. Keep it glowing.</p></div>` : ''}
-      ${s.levelUp ? `<img class="stage-badge" style="width:96px;height:96px" src="assets/badges/level-${s.levelUp}.webp" alt=""><p class="levelup">${LEVELS[s.levelUp - 1]} cleared. ${LEVELS[s.levelUp]} unlocked.</p>` : ''}
+      ${s.levelUp ? `${s.track === 'aptitude' ? `<img class="stage-badge" style="width:96px;height:96px" src="assets/badges/level-${s.levelUp}.webp" alt="">` : ''}<p class="levelup">${esc(levelName(s.track, s.levelUp - 1))} cleared. ${esc(levelLabel(s.track, s.levelUp))} unlocked.</p>` : ''}
       <div class="stats card">
         <div><b>${sum.accuracy}%</b><span>first-try accuracy</span></div>
         <div><b>${sum.avgTimeSec}s</b><span>average time</span></div>
@@ -317,9 +326,9 @@ function progressScreen() {
           <div><b>${s.accuracy}%</b><span>first-try accuracy</span></div>
           <div><b>${s.avgTimeSec}s</b><span>average time</span></div>
         </div>
-        ${[1, 2, 3, 4].map(l => `
+        ${levelNums(track).map(l => `
           <div class="level-row ${l > max ? 'locked' : ''}">
-            <span>Level ${l} · ${LEVELS[l]}</span>
+            <span>${esc(levelLabel(track, l))}</span>
             <span>${l > max ? 'Locked' : `${status[l].solved}/${status[l].total}${status[l].done ? ' · done' : ''}`}</span>
           </div>`).join('')}
         ${Object.keys(topics).length ? `<h3>By topic</h3>${Object.entries(topics).map(([t, v]) => `<div class="level-row"><span>${esc(t)}</span><span>${v.ok}/${v.n} correct</span></div>`).join('')}` : ''}
@@ -465,7 +474,7 @@ async function adminScreen() {
     view().innerHTML = `<article class="card"><h2>Admin</h2><p class="muted">Only admins can open this page. An admin is added in the Firebase console (see docs/SETUP.md).</p></article>`;
     return;
   }
-  const counts = Object.keys(TRACKS).map(t => `${TRACKS[t]}: ${[1, 2, 3, 4].map(l => `L${l} ${state.questions.filter(q => q.track === t && q.level === l).length}`).join(', ')}`).join('<br>');
+  const counts = Object.keys(TRACKS).map(t => `${TRACKS[t]}: ${levelNums(t).map(l => `${l}: ${state.questions.filter(q => q.track === t && q.level === l).length}`).join(', ')}`).join('<br>');
   view().innerHTML = `
     <article class="card">
       <h2>Questions</h2>
@@ -525,7 +534,7 @@ function settingsScreen() {
       ${leetcodeAvailable() ? `<form id="lc" class="row"><input name="h" placeholder="LeetCode username" required><button class="primary">Check</button></form>` : ''}
       <p id="ext-result"></p>
       <h3>Or skip ahead yourself</h3>
-      ${Object.keys(TRACKS).map(t => { const cur = E.unlockedLevel(state.questions, p, t); return `<div class="level-row"><span>${TRACKS[t]}</span><select data-track="${t}">${[1, 2, 3, 4].map(l => `<option value="${l}" ${cur === l ? 'selected' : ''} ${l < cur ? 'disabled' : ''}>Level ${l} · ${LEVELS[l]}</option>`).join('')}</select></div>`; }).join('')}
+      ${Object.keys(TRACKS).map(t => { const cur = E.unlockedLevel(state.questions, p, t); return `<div class="level-row"><span>${TRACKS[t]}</span><select data-track="${t}">${levelNums(t).map(l => `<option value="${l}" ${cur === l ? 'selected' : ''} ${l < cur ? 'disabled' : ''}>${esc(levelLabel(t, l))}</option>`).join('')}</select></div>`; }).join('')}
     </article>
     <article class="card">
       <h2>Back up your progress</h2>
@@ -535,10 +544,11 @@ function settingsScreen() {
     <p class="muted center">Free, no ads, works offline. <a href="privacy.html">Privacy</a></p>`;
   const setStart = (track, level, detail) => {
     const cur = E.unlockedLevel(state.questions, state.progress, track);
-    const tracks = track === 'dsa' ? ['dsa', 'code'] : [track];
-    for (const t of tracks) if (level > E.unlockedLevel(state.questions, state.progress, t)) state.progress.startLevel[t] = level;
+    const phase = PHASE_FOR_SKILL[level] || 1;
+    for (const t of ['dsa', 'code']) if (phase > E.unlockedLevel(state.questions, state.progress, t)) state.progress.startLevel[t] = phase;
     persist();
-    $('#ext-result').innerHTML = `<span class="ok">${esc(detail)} → DSA Concepts and DSA Coding from level ${Math.max(level, cur)}.</span>`;
+    const now = E.unlockedLevel(state.questions, state.progress, 'dsa');
+    $('#ext-result').innerHTML = `<span class="ok">${esc(detail)} → both DSA sections open from ${esc(levelLabel('dsa', now))}.</span>`;
   };
   $('#cf').addEventListener('submit', async e => {
     e.preventDefault(); $('#ext-result').textContent = 'Checking…';

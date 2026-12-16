@@ -10,6 +10,8 @@
 // Streak: a day counts when at least one question was answered correctly.
 // There is a daily goal (3 by default) but no daily limit.
 
+import { levelNums } from './tracks.js';
+
 export const DAILY_GOAL = 3;
 
 export function emptyProgress() {
@@ -29,7 +31,7 @@ function byOrder(a, b) {
 
 export function levelStatus(questions, progress, track) {
   const out = {};
-  for (const level of [1, 2, 3, 4]) {
+  for (const level of levelNums(track)) {
     const qs = questions.filter(q => q.track === track && q.level === level);
     const solved = qs.filter(q => progress.solved[q.id]).length;
     out[level] = { total: qs.length, solved, done: qs.length > 0 && solved === qs.length };
@@ -42,7 +44,8 @@ export function levelStatus(questions, progress, track) {
 export function unlockedLevel(questions, progress, track) {
   const status = levelStatus(questions, progress, track);
   let level = Math.max(1, progress.unlocked?.[track] || 1, progress.startLevel?.[track] || 1);
-  while (level < 4 && (status[level].done || status[level].total === 0)) level++;
+  const top = levelNums(track).at(-1);
+  while (level < top && (status[level].done || status[level].total === 0)) level++;
   return level;
 }
 
@@ -73,7 +76,7 @@ export const LESSON_SIZE = 5;
 
 export function lessons(questions, track) {
   const out = [];
-  for (const level of [1, 2, 3, 4]) {
+  for (const level of levelNums(track)) {
     const qs = questions.filter(q => q.track === track && q.level === level).sort(byOrder);
     for (let i = 0; i < qs.length; i += LESSON_SIZE) {
       const n = i / LESSON_SIZE + 1;

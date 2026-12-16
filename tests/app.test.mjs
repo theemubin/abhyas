@@ -6,6 +6,9 @@ import { parseQuestions, toRow, COLUMNS } from '../js/content.js';
 import { parseCSV, toCSV } from '../js/csv.js';
 import * as E from '../js/engine.js';
 import solutions from './reference-solutions.mjs';
+import { levelNums, DSA_PHASES } from '../js/tracks.js';
+import { checkTest } from '../js/judge.js';
+import { concepts, coding } from '../tools/dsa-content.mjs';
 
 const text = readFileSync(new URL('../content/questions.csv', import.meta.url), 'utf8');
 const { questions, errors } = parseQuestions(text);
@@ -15,8 +18,8 @@ test('question file has no errors', () => {
   assert.ok(questions.length >= 40);
 });
 
-test('every track has questions at all four levels', () => {
-  for (const track of ['aptitude', 'dsa', 'code']) for (const level of [1, 2, 3, 4]) {
+test('every section has questions at every level or phase', () => {
+  for (const track of ['aptitude', 'dsa', 'code']) for (const level of levelNums(track)) {
     assert.ok(questions.some(q => q.track === track && q.level === level), `${track} level ${level}`);
   }
 });
@@ -25,7 +28,11 @@ test('every code question passes with its reference solution', () => {
   for (const q of questions.filter(q => q.type === 'code')) {
     const fn = solutions[q.functionName];
     assert.ok(fn, `add a reference solution for ${q.functionName}`);
-    for (const t of q.tests) assert.deepEqual(fn(...structuredClone(t.args)), t.expected, `${q.functionName}(${JSON.stringify(t.args)})`);
+    for (const t of q.tests) {
+      const logs = [];
+      const got = fn(...structuredClone(t.args), line => logs.push(String(line)));
+      assert.ok(checkTest(t, got, logs).pass, `${q.functionName}(${JSON.stringify(t.args)})`);
+    }
   }
 });
 
@@ -159,4 +166,17 @@ test('streak badges and shells', () => {
   const lesson = E.lessonPath(questions, p, 'aptitude')[0];
   for (const x of lesson.questions) p = E.recordAttempt(questions, p, x, { correct: true, timeMs: 1 }).progress;
   assert.equal(E.shells(questions, p), Object.keys(p.solved).length + E.SHELLS_PER_LESSON);
+});
+
+test('DSA follows the roadmap: 10 phases, and the question file matches tools/dsa-content.mjs', () => {
+  assert.equal(Object.keys(DSA_PHASES).length, 10);
+  assert.equal(DSA_PHASES[6].name, 'Linked Lists & Recursion');
+  const ids = new Set(questions.map(q => q.id));
+  for (const c of [...concepts, ...coding]) assert.ok(ids.has(String(c.id)), `run npm run build:dsa (missing ${c.id})`);
+  for (const c of concepts) assert.equal(questions.find(q => q.id === String(c.id)).level, c.phase);
+});
+
+test('printed-output tests ignore spaces at line ends', () => {
+  assert.ok(checkTest({ args: [], output: '  *\n ***' }, undefined, ['  *  ', ' ***']).pass);
+  assert.ok(!checkTest({ args: [], output: '*\n**' }, undefined, ['**', '*']).pass);
 });

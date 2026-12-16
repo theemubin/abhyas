@@ -41,3 +41,9 @@ Every prompt that changed this app, word for word. (Spoken prompts are transcrib
 ## 2026-12-16: Today → section → path → question
 
 > When I click on today, it goes on main page. Then I continue, it directly opens the question, but when I go back, it shows the quest kind of path. So I am wondering if after clicking on, for example, there are 2-3 cards where it shows aptitude, DSA, DSA concept, DSA coding, like cards kind of setup. And when I enter, then it shows the progress, the quest path. And once I start on click on the section, it shows the question. So I think it's somewhere it's broken, like the flow needs to be improved.
+
+## 2026-12-16: DSA follows the DSA Roadmap
+
+> here is a DSA path https://docs.google.com/document/d/1AQclUZVZ_-Gfna4N_dDq8VFsJdASBSUW-5S2QSKF_fk/edit?tab=t.0#heading=h.cyz4nnb6hj30
+
+> yeah go ahead do both

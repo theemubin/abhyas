@@ -4,7 +4,7 @@ Rules for anyone, person or AI, working in this repo. `CLAUDE.md` imports this f
 
 ## What this is
 
-Abhyas: a free, offline micro-learning app with three sections: **Aptitude** (CAT, UPSC CSAT and placement style), **DSA Concepts** (multiple choice) and **DSA Coding** (write a function, checked against test cases). Each section is a Duolingo-style path of short lessons (5 questions each, `LESSON_SIZE` in `js/engine.js`). Only the current lesson is playable; the next unlocks when it is done. In a lesson, a wrong answer sends the question to the back, so a lesson ends when every question is answered correctly. Finished lessons can be replayed as practice. Rewards: shells (1 per question solved, 5 per lesson), a daily chest on the lesson-complete screen, streak badges at 3, 7, 14, 30, 50, 100 and 365 days, and a level badge for each level. The home screen (Today) shows the streak, the last 7 days and one card per section; a card opens that section's path, and the path is the only place a lesson starts. Back from a lesson goes to the path, back from the path goes to Today. Each section has four levels: Foundation, Intermediate, Advanced, Expert. Learners solve at least one question a day to keep their streak, and can solve as many as they like. Teachers create groups and see their learners' progress. Admins bulk upload and export questions.
+Abhyas: a free, offline micro-learning app with three sections: **Aptitude** (CAT, UPSC CSAT and placement style), **DSA Concepts** (multiple choice) and **DSA Coding** (write a function, checked against test cases). Each section is a Duolingo-style path of short lessons (5 questions each, `LESSON_SIZE` in `js/engine.js`). Only the current lesson is playable; the next unlocks when it is done. In a lesson, a wrong answer sends the question to the back, so a lesson ends when every question is answered correctly. Finished lessons can be replayed as practice. Rewards: shells (1 per question solved, 5 per lesson), a daily chest on the lesson-complete screen, streak badges at 3, 7, 14, 30, 50, 100 and 365 days, and a level badge for each level. The home screen (Today) shows the streak, the last 7 days and one card per section; a card opens that section's path, and the path is the only place a lesson starts. Back from a lesson goes to the path, back from the path goes to Today. Aptitude has four levels: Foundation, Intermediate, Advanced, Expert. Both DSA sections follow NavGurukul's 45-day DSA Roadmap as 10 phases (names and days in `js/tracks.js`): Programming Fundamentals, Loops & Logic Building, Arrays & Searching, Algorithms & Complexity, Sorting, Linked Lists & Recursion (added to fill the roadmap's Day 30–34 gap), Stack, Queue, Debugging & Error Handling, Placement Preparation. Learners solve at least one question a day to keep their streak, and can solve as many as they like. Teachers create groups and see their learners' progress. Admins bulk upload and export questions.
 
 It is a static web app (PWA) on GitHub Pages. The same app goes to Play as an Android app through a Trusted Web Activity (`store/play-twa.md`).
 
@@ -14,7 +14,10 @@ It is a static web app (PWA) on GitHub Pages. The same app goes to Play as an An
 |---|---|
 | `index.html`, `css/style.css` | The page and its look |
 | `js/app.js` | Screens and routing (`#/`, `#/path/<track>`, `#/lesson/<track>/<level>-<n>`, `#/q/<track>` = continue, `#/progress`, `#/groups`, `#/teacher/<id>`, `#/admin`, `#/settings`) |
+| `js/tracks.js` | The three sections, their levels or phases, names and days |
 | `js/engine.js` | Levels, next question, streaks, stats. Pure functions, tested |
+| `js/judge.js` | Decides whether a coding test passed (return value, or printed output) |
+| `tools/dsa-content.mjs`, `tools/build-dsa.mjs` | Source of the DSA questions, and the build that writes them into `content/questions.csv` (`npm run build:dsa`) |
 | `js/content.js`, `js/csv.js` | Question format, CSV parse and export, validation |
 | `js/runner.js`, `js/runner-worker.js` | Runs learners' JavaScript against test cases in a Web Worker, with a 3 s limit |
 | `js/cloud.js`, `firestore.rules` | Firebase: sign-in, groups, attempts, admin uploads |
@@ -49,10 +52,10 @@ It is a static web app (PWA) on GitHub Pages. The same app goes to Play as an An
 
 | Column | Notes |
 |---|---|
-| `id` | Unique and permanent. Aptitude 1–99…, DSA MCQ 101…, DSA code 201… by convention |
+| `id` | Unique and permanent. Aptitude 1–99…; DSA Concepts 1000 + 100 × phase + n; DSA Coding 2000 + 100 × phase + n (a few older ids, 101–107, 112, 201–207, keep their numbers) |
 | `track` | `aptitude`, `dsa` (DSA Concepts, MCQ only) or `code` (DSA Coding, code only) |
 | `topic` | Free text, e.g. `Percentages`, `Graphs` |
-| `level` | 1 to 4 |
+| `level` | Aptitude 1 to 4; DSA sections the phase, 1 to 10 |
 | `type` | `mcq` or `code` |
 | `question` | The text. May contain new lines (quote the cell) |
 | `options` | MCQ only. Separated by `|` |
@@ -60,9 +63,13 @@ It is a static web app (PWA) on GitHub Pages. The same app goes to Play as an An
 | `explanation` | Shown after answering; for code questions, shown as the hint |
 | `function_name` | Code only. The function learners must write |
 | `starter_code` | Code only |
-| `tests` | Code only. JSON: `[{"args": [...], "expected": ...}]`, compared with `JSON.stringify` |
+| `tests` | Code only. JSON list. `{"args": [...], "expected": ...}` checks the return value (compared with `JSON.stringify`); `{"args": [...], "output": "..."}` checks what `console.log` printed, line by line, ignoring spaces at line ends (pattern printing) |
 
 Order inside a level follows `id`. A level is finished when every question in it is solved once, which unlocks the next level. Questions added later to an earlier level are served first.
+
+## Adding DSA questions
+
+Edit `tools/dsa-content.mjs`, add a reference solution for any new coding problem to `tests/reference-solutions.mjs`, then run `npm run build:dsa`. The build runs every "what does this print" snippet and refuses to write the file if the marked answer is wrong, and it fills in each coding test's expected answer from the reference solution. Admins can still upload extra questions as CSV in the app.
 
 ## Running locally
 

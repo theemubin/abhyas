@@ -2,11 +2,11 @@
 // Questions are fetched network-first so edits arrive, with the cache as
 // the fallback when offline. Bump VERSION when shell files change.
 
-const VERSION = 'v6';
+const VERSION = 'v7';
 const SHELL = [
   './', 'index.html', 'privacy.html', 'css/style.css', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png',
   'js/app.js', 'js/content.js', 'js/csv.js', 'js/engine.js', 'js/store.js', 'js/runner.js', 'js/runner-worker.js',
-  'js/cloud.js', 'js/config.js', 'js/external.js', 'content/questions.csv',
+  'js/cloud.js', 'js/config.js', 'js/external.js', 'js/tracks.js', 'js/judge.js', 'content/questions.csv',
   'assets/fonts/Baloo2-700.ttf', 'assets/fonts/Synonym-Regular.otf', 'assets/fonts/Synonym-Semibold.otf', 'assets/fonts/Synonym-Bold.otf',
   'assets/rewards/shell.svg', 'assets/rewards/chest-daily-closed.svg', 'assets/rewards/chest-daily-open.svg',
 ];

@@ -1,7 +1,7 @@
-// Reference answers for every code question. The tests check that each
-// question's test cases agree with a correct solution, so a typo in a
-// test case is caught before learners see it. Add one here for each new
-// code question.
+// Reference answers for every code question. tools/build-dsa.mjs uses them
+// to write each test's expected answer, and the tests check every question's
+// test cases against them. Add one here for each new code question.
+// Problems of kind "print" get a last argument, log, to print with.
 
 export default {
   sumArray: nums => nums.reduce((s, x) => s + x, 0),
@@ -12,4 +12,72 @@ export default {
   validParentheses: s => { const st = [], pair = { ')': '(', ']': '[', '}': '{' }; for (const c of s) { if ('([{'.includes(c)) st.push(c); else if (pair[c]) { if (st.pop() !== pair[c]) return false; } } return st.length === 0; },
   longestUniqueSubstring: s => { const last = new Map(); let left = 0, best = 0; [...s].forEach((c, i) => { if (last.has(c) && last.get(c) >= left) left = last.get(c) + 1; last.set(c, i); best = Math.max(best, i - left + 1); }); return best; },
   numberOfIslands: grid => { const g = grid.map(r => [...r]); let n = 0; const fill = (i, j) => { if (i < 0 || j < 0 || i >= g.length || j >= g[0].length || g[i][j] !== '1') return; g[i][j] = '0'; fill(i + 1, j); fill(i - 1, j); fill(i, j + 1); fill(i, j - 1); }; for (let i = 0; i < g.length; i++) for (let j = 0; j < g[0].length; j++) if (g[i][j] === '1') { n++; fill(i, j); } return n; },
+
+  // ---------- DSA roadmap ----------
+  calculator: (a, b, op) => op === '+' ? a + b : op === '-' ? a - b : op === '*' ? a * b : b === 0 ? null : a / b,
+  areaPerimeter: (l, w) => [l * w, 2 * (l + w)],
+  isLeapYear: y => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0,
+  greatestOfThree: (a, b, c) => (a >= b && a >= c ? a : b >= c ? b : c),
+  electricityBill: u => Math.min(u, 100) * 5 + Math.max(0, Math.min(u, 200) - 100) * 7 + Math.max(0, u - 200) * 10,
+  grade: m => (m >= 90 ? 'A' : m >= 75 ? 'B' : m >= 60 ? 'C' : m >= 40 ? 'D' : 'F'),
+  countDigits: n => String(n).length,
+  reverseNumber: n => Number(String(n).split('').reverse().join('')),
+  isPalindromeNumber: n => String(n) === String(n).split('').reverse().join(''),
+  isArmstrong: n => { const d = String(n).split('').map(Number); return d.reduce((s, x) => s + x ** d.length, 0) === n; },
+  isPrime: n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; },
+  isPerfect: n => { if (n < 2) return false; let s = 0; for (let d = 1; d < n; d++) if (n % d === 0) s += d; return s === n; },
+  isStrong: n => { const f = k => (k <= 1 ? 1 : k * f(k - 1)); return String(n).split('').reduce((s, x) => s + f(Number(x)), 0) === n; },
+  gcd: (a, b) => { while (b) [a, b] = [b, a % b]; return a; },
+  lcm: (a, b) => { const g = (x, y) => (y ? g(y, x % y) : x); return a * b / g(a, b); },
+  fibonacci: n => { const r = [0, 1]; while (r.length < n) r.push(r.at(-1) + r.at(-2)); return r.slice(0, n); },
+  printTriangle: (n, log) => { for (let i = 1; i <= n; i++) log('*'.repeat(i)); },
+  printNumberTriangle: (n, log) => { for (let i = 1; i <= n; i++) { let s = ''; for (let j = 1; j <= i; j++) s += j; log(s); } },
+  printCharTriangle: (n, log) => { for (let i = 1; i <= n; i++) { let s = ''; for (let j = 0; j < i; j++) s += String.fromCharCode(65 + j); log(s); } },
+  printPyramid: (n, log) => { for (let i = 1; i <= n; i++) log(' '.repeat(n - i) + '*'.repeat(2 * i - 1)); },
+  printHollowSquare: (n, log) => { for (let i = 0; i < n; i++) log(i === 0 || i === n - 1 ? '*'.repeat(n) : '*' + ' '.repeat(n - 2) + '*'); },
+  printDiamond: (n, log) => { const row = i => ' '.repeat(n - i) + '*'.repeat(2 * i - 1); for (let i = 1; i <= n; i++) log(row(i)); for (let i = n - 1; i >= 1; i--) log(row(i)); },
+  printButterfly: (n, log) => { const row = i => '*'.repeat(i) + ' '.repeat(2 * (n - i)) + '*'.repeat(i); for (let i = 1; i <= n; i++) log(row(i)); for (let i = n; i >= 1; i--) log(row(i)); },
+  findMax: nums => nums.reduce((m, x) => (x > m ? x : m)),
+  findMin: nums => nums.reduce((m, x) => (x < m ? x : m)),
+  secondLargest: nums => { const u = [...new Set(nums)].sort((a, b) => b - a); return u.length > 1 ? u[1] : -1; },
+  reverseArray: nums => [...nums].reverse(),
+  rotateRight: (nums, k) => { const n = nums.length; if (!n) return []; k %= n; return [...nums.slice(n - k), ...nums.slice(0, n - k)]; },
+  mostFrequent: nums => { const c = new Map(); for (const x of nums) c.set(x, (c.get(x) || 0) + 1); let best = null; for (const [v, k] of c) if (best === null || k > c.get(best) || (k === c.get(best) && v < best)) best = v; return best; },
+  prefixSums: nums => { let s = 0; return nums.map(x => (s += x)); },
+  linearSearch: (nums, t) => nums.indexOf(t),
+  binarySearch: (nums, t) => nums.indexOf(t),
+  maxWindowSum: (nums, k) => { let best = -Infinity; for (let i = 0; i + k <= nums.length; i++) best = Math.max(best, nums.slice(i, i + k).reduce((a, b) => a + b, 0)); return best; },
+  hasDuplicate: nums => new Set(nums).size !== nums.length,
+  pairSumSorted: (nums, t) => { for (let i = 0; i < nums.length; i++) for (let j = i + 1; j < nums.length; j++) if (nums[i] + nums[j] === t) return [i, j]; return []; },
+  countPairsWithSum: (nums, t) => { let c = 0; for (let i = 0; i < nums.length; i++) for (let j = i + 1; j < nums.length; j++) if (nums[i] + nums[j] === t) c++; return c; },
+  bubbleSortSwaps: nums => { let c = 0; for (let i = 0; i < nums.length; i++) for (let j = i + 1; j < nums.length; j++) if (nums[i] > nums[j]) c++; return c; },
+  selectionSort: nums => [...nums].sort((a, b) => a - b),
+  insertionSort: nums => [...nums].sort((a, b) => a - b),
+  mergeSorted: (a, b) => [...a, ...b].sort((x, y) => x - y),
+  mergeSort: nums => [...nums].sort((a, b) => a - b),
+  quickSort: nums => [...nums].sort((a, b) => a - b),
+  sortByMarks: st => [...st].sort((a, b) => b[1] - a[1]),
+  listLength: head => { let n = 0; for (let p = head; p; p = p.next) n++; return n; },
+  listToArray: head => { const r = []; for (let p = head; p; p = p.next) r.push(p.val); return r; },
+  reverseList: head => { let prev = null; while (head) { const nx = head.next; head.next = prev; prev = head; head = nx; } return prev; },
+  middleValue: head => { const r = []; for (let p = head; p; p = p.next) r.push(p.val); return r[Math.floor(r.length / 2)]; },
+  factorial: n => (n <= 1 ? 1 : n * factorialRef(n - 1)),
+  power: (x, n) => x ** n,
+  sumOfDigits: n => String(n).split('').reduce((s, d) => s + Number(d), 0),
+  fib: n => { let a = 0, b = 1; for (let i = 0; i < n; i++) [a, b] = [b, a + b]; return a; },
+  printUpTo: (n, log) => { for (let i = 1; i <= n; i++) log(String(i)); },
+  nextGreater: nums => nums.map((x, i) => { for (let j = i + 1; j < nums.length; j++) if (nums[j] > x) return nums[j]; return -1; }),
+  prevSmaller: nums => nums.map((x, i) => { for (let j = i - 1; j >= 0; j--) if (nums[j] < x) return nums[j]; return -1; }),
+  evalPostfix: tokens => { const st = []; for (const t of tokens) { if ('+-*/'.includes(t) && t.length === 1) { const b = st.pop(), a = st.pop(); st.push(t === '+' ? a + b : t === '-' ? a - b : t === '*' ? a * b : Math.trunc(a / b)); } else st.push(Number(t)); } return st.pop(); },
+  queueWithStacks: ops => { const q = [], out = []; for (const op of ops) { const [c, v] = op.split(' '); if (c === 'push') q.push(Number(v)); else out.push(q.length ? q.shift() : -1); } return out; },
+  josephus: (n, k) => { const q = Array.from({ length: n }, (_, i) => i + 1); while (q.length > 1) { for (let i = 0; i < k - 1; i++) q.push(q.shift()); q.shift(); } return q[0]; },
+  slidingWindowMax: (nums, k) => { const r = []; for (let i = 0; i + k <= nums.length; i++) r.push(Math.max(...nums.slice(i, i + k))); return r; },
+  sumTo: n => n * (n + 1) / 2,
+  average: nums => nums.reduce((a, b) => a + b, 0) / nums.length,
+  countVowels: s => [...s.toLowerCase()].filter(c => 'aeiou'.includes(c)).length,
+  moveZeroes: nums => [...nums.filter(x => x !== 0), ...nums.filter(x => x === 0)],
+  missingNumber: nums => { const n = nums.length; return n * (n + 1) / 2 - nums.reduce((a, b) => a + b, 0); },
+  majorityElement: nums => { const c = new Map(); for (const x of nums) { c.set(x, (c.get(x) || 0) + 1); if (c.get(x) > nums.length / 2) return x; } },
 };
+
+function factorialRef(n) { return n <= 1 ? 1 : n * factorialRef(n - 1); }

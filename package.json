@@ -2,5 +2,9 @@
   "name": "abhyas",
   "private": true,
   "type": "module",
-  "scripts": { "test": "node --test tests/*.test.mjs", "start": "python3 -m http.server 8080" }
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "start": "python3 -m http.server 8080",
+    "build:dsa": "node tools/build-dsa.mjs"
+  }
 }

@@ -13,10 +13,10 @@ id,track,topic,level,type,question,options,answer,explanation,function_name,star
 12,aptitude,Blood relations,2,mcq,"Pointing to a man, Riya says, ""He is the son of my mother's only brother."" How is he related to Riya?",Brother|Uncle|Cousin|Nephew,C,"Her mother's brother is her uncle, and her uncle's son is her cousin.",,,
 13,aptitude,Speed and distance,2,mcq,A 150 m long train runs at 54 km/h. How long does it take to pass a pole?,8 seconds|10 seconds|12 seconds|15 seconds,B,"54 km/h = 15 m/s, and 150 ÷ 15 = 10 seconds.",,,
 14,aptitude,Interest,2,mcq,What is the simple interest on ₹5000 at 8% a year for 3 years?,₹1000|₹1200|₹1500|₹1800,B,SI = 5000 × 8 × 3 ÷ 100 = ₹1200.,,,
-15,aptitude,Syllogism,2,mcq,"All roses are flowers. Some flowers are red. Does it follow that some roses are red?",Definitely true|Definitely false|Cannot be determined|Only if all flowers are red,C,"The red flowers may or may not include any roses, so we cannot tell.",,,
+15,aptitude,Syllogism,2,mcq,All roses are flowers. Some flowers are red. Does it follow that some roses are red?,Definitely true|Definitely false|Cannot be determined|Only if all flowers are red,C,"The red flowers may or may not include any roses, so we cannot tell.",,,
 16,aptitude,Probability,2,mcq,Two dice are thrown. What is the probability that the sum is 7?,1/6|1/12|5/36|7/36,A,"6 of the 36 outcomes give 7 (1+6, 2+5, 3+4 and reversed), and 6/36 = 1/6.",,,
-17,aptitude,Permutations,3,mcq,"In how many ways can the letters of ""LEVEL"" be arranged?",30|60|120|20,A,"5 letters with L twice and E twice: 5! ÷ (2! × 2!) = 120 ÷ 4 = 30.",,,
-18,aptitude,Boats and streams,3,mcq,"A boat goes 12 km/h in still water and the stream flows at 4 km/h. How long does a 64 km trip downstream and back take?",10 hours|12 hours|14 hours|16 hours,B,"Downstream 16 km/h takes 4 hours, upstream 8 km/h takes 8 hours: 12 hours in all.",,,
+17,aptitude,Permutations,3,mcq,"In how many ways can the letters of ""LEVEL"" be arranged?",30|60|120|20,A,5 letters with L twice and E twice: 5! ÷ (2! × 2!) = 120 ÷ 4 = 30.,,,
+18,aptitude,Boats and streams,3,mcq,A boat goes 12 km/h in still water and the stream flows at 4 km/h. How long does a 64 km trip downstream and back take?,10 hours|12 hours|14 hours|16 hours,B,"Downstream 16 km/h takes 4 hours, upstream 8 km/h takes 8 hours: 12 hours in all.",,,
 19,aptitude,Mixtures,3,mcq,60 litres of milk and water are in the ratio 2 : 1. How much water must be added to make the ratio 1 : 1?,10 litres|15 litres|20 litres|30 litres,C,"There are 40 L of milk and 20 L of water, so 20 L more water makes them equal.",,,
 20,aptitude,Interest,3,mcq,What is the compound interest on ₹10000 at 10% a year for 2 years?,₹2000|₹2100|₹2200|₹2050,B,"10000 × 1.1 × 1.1 = 12100, so the interest is ₹2100.",,,
 21,aptitude,Partnership,3,mcq,"A, B and C invest ₹20000, ₹30000 and ₹50000. Out of a profit of ₹25000, what is B's share?",₹6000|₹7500|₹10000|₹12500,B,"B put in 30000 of 100000, which is 30%, and 30% of 25000 = ₹7500.",,,
@@ -31,45 +31,468 @@ id,track,topic,level,type,question,options,answer,explanation,function_name,star
 30,aptitude,Time and work,4,mcq,"A is twice as fast as B, and together they finish a job in 18 days. How long would A take alone?",24 days|27 days|36 days|54 days,B,"If B does b a day, A does 2b, and 3b = 1/18, so b = 1/54 and A does 1/27: 27 days.",,,
 31,aptitude,Averages,4,mcq,The average of 5 consecutive odd numbers is 61. What is the largest of them?,63|65|67|69,B,"The numbers are 57, 59, 61, 63, 65, so the largest is 65.",,,
 32,aptitude,Number system,4,mcq,What is the unit digit of 7^2026?,1|3|7|9,D,"Unit digits of powers of 7 repeat 7, 9, 3, 1. 2026 leaves remainder 2 when divided by 4, so the digit is 9.",,,
-101,dsa,Complexity,1,mcq,What is the time complexity of reading arr[i] from an array?,O(1)|O(n)|O(log n)|O(n²),A,An array stores items next to each other in memory so any index is reached directly.,,,
-102,dsa,Stacks and queues,1,mcq,Which data structure follows Last In First Out (LIFO)?,Queue|Stack|Array|Linked list,B,"A stack removes the item added most recently, like a pile of plates.",,,
-103,dsa,Code reading,1,mcq,"What does this print?
+2101,code,Practice: Calculator,1,code,"Write calculator(a, b, op) where op is ""+"", ""-"", ""*"" or ""/"". Return the result. For division by zero, return null.",,,"Use if-else or a switch on ""op"". Check for b === 0 before dividing.",calculator,"function calculator(a, b, op) {
+  // your code here
+}","[{""args"":[6,3,""+""],""expected"":9},{""args"":[6,3,""-""],""expected"":3},{""args"":[6,3,""*""],""expected"":18},{""args"":[6,3,""/""],""expected"":2},{""args"":[5,0,""/""],""expected"":null}]"
+2102,code,Practice: Area & perimeter,1,code,"Write areaPerimeter(length, width) that returns [area, perimeter] of a rectangle.",,,Area is length × width; perimeter is 2 × (length + width).,areaPerimeter,"function areaPerimeter(length, width) {
+  // your code here
+}","[{""args"":[4,5],""expected"":[20,18]},{""args"":[1,1],""expected"":[1,4]},{""args"":[10,2],""expected"":[20,24]}]"
+2103,code,Practice: Leap year,1,code,"Write isLeapYear(year). A year is a leap year if it divides by 4, except years that divide by 100, unless they also divide by 400.",,,(year % 4 === 0 && year % 100 !== 0) || year % 400 === 0,isLeapYear,"function isLeapYear(year) {
+  // your code here
+}","[{""args"":[2024],""expected"":true},{""args"":[1900],""expected"":false},{""args"":[2000],""expected"":true},{""args"":[2023],""expected"":false},{""args"":[2100],""expected"":false}]"
+2104,code,Practice: Greatest of three,1,code,"Write greatestOfThree(a, b, c) that returns the largest of the three numbers, using if-else (not Math.max).",,,"Compare a with b and c first, then b with c.",greatestOfThree,"function greatestOfThree(a, b, c) {
+  // your code here
+}","[{""args"":[3,9,4],""expected"":9},{""args"":[-1,-5,-3],""expected"":-1},{""args"":[7,7,2],""expected"":7},{""args"":[1,2,3],""expected"":3}]"
+2105,code,Practice: Electricity bill,1,code,"Write electricityBill(units). The first 100 units cost ₹5 each, units 101–200 cost ₹7 each, and every unit above 200 costs ₹10. Return the total in rupees.",,,"Charge each slab separately: Math.min(units, 100) × 5, then the next 100 at 7, then the rest at 10.",electricityBill,"function electricityBill(units) {
+  // your code here
+}","[{""args"":[50],""expected"":250},{""args"":[100],""expected"":500},{""args"":[150],""expected"":850},{""args"":[250],""expected"":1700},{""args"":[0],""expected"":0}]"
+2106,code,Practice: Grade system,1,code,"Write grade(marks) that returns ""A"" for 90 or more, ""B"" for 75 or more, ""C"" for 60 or more, ""D"" for 40 or more, and ""F"" otherwise.",,,Check from the highest grade down with else-if.,grade,"function grade(marks) {
+  // your code here
+}","[{""args"":[95],""expected"":""A""},{""args"":[90],""expected"":""A""},{""args"":[80],""expected"":""B""},{""args"":[60],""expected"":""C""},{""args"":[45],""expected"":""D""},{""args"":[10],""expected"":""F""}]"
+2201,code,Count digits,2,code,Write countDigits(n) for a whole number n ≥ 0. countDigits(0) is 1.,,,Keep doing n = Math.floor(n / 10) and count the steps; handle 0 separately.,countDigits,"function countDigits(n) {
+  // your code here
+}","[{""args"":[12345],""expected"":5},{""args"":[7],""expected"":1},{""args"":[0],""expected"":1},{""args"":[1000],""expected"":4}]"
+2202,code,Reverse number,2,code,"Write reverseNumber(n) for a whole number n ≥ 0, using arithmetic. reverseNumber(1200) is 21.",,,"rev = rev × 10 + n % 10, then drop the last digit of n.",reverseNumber,"function reverseNumber(n) {
+  // your code here
+}","[{""args"":[1234],""expected"":4321},{""args"":[1200],""expected"":21},{""args"":[5],""expected"":5},{""args"":[0],""expected"":0}]"
+2203,code,Palindrome number,2,code,Write isPalindromeNumber(n) that returns true if the whole number n ≥ 0 reads the same backwards.,,,Reverse the number and compare it with the original.,isPalindromeNumber,"function isPalindromeNumber(n) {
+  // your code here
+}","[{""args"":[121],""expected"":true},{""args"":[123],""expected"":false},{""args"":[7],""expected"":true},{""args"":[1221],""expected"":true},{""args"":[10],""expected"":false}]"
+2204,code,Armstrong number,2,code,"Write isArmstrong(n): true if n equals the sum of its digits, each raised to the power of the number of digits (like 153 = 1³ + 5³ + 3³).",,,"Count the digits first, then add up each digit ** count.",isArmstrong,"function isArmstrong(n) {
+  // your code here
+}","[{""args"":[153],""expected"":true},{""args"":[370],""expected"":true},{""args"":[9474],""expected"":true},{""args"":[123],""expected"":false},{""args"":[1],""expected"":true}]"
+2205,code,Prime number,2,code,Write isPrime(n) for a whole number n ≥ 0.,,,Numbers below 2 are not prime. Try divisors from 2 while d × d ≤ n.,isPrime,"function isPrime(n) {
+  // your code here
+}","[{""args"":[2],""expected"":true},{""args"":[1],""expected"":false},{""args"":[17],""expected"":true},{""args"":[21],""expected"":false},{""args"":[97],""expected"":true},{""args"":[0],""expected"":false}]"
+2206,code,Perfect number,2,code,Write isPerfect(n): true if n equals the sum of its divisors smaller than itself (6 = 1 + 2 + 3).,,,Add every d from 1 to n − 1 where n % d === 0.,isPerfect,"function isPerfect(n) {
+  // your code here
+}","[{""args"":[6],""expected"":true},{""args"":[28],""expected"":true},{""args"":[12],""expected"":false},{""args"":[496],""expected"":true},{""args"":[1],""expected"":false}]"
+2207,code,Strong number,2,code,Write isStrong(n): true if n equals the sum of the factorials of its digits (145 = 1! + 4! + 5!).,,,Work out each digit's factorial with a small loop and add them up.,isStrong,"function isStrong(n) {
+  // your code here
+}","[{""args"":[145],""expected"":true},{""args"":[1],""expected"":true},{""args"":[2],""expected"":true},{""args"":[40585],""expected"":true},{""args"":[123],""expected"":false}]"
+2208,code,GCD & LCM,2,code,"Write gcd(a, b), the greatest common divisor of two whole numbers (b may be 0).",,,"Euclid: while b is not 0, set [a, b] = [b, a % b]. Then a is the answer.",gcd,"function gcd(a, b) {
+  // your code here
+}","[{""args"":[12,18],""expected"":6},{""args"":[17,5],""expected"":1},{""args"":[100,75],""expected"":25},{""args"":[7,0],""expected"":7}]"
+2209,code,GCD & LCM,2,code,"Write lcm(a, b), the least common multiple of two positive whole numbers.",,,"lcm = a × b ÷ gcd(a, b). Write a small gcd helper inside.",lcm,"function lcm(a, b) {
+  // your code here
+}","[{""args"":[4,6],""expected"":12},{""args"":[5,7],""expected"":35},{""args"":[12,18],""expected"":36},{""args"":[3,9],""expected"":9}]"
+2210,code,Fibonacci series,2,code,"Write fibonacci(n) that returns the first n Fibonacci numbers as an array, starting [0, 1, …].",,,"Start with [0, 1] and keep pushing the sum of the last two. Trim for n < 2.",fibonacci,"function fibonacci(n) {
+  // your code here
+}","[{""args"":[1],""expected"":[0]},{""args"":[5],""expected"":[0,1,1,2,3]},{""args"":[8],""expected"":[0,1,1,2,3,5,8,13]},{""args"":[0],""expected"":[]}]"
+2211,code,Pattern printing,2,code,"Write printTriangle(n) that prints a right triangle of stars with n rows, using console.log once per row. For n = 3:
+*
+**
+***",,,"Row i (1 to n) prints ""*"".repeat(i).",printTriangle,"function printTriangle(n) {
+  // your code here
+}","[{""args"":[3],""output"":""*\n**\n***""},{""args"":[4],""output"":""*\n**\n***\n****""},{""args"":[1],""output"":""*""}]"
+2212,code,Pattern printing,2,code,"Write printNumberTriangle(n) that prints rows of numbers. For n = 4:
+1
+12
+123
+1234",,,"For row i, build a string by adding 1, 2, … i, then print it.",printNumberTriangle,"function printNumberTriangle(n) {
+  // your code here
+}","[{""args"":[4],""output"":""1\n12\n123\n1234""},{""args"":[2],""output"":""1\n12""},{""args"":[1],""output"":""1""}]"
+2213,code,Pattern printing,2,code,"Write printCharTriangle(n) that prints rows of letters. For n = 3:
+A
+AB
+ABC",,,"String.fromCharCode(65 + j) gives ""A"", ""B"", ""C"", …",printCharTriangle,"function printCharTriangle(n) {
+  // your code here
+}","[{""args"":[3],""output"":""A\nAB\nABC""},{""args"":[5],""output"":""A\nAB\nABC\nABCD\nABCDE""},{""args"":[1],""output"":""A""}]"
+2214,code,Pattern printing,2,code,"Write printPyramid(n) that prints a centred pyramid. Row i has n − i spaces, then 2i − 1 stars. For n = 3:
+  *
+ ***
+*****",,,""" "".repeat(n - i) + ""*"".repeat(2 * i - 1)",printPyramid,"function printPyramid(n) {
+  // your code here
+}","[{""args"":[3],""output"":""  *\n ***\n*****""},{""args"":[1],""output"":""*""},{""args"":[5],""output"":""    *\n   ***\n  *****\n *******\n*********""}]"
+2215,code,Pattern printing,2,code,"Write printHollowSquare(n) that prints an n × n square of stars that is hollow inside. For n = 4:
+****
+*  *
+*  *
+****",,,"The first and last rows are full. The other rows are ""*"", n − 2 spaces, ""*"".",printHollowSquare,"function printHollowSquare(n) {
+  // your code here
+}","[{""args"":[4],""output"":""****\n*  *\n*  *\n****""},{""args"":[2],""output"":""**\n**""},{""args"":[1],""output"":""*""},{""args"":[5],""output"":""*****\n*   *\n*   *\n*   *\n*****""}]"
+2216,code,Pattern printing,2,code,"Write printDiamond(n): a pyramid of n rows (as in printPyramid), then the same rows upside down without repeating the middle. For n = 2:
+ *
+***
+ *",,,"Print rows 1 to n, then rows n − 1 down to 1, with the same formula.",printDiamond,"function printDiamond(n) {
+  // your code here
+}","[{""args"":[2],""output"":"" *\n***\n *""},{""args"":[3],""output"":""  *\n ***\n*****\n ***\n  *""},{""args"":[1],""output"":""*""}]"
+2217,code,Pattern printing,2,code,"Write printButterfly(n). Row i (1 to n) is i stars, 2(n − i) spaces, i stars; then the same rows from n down to 1. For n = 2:
+*  *
+****
+****
+*  *",,,"Make a helper that builds row i, then print 1..n and n..1.",printButterfly,"function printButterfly(n) {
+  // your code here
+}","[{""args"":[2],""output"":""*  *\n****\n****\n*  *""},{""args"":[3],""output"":""*    *\n**  **\n******\n******\n**  **\n*    *""},{""args"":[1],""output"":""**\n**""}]"
+201,code,Arrays,3,code,Write a function sumArray(nums) that returns the sum of all numbers in the array. An empty array has sum 0.,,,Loop over the array and add each number to a running total.,sumArray,"function sumArray(nums) {
+  // your code here
+}","[{""args"":[[1,2,3]],""expected"":6},{""args"":[[]],""expected"":0},{""args"":[[-5,10,-2]],""expected"":3},{""args"":[[100]],""expected"":100}]"
+202,code,Strings,3,code,"Write a function reverseString(s) that returns the string reversed. For example, ""abc"" becomes ""cba"".",,,"Split into characters, reverse, and join, or build the result from the end.",reverseString,"function reverseString(s) {
+  // your code here
+}","[{""args"":[""abc""],""expected"":""cba""},{""args"":[""""],""expected"":""""},{""args"":[""racecar""],""expected"":""racecar""},{""args"":[""Hello World""],""expected"":""dlroW olleH""}]"
+203,code,Strings,3,code,"Write a function isPalindrome(s) that returns true if s reads the same forwards and backwards, ignoring case and anything that is not a letter or digit.",,,"Keep only letters and digits in lower case, then compare from both ends.",isPalindrome,"function isPalindrome(s) {
+  // your code here
+}","[{""args"":[""A man, a plan, a canal: Panama""],""expected"":true},{""args"":[""race a car""],""expected"":false},{""args"":["" ""],""expected"":true},{""args"":[""No lemon, no melon""],""expected"":true}]"
+2301,code,Array problems: Maximum,3,code,"Write findMax(nums) that returns the largest number in a non-empty array, using a loop (not Math.max).",,,Start with nums[0] and update whenever you see something bigger.,findMax,"function findMax(nums) {
+  // your code here
+}","[{""args"":[[3,7,2]],""expected"":7},{""args"":[[-5,-1,-9]],""expected"":-1},{""args"":[[4]],""expected"":4},{""args"":[[1,1,1]],""expected"":1}]"
+2302,code,Array problems: Minimum,3,code,"Write findMin(nums) that returns the smallest number in a non-empty array, using a loop.",,,"Like findMax, but keep the smaller value.",findMin,"function findMin(nums) {
+  // your code here
+}","[{""args"":[[3,7,2]],""expected"":2},{""args"":[[-5,-1,-9]],""expected"":-9},{""args"":[[4]],""expected"":4},{""args"":[[10,0,10]],""expected"":0}]"
+2303,code,Array problems: Second largest,3,code,"Write secondLargest(nums) that returns the second largest distinct value, or -1 if there isn't one.",,,"Track ""first"" and ""second"" in one pass; skip values equal to ""first"".",secondLargest,"function secondLargest(nums) {
+  // your code here
+}","[{""args"":[[4,9,2,9,7]],""expected"":7},{""args"":[[5,5]],""expected"":-1},{""args"":[[1,2]],""expected"":1},{""args"":[[-3,-1,-2]],""expected"":-2},{""args"":[[8]],""expected"":-1}]"
+2304,code,Array problems: Reverse,3,code,"Write reverseArray(nums) that returns the array reversed, without using .reverse().",,,"Swap nums[i] with nums[n − 1 − i] up to the middle, or build a new array from the end.",reverseArray,"function reverseArray(nums) {
+  // your code here
+}","[{""args"":[[1,2,3]],""expected"":[3,2,1]},{""args"":[[]],""expected"":[]},{""args"":[[5]],""expected"":[5]},{""args"":[[1,2,3,4]],""expected"":[4,3,2,1]}]"
+2305,code,Array problems: Rotation,3,code,"Write rotateRight(nums, k) that returns the array rotated right by k places. k can be larger than the length.",,,Use k % n. The last k items move to the front.,rotateRight,"function rotateRight(nums, k) {
+  // your code here
+}","[{""args"":[[1,2,3,4,5],2],""expected"":[4,5,1,2,3]},{""args"":[[1,2,3],4],""expected"":[3,1,2]},{""args"":[[],3],""expected"":[]},{""args"":[[1],0],""expected"":[1]}]"
+2306,code,Array problems: Frequency,3,code,"Write mostFrequent(nums) that returns the value that appears most often in a non-empty array. If there is a tie, return the smaller value.",,,"Count with an object or Map, then pick the best count, breaking ties by the smaller value.",mostFrequent,"function mostFrequent(nums) {
+  // your code here
+}","[{""args"":[[1,3,3,2,1,3]],""expected"":3},{""args"":[[4,4,5,5]],""expected"":4},{""args"":[[7]],""expected"":7},{""args"":[[2,1,2,1,3]],""expected"":1}]"
+2307,code,Prefix sum,3,code,Write prefixSums(nums) that returns an array where entry i is the sum of nums[0..i].,,,Keep a running total and push it at each step.,prefixSums,"function prefixSums(nums) {
+  // your code here
+}","[{""args"":[[2,4,1,3]],""expected"":[2,6,7,10]},{""args"":[[]],""expected"":[]},{""args"":[[5]],""expected"":[5]},{""args"":[[-1,1,-1]],""expected"":[-1,0,-1]}]"
+2308,code,Linear search,3,code,"Write linearSearch(nums, target) that returns the index of the first match, or -1.",,,Loop from the start and return as soon as you find it.,linearSearch,"function linearSearch(nums, target) {
+  // your code here
+}","[{""args"":[[4,2,7,2],2],""expected"":1},{""args"":[[1,2,3],5],""expected"":-1},{""args"":[[],1],""expected"":-1},{""args"":[[9],9],""expected"":0}]"
+2309,code,Binary search,3,code,"Write binarySearch(nums, target) for an array sorted in ascending order with no repeats. Return the index of target, or -1.",,,Keep low and high; look at mid = Math.floor((low + high) / 2) and throw away the half that can't hold it.,binarySearch,"function binarySearch(nums, target) {
+  // your code here
+}","[{""args"":[[1,3,5,7,9,11],7],""expected"":3},{""args"":[[1,3,5,7,9,11],4],""expected"":-1},{""args"":[[2],2],""expected"":0},{""args"":[[],3],""expected"":-1},{""args"":[[1,3,5,7,9,11],1],""expected"":0},{""args"":[[1,3,5,7,9,11],11],""expected"":5}]"
+2310,code,Sliding window,3,code,"Write maxWindowSum(nums, k) that returns the largest sum of any k consecutive numbers (1 ≤ k ≤ nums.length).",,,"Sum the first k, then slide: add the new number, subtract the one that left.",maxWindowSum,"function maxWindowSum(nums, k) {
+  // your code here
+}","[{""args"":[[1,4,2,10,2,3,1,0,20],3],""expected"":21},{""args"":[[5],1],""expected"":5},{""args"":[[-1,-2,-3],2],""expected"":-3},{""args"":[[2,2,2,2],4],""expected"":8}]"
+2401,code,Brute force vs optimised,4,code,"Write hasDuplicate(nums) that returns true if any value appears twice. Aim for O(n), not checking every pair.",,,Keep a Set of values seen so far.,hasDuplicate,"function hasDuplicate(nums) {
+  // your code here
+}","[{""args"":[[1,2,3,1]],""expected"":true},{""args"":[[1,2,3]],""expected"":false},{""args"":[[]],""expected"":false},{""args"":[[5,5]],""expected"":true}]"
+2402,code,Brute force vs optimised,4,code,"Write pairSumSorted(nums, target) for an array sorted ascending. Return [i, j] (i < j) where nums[i] + nums[j] = target, or [] if there is none. At most one pair exists. Aim for O(n).",,,"Two pointers: one at each end. Move the left one right if the sum is too small, the right one left if too big.",pairSumSorted,"function pairSumSorted(nums, target) {
+  // your code here
+}","[{""args"":[[1,2,4,7,11],15],""expected"":[2,4]},{""args"":[[1,3,5],10],""expected"":[]},{""args"":[[2,3],5],""expected"":[0,1]},{""args"":[[-3,0,4,8],5],""expected"":[0,3]}]"
+2403,code,Complexity analysis,4,code,"Write countPairsWithSum(nums, target) that counts index pairs i < j with nums[i] + nums[j] = target. Try a brute-force O(n²) version first, then an O(n) one with a count map.",,,"For each number, add how many times (target − number) has appeared before it.",countPairsWithSum,"function countPairsWithSum(nums, target) {
+  // your code here
+}","[{""args"":[[1,5,7,-1,5],6],""expected"":3},{""args"":[[1,1,1,1],2],""expected"":6},{""args"":[[],1],""expected"":0},{""args"":[[3,3,3],6],""expected"":3}]"
+2501,code,Bubble sort,5,code,Write bubbleSortSwaps(nums) that bubble-sorts the array in ascending order and returns how many swaps it made.,,,Two nested loops; swap neighbours that are out of order and count each swap.,bubbleSortSwaps,"function bubbleSortSwaps(nums) {
+  // your code here
+}","[{""args"":[[5,1,4,2]],""expected"":4},{""args"":[[1,2,3]],""expected"":0},{""args"":[[3,2,1]],""expected"":3},{""args"":[[]],""expected"":0}]"
+2502,code,Selection sort,5,code,Write selectionSort(nums) that returns the array sorted in ascending order using selection sort (not .sort()).,,,"For each position i, find the smallest item from i onwards and swap it into place.",selectionSort,"function selectionSort(nums) {
+  // your code here
+}","[{""args"":[[64,25,12,22,11]],""expected"":[11,12,22,25,64]},{""args"":[[]],""expected"":[]},{""args"":[[1]],""expected"":[1]},{""args"":[[3,-1,3,0]],""expected"":[-1,0,3,3]}]"
+2503,code,Insertion sort,5,code,Write insertionSort(nums) that returns the array sorted ascending using insertion sort.,,,Take each item and shift bigger items right until its place opens up.,insertionSort,"function insertionSort(nums) {
+  // your code here
+}","[{""args"":[[12,11,13,5,6]],""expected"":[5,6,11,12,13]},{""args"":[[]],""expected"":[]},{""args"":[[2,1]],""expected"":[1,2]},{""args"":[[1,2,3]],""expected"":[1,2,3]}]"
+2504,code,Merge sort,5,code,"Write mergeSorted(a, b) that merges two ascending arrays into one ascending array, in O(n).",,,"Two pointers: always take the smaller front item, then add whatever is left.",mergeSorted,"function mergeSorted(a, b) {
+  // your code here
+}","[{""args"":[[1,4,7],[2,3,8]],""expected"":[1,2,3,4,7,8]},{""args"":[[],[1,2]],""expected"":[1,2]},{""args"":[[5],[]],""expected"":[5]},{""args"":[[1,1],[1]],""expected"":[1,1,1]}]"
+2505,code,Merge sort,5,code,Write mergeSort(nums) that returns the array sorted ascending using merge sort.,,,"Split in half, mergeSort each half, then merge the two sorted halves.",mergeSort,"function mergeSort(nums) {
+  // your code here
+}","[{""args"":[[38,27,43,3,9,82,10]],""expected"":[3,9,10,27,38,43,82]},{""args"":[[]],""expected"":[]},{""args"":[[1]],""expected"":[1]},{""args"":[[2,2,1]],""expected"":[1,2,2]}]"
+2506,code,Quick sort,5,code,Write quickSort(nums) that returns the array sorted ascending using quick sort.,,,"Pick a pivot, split into smaller, equal and larger items, sort the smaller and larger parts, then join.",quickSort,"function quickSort(nums) {
+  // your code here
+}","[{""args"":[[10,7,8,9,1,5]],""expected"":[1,5,7,8,9,10]},{""args"":[[]],""expected"":[]},{""args"":[[3,3,1]],""expected"":[1,3,3]},{""args"":[[-2,0,-5]],""expected"":[-5,-2,0]}]"
+2507,code,Stable vs unstable,5,code,"students is a list of [name, marks]. Write sortByMarks(students) that returns it sorted by marks, highest first. Students with equal marks must keep their original order (a stable sort).",,,Insertion sort is stable: only move an item past ones with strictly lower marks. JavaScript's .sort is stable too.,sortByMarks,"function sortByMarks(students) {
+  // your code here
+}","[{""args"":[[[""Asha"",80],[""Ravi"",90],[""Meena"",80]]],""expected"":[[""Ravi"",90],[""Asha"",80],[""Meena"",80]]},{""args"":[[]],""expected"":[]},{""args"":[[[""A"",1],[""B"",2],[""C"",1],[""D"",2]]],""expected"":[[""B"",2],[""D"",2],[""A"",1],[""C"",1]]}]"
+2601,code,Linked list,6,code,"A linked list is given as nodes like { val: 1, next: { val: 2, next: null } }. Write listLength(head) that returns the number of nodes (head may be null).",,,Walk with node = node.next and count until node is null.,listLength,"function listLength(head) {
+  // your code here
+}","[{""args"":[{""val"":1,""next"":{""val"":2,""next"":{""val"":3,""next"":null}}}],""expected"":3},{""args"":[null],""expected"":0},{""args"":[{""val"":7,""next"":null}],""expected"":1}]"
+2602,code,Linked list,6,code,"Write listToArray(head) that returns the list's values in order as an array. Nodes look like { val, next }.",,,Walk the list and push each node.val.,listToArray,"function listToArray(head) {
+  // your code here
+}","[{""args"":[{""val"":1,""next"":{""val"":2,""next"":{""val"":3,""next"":null}}}],""expected"":[1,2,3]},{""args"":[null],""expected"":[]},{""args"":[{""val"":5,""next"":{""val"":5,""next"":null}}],""expected"":[5,5]}]"
+2603,code,Linked list,6,code,"Write reverseList(head) that reverses a linked list of { val, next } nodes and returns the new head.",,,"Keep prev = null. For each node: save next, point node.next at prev, move prev and node forward.",reverseList,"function reverseList(head) {
+  // your code here
+}","[{""args"":[{""val"":1,""next"":{""val"":2,""next"":{""val"":3,""next"":null}}}],""expected"":{""val"":3,""next"":{""val"":2,""next"":{""val"":1,""next"":null}}}},{""args"":[null],""expected"":null},{""args"":[{""val"":4,""next"":null}],""expected"":{""val"":4,""next"":null}},{""args"":[{""val"":1,""next"":{""val"":2,""next"":null}}],""expected"":{""val"":2,""next"":{""val"":1,""next"":null}}}]"
+2604,code,Linked list,6,code,"Write middleValue(head) that returns the value of the middle node of a non-empty list. With an even count, return the second of the two middles.",,,"Slow and fast pointers: slow moves 1 step, fast moves 2. When fast runs out, slow is in the middle.",middleValue,"function middleValue(head) {
+  // your code here
+}","[{""args"":[{""val"":1,""next"":{""val"":2,""next"":{""val"":3,""next"":{""val"":4,""next"":{""val"":5,""next"":null}}}}}],""expected"":3},{""args"":[{""val"":1,""next"":{""val"":2,""next"":{""val"":3,""next"":{""val"":4,""next"":null}}}}],""expected"":3},{""args"":[{""val"":7,""next"":null}],""expected"":7}]"
+2605,code,Recursion,6,code,"Write factorial(n) recursively, for a whole number n ≥ 0 (factorial(0) is 1).",,,Base case: n <= 1 returns 1. Otherwise n × factorial(n − 1).,factorial,"function factorial(n) {
+  // your code here
+}","[{""args"":[0],""expected"":1},{""args"":[5],""expected"":120},{""args"":[10],""expected"":3628800},{""args"":[1],""expected"":1}]"
+2606,code,Recursion,6,code,"Write power(x, n) recursively, for a whole number n ≥ 0, without using ** or Math.pow.",,,"Base case: n === 0 returns 1. Faster: square power(x, n / 2) when n is even.",power,"function power(x, n) {
+  // your code here
+}","[{""args"":[2,10],""expected"":1024},{""args"":[5,0],""expected"":1},{""args"":[3,4],""expected"":81},{""args"":[7,1],""expected"":7}]"
+2607,code,Recursion,6,code,Write sumOfDigits(n) recursively for a whole number n ≥ 0.,,,Base case: n < 10 returns n. Otherwise n % 10 + sumOfDigits(Math.floor(n / 10)).,sumOfDigits,"function sumOfDigits(n) {
+  // your code here
+}","[{""args"":[1234],""expected"":10},{""args"":[0],""expected"":0},{""args"":[9],""expected"":9},{""args"":[505],""expected"":10}]"
+2608,code,Recursion,6,code,"Write fib(n) recursively, where fib(0) = 0, fib(1) = 1 and fib(n) = fib(n − 1) + fib(n − 2).",,,"Two base cases, then two recursive calls. (It is slow for big n; that is fine here.)",fib,"function fib(n) {
+  // your code here
+}","[{""args"":[0],""expected"":0},{""args"":[1],""expected"":1},{""args"":[10],""expected"":55},{""args"":[15],""expected"":610}]"
+2609,code,Recursion,6,code,"Write printUpTo(n) that prints 1 to n, one per line, using recursion instead of a loop.",,,"If n is 0, stop. Otherwise call printUpTo(n − 1) first, then print n.",printUpTo,"function printUpTo(n) {
+  // your code here
+}","[{""args"":[3],""output"":""1\n2\n3""},{""args"":[1],""output"":""1""},{""args"":[5],""output"":""1\n2\n3\n4\n5""}]"
+206,code,Stacks and queues,7,code,"Write a function validParentheses(s) that returns true if every bracket in s ( (), [], {} ) is closed by the same type in the right order.",,,"Push each opening bracket onto a stack; on a closing bracket, the top of the stack must be its match.",validParentheses,"function validParentheses(s) {
+  // your code here
+}","[{""args"":[""()[]{}""],""expected"":true},{""args"":[""(]""],""expected"":false},{""args"":[""([{}])""],""expected"":true},{""args"":[""((""],""expected"":false},{""args"":[""""],""expected"":true}]"
+2701,code,Next greater element,7,code,"Write nextGreater(nums) that returns, for each item, the first larger item to its right, or -1 if there is none.",,,Go from right to left with a stack. Pop everything not larger than the current item; the top is the answer; then push the item.,nextGreater,"function nextGreater(nums) {
+  // your code here
+}","[{""args"":[[4,5,2,25]],""expected"":[5,25,25,-1]},{""args"":[[13,7,6,12]],""expected"":[-1,12,12,-1]},{""args"":[[]],""expected"":[]},{""args"":[[3,3]],""expected"":[-1,-1]}]"
+2702,code,Previous smaller element,7,code,"Write prevSmaller(nums) that returns, for each item, the nearest smaller item to its left, or -1.",,,Go left to right with a stack. Pop while the top is not smaller; the top is the answer; push the item.,prevSmaller,"function prevSmaller(nums) {
+  // your code here
+}","[{""args"":[[4,10,5,8]],""expected"":[-1,4,4,5]},{""args"":[[1,2,3]],""expected"":[-1,1,2]},{""args"":[[3,2,1]],""expected"":[-1,-1,-1]},{""args"":[[]],""expected"":[]}]"
+2703,code,Expression evaluation,7,code,"Write evalPostfix(tokens) that evaluates a postfix expression given as an array of strings, like [""2"", ""3"", ""4"", ""*"", ""+""]. Operators are + - * /, and division drops the fraction (Math.trunc).",,,"Push numbers. For an operator, pop b then a, push a op b. The answer is the last value left.",evalPostfix,"function evalPostfix(tokens) {
+  // your code here
+}","[{""args"":[[""2"",""3"",""4"",""*"",""+""]],""expected"":14},{""args"":[[""5"",""1"",""2"",""+"",""4"",""*"",""+"",""3"",""-""]],""expected"":14},{""args"":[[""7"",""2"",""/""]],""expected"":3},{""args"":[[""4"",""13"",""5"",""/"",""+""]],""expected"":6}]"
+2801,code,Queue using stack,8,code,"Build a queue from two stacks (arrays used only with push and pop). ops is a list like [""push 1"", ""push 2"", ""pop""]. Write queueWithStacks(ops) that returns the values returned by each ""pop"", in order, with -1 for a pop on an empty queue.",,,"Push onto ""in"". To pop: if ""out"" is empty, move everything from ""in"" to ""out""; then pop ""out"".",queueWithStacks,"function queueWithStacks(ops) {
+  // your code here
+}","[{""args"":[[""push 1"",""push 2"",""pop"",""push 3"",""pop"",""pop""]],""expected"":[1,2,3]},{""args"":[[""pop""]],""expected"":[-1]},{""args"":[[""push 5"",""push 6"",""pop"",""pop"",""pop""]],""expected"":[5,6,-1]}]"
+2802,code,Queue applications,8,code,"n people stand in a circle numbered 1 to n. Counting from person 1, every k-th person leaves. Write josephus(n, k) that returns the number of the last person left. Use a queue.",,,"Put 1..n in a queue. Move k − 1 people from the front to the back, remove the next one, and repeat.",josephus,"function josephus(n, k) {
+  // your code here
+}","[{""args"":[5,2],""expected"":3},{""args"":[7,3],""expected"":4},{""args"":[1,1],""expected"":1},{""args"":[6,1],""expected"":6}]"
+2803,code,Deque,8,code,"Write slidingWindowMax(nums, k) that returns the largest value in each window of k consecutive numbers. Aim for O(n) with a deque.",,,"Keep indexes in a deque with their values decreasing. Drop indexes that left the window from the front, smaller values from the back.",slidingWindowMax,"function slidingWindowMax(nums, k) {
+  // your code here
+}","[{""args"":[[1,3,-1,-3,5,3,6,7],3],""expected"":[3,3,5,5,6,7]},{""args"":[[1],1],""expected"":[1]},{""args"":[[9,8,7],2],""expected"":[9,8]},{""args"":[[2,4,2,4],2],""expected"":[4,4,4]}]"
+2901,code,Off-by-one errors,9,code,"This sumTo(n) should return 1 + 2 + … + n, but it has a bug. Find it and fix it.",,,Look at the loop condition. Does it ever add n itself?,sumTo,"function sumTo(n) {
+  let total = 0;
+  for (let i = 1; i < n; i++) {
+    total += i;
+  }
+  return total;
+}","[{""args"":[5],""expected"":15},{""args"":[1],""expected"":1},{""args"":[10],""expected"":55}]"
+2902,code,Logical errors,9,code,"This average(nums) should return the mean of a non-empty array, but it has a bug. Find it and fix it.",,,Which element does the loop start from?,average,"function average(nums) {
+  let sum = 0;
+  for (let i = 1; i < nums.length; i++) {
+    sum += nums[i];
+  }
+  return sum / nums.length;
+}","[{""args"":[[2,4,6]],""expected"":4},{""args"":[[5]],""expected"":5},{""args"":[[1,2]],""expected"":1.5}]"
+2903,code,Logical errors,9,code,"This countVowels(s) should count a, e, i, o, u in any case, but it gets capital letters wrong. Fix it.",,,Compare a lower-case copy of each letter.,countVowels,"function countVowels(s) {
+  let count = 0;
+  for (const ch of s) {
+    if (""aeiou"".includes(ch)) count++;
+  }
+  return count;
+}","[{""args"":[""Apple""],""expected"":2},{""args"":[""AEIOU""],""expected"":5},{""args"":[""xyz""],""expected"":0},{""args"":[""""],""expected"":0}]"
+204,code,Hashing,10,code,"Write a function twoSum(nums, target) that returns the indices [i, j] (with i < j) of the two numbers that add up to target. Exactly one answer exists.",,,"Store each number's index in a map, and for each new number check whether target minus it is already in the map.",twoSum,"function twoSum(nums, target) {
+  // your code here
+}","[{""args"":[[2,7,11,15],9],""expected"":[0,1]},{""args"":[[3,2,4],6],""expected"":[1,2]},{""args"":[[3,3],6],""expected"":[0,1]},{""args"":[[1,5,9,14],23],""expected"":[2,3]}]"
+205,code,Arrays,10,code,Write a function maxSubarray(nums) that returns the largest sum of any non-empty run of consecutive numbers in the array.,,,"Kadane's algorithm: keep the best sum ending here, which is either this number alone or this number plus the previous best.",maxSubarray,"function maxSubarray(nums) {
+  // your code here
+}","[{""args"":[[-2,1,-3,4,-1,2,1,-5,4]],""expected"":6},{""args"":[[1]],""expected"":1},{""args"":[[5,4,-1,7,8]],""expected"":23},{""args"":[[-3,-1,-2]],""expected"":-1}]"
+207,code,Sliding window,10,code,Write a function longestUniqueSubstring(s) that returns the length of the longest part of s with no repeated characters.,,,Use a sliding window with a map of each character's last index; move the left edge past any repeat.,longestUniqueSubstring,"function longestUniqueSubstring(s) {
+  // your code here
+}","[{""args"":[""abcabcbb""],""expected"":3},{""args"":[""bbbbb""],""expected"":1},{""args"":[""pwwkew""],""expected"":3},{""args"":[""""],""expected"":0},{""args"":[""dvdf""],""expected"":3}]"
+3001,code,Mock coding round: Easy,10,code,"Write moveZeroes(nums) that returns the array with every 0 moved to the end, keeping the order of the other numbers.",,,"Write the non-zero numbers forward one by one, then fill the rest with zeros.",moveZeroes,"function moveZeroes(nums) {
+  // your code here
+}","[{""args"":[[0,1,0,3,12]],""expected"":[1,3,12,0,0]},{""args"":[[0]],""expected"":[0]},{""args"":[[1,2]],""expected"":[1,2]},{""args"":[[0,0,1]],""expected"":[1,0,0]}]"
+3002,code,Mock coding round: Easy,10,code,"nums holds n different numbers from 0 to n, with one missing. Write missingNumber(nums) in O(n) time and O(1) extra space.",,,The full sum is n(n + 1)/2. Subtract the actual sum.,missingNumber,"function missingNumber(nums) {
+  // your code here
+}","[{""args"":[[3,0,1]],""expected"":2},{""args"":[[0,1]],""expected"":2},{""args"":[[9,6,4,2,3,5,7,0,1]],""expected"":8},{""args"":[[1]],""expected"":0}]"
+3003,code,Mock coding round: Medium,10,code,Write majorityElement(nums) that returns the value appearing more than n/2 times (there always is one). Aim for O(n) time and O(1) space.,,,"Boyer–Moore voting: keep a candidate and a count; same value +1, different −1, and pick a new candidate when the count hits 0.",majorityElement,"function majorityElement(nums) {
+  // your code here
+}","[{""args"":[[3,2,3]],""expected"":3},{""args"":[[2,2,1,1,1,2,2]],""expected"":2},{""args"":[[7]],""expected"":7}]"
+1101,dsa,Programming basics,1,mcq,A computer program is best described as:,A set of instructions a computer follows|A part of the computer's hardware|A kind of compiler|A file that stores pictures,A,A program is a list of instructions that the computer carries out in order.,,,
+1102,dsa,Compiler vs interpreter,1,mcq,What does a compiler do?,Translates the whole program into machine code before it runs|Translates and runs the program one line at a time|Finds and fixes all bugs automatically|Stores the program's data,A,"A ""compiler"" translates everything first; an ""interpreter"" translates and runs line by line.",,,
+1103,dsa,Flowchart,1,mcq,"In a flowchart, which shape shows a decision (yes or no)?",Diamond|Rectangle|Oval|Parallelogram,A,"A ""diamond"" is a decision. A rectangle is a step, an oval is start or end, a parallelogram is input or output.",,,
+1104,dsa,Pseudocode,1,mcq,Pseudocode is:,"The steps of an algorithm in plain language, not tied to any programming language|Code that runs in every language|Machine code|A tool that finds errors",A,Pseudocode lets you plan the logic before choosing a language.,,,
+1105,dsa,Variables,1,mcq,"What does this print?
+let x = 5;
+x = x + 2;
+console.log(x);",5|7|52|x + 2,B,"""x"" starts at 5, then gets 5 + 2 = 7.",,,
+1106,dsa,Data types,1,mcq,"What does this print?
+console.log(typeof ""42"");",number|string|boolean|undefined,B,"Anything in quotes is a ""string"", even if it looks like a number.",,,
+1107,dsa,Keywords & identifiers,1,mcq,Which is a valid variable name in JavaScript?,2ndPlace|my-score|total_marks|let,C,"Names cannot start with a digit, cannot contain ""-"", and cannot be a keyword like ""let"".",,,
+1108,dsa,Naming conventions,1,mcq,Which name is written in camelCase?,studentmarks|StudentMarks|student_marks|studentMarks,D,"camelCase starts lower case and capitalises each new word: ""studentMarks"".",,,
+1109,dsa,Operators,1,mcq,"What does this print?
+console.log(17 % 5);",2|3|3.4|12,A,"""%"" gives the remainder: 17 = 3 × 5 + 2.",,,
+1110,dsa,Operator precedence,1,mcq,"What does this print?
+console.log(2 + 3 * 4);",20|14|24|9,B,"""*"" runs before ""+"": 3 × 4 = 12, then 2 + 12 = 14.",,,
+1111,dsa,Logical operators,1,mcq,"What does this print?
+console.log(true && !false);",true|false|undefined|It throws an error,A,"""!false"" is true, and true && true is true.",,,
+1112,dsa,Increment / decrement,1,mcq,"What does this print?
+let a = 5;
+let b = a++;
+console.log(a, b);",6 5|5 6|6 6|5 5,A,"""a++"" gives the old value (5) to b, then increases a to 6.",,,
+1113,dsa,Comparison operators,1,mcq,"What does this print?
+console.log(5 == ""5"", 5 === ""5"");",true false|false true|true true|false false,A,"""=="" converts types before comparing; ""==="" also checks the type, and number is not string.",,,
+1114,dsa,Type conversion,1,mcq,"What does this print?
+console.log(""5"" + 3);",8|53|5 3|NaN,B,"With a string, ""+"" joins text: the 3 is converted to ""3"", giving ""53"". This is implicit conversion.",,,
+1115,dsa,Type conversion,1,mcq,"What does this print?
+console.log(Number(""12"") + 3);",123|15|NaN|12 3,B,"""Number()"" converts the text to the number 12 first (explicit conversion), then 12 + 3 = 15.",,,
+1116,dsa,Decision making,1,mcq,"What does this print?
+let marks = 72;
+if (marks >= 90) console.log(""A"");
+else if (marks >= 70) console.log(""B"");
+else console.log(""C"");",A|B|C|B and C,B,"72 is not ≥ 90 but is ≥ 70, so the ""else if"" branch runs and the rest is skipped.",,,
+1117,dsa,Switch case,1,mcq,"In a switch, what happens if a matching case has no ""break""?","The cases below it run too (""fall through"")|It throws an error|Only that case runs|The switch starts again",A,"Without ""break"", execution continues into the next case.",,,
+1118,dsa,Ternary operator,1,mcq,"What does this print?
+let n = 7;
+console.log(n % 2 === 0 ? ""even"" : ""odd"");",even|odd|7|true,B,"7 % 2 is 1, so the condition is false and the ternary gives ""odd"".",,,
+1119,dsa,Bitwise operators,1,mcq,"What does this print?
+console.log(5 & 3);",1|7|8|2,A,"In binary, 101 & 011 = 001, which is 1.",,,
+103,dsa,Loops,2,mcq,"What does this print?
 let s = 0;
 for (let i = 1; i <= 4; i++) { s += i; }
 console.log(s);",4|6|10|15,C,1 + 2 + 3 + 4 = 10.,,,
-104,dsa,Searching,2,mcq,What is the time complexity of binary search on a sorted array of n items?,O(n)|O(log n)|O(1)|O(n log n),B,Each step halves the part of the array left to search.,,,
-105,dsa,Hashing,2,mcq,Which structure checks whether a word was seen before in O(1) time on average?,Hash set|Sorted array|Stack|Linked list,A,A hash set looks up a key by its hash in constant time on average.,,,
-106,dsa,Code reading,2,mcq,"What does this print?
+1201,dsa,Loops,2,mcq,"What does this print?
+for (let i = 0; i < 3; i++) console.log(i);","0, 1, 2 (one per line)|1, 2, 3 (one per line)|0, 1, 2, 3 (one per line)|0, 1 (one per line)",A,"""i"" starts at 0 and the loop stops once ""i < 3"" is false, so 0, 1 and 2 print.",,,
+1202,dsa,Loops,2,mcq,"If the condition is false from the start, how many times does a do-while loop body run?",0|1|2|Forever,B,"A ""do-while"" checks its condition after the body, so the body always runs at least once.",,,
+1203,dsa,Infinite loop,2,mcq,Which loop never stops?,for (let i = 0; i < 5; i++)|for (let i = 0; i < 5; i--)|for (let i = 10; i > 0; i--)|for (let i = 0; i < 0; i++),B,"""i--"" makes i smaller, so ""i < 5"" stays true forever.",,,
+1204,dsa,Nested loop,2,mcq,"What does this print?
+let c = 0;
+for (let i = 0; i < 3; i++)
+  for (let j = 0; j < 4; j++) c++;
+console.log(c);",7|12|3|4,B,The inner loop runs 4 times for each of the 3 outer turns: 3 × 4 = 12.,,,
+1205,dsa,Number problems,2,mcq,"What does this print?
+let n = 1234, s = 0;
+while (n > 0) {
+  s += n % 10;
+  n = Math.floor(n / 10);
+}
+console.log(s);",10|1234|4|24,A,It adds the digits one at a time from the right: 4 + 3 + 2 + 1 = 10.,,,
+1206,dsa,Number problems,2,mcq,Which expression removes the last digit of a positive whole number n in JavaScript?,n % 10|Math.floor(n / 10)|n / 10|n - 10,B,"""n % 10"" gives the last digit; ""Math.floor(n / 10)"" drops it. Plain ""n / 10"" leaves a decimal.",,,
+1207,dsa,Armstrong number,2,mcq,153 is an Armstrong number because:,1³ + 5³ + 3³ = 153|1 + 5 + 3 = 9|153 is prime|153 = 3 × 51,A,"An Armstrong number equals the sum of its digits, each raised to the number of digits: 1 + 125 + 27 = 153.",,,
+1208,dsa,Prime number,2,mcq,"To check whether n is prime, you only need to try divisors up to:",√n|n − 1|n²|10,A,"If n = a × b, one of a or b is at most √n, so a divisor would show up by then.",,,
+1209,dsa,Perfect number,2,mcq,Which is a perfect number (equal to the sum of its proper divisors)?,6|8|12|15,A,1 + 2 + 3 = 6.,,,
+1210,dsa,GCD & LCM,2,mcq,What is the LCM of 12 and 18?,6|36|72|216,B,"GCD is 6, and LCM = 12 × 18 ÷ 6 = 36.",,,
+1211,dsa,Fibonacci,2,mcq,"The Fibonacci series starts 0, 1. What is the 8th number?",8|13|21|11,B,"0, 1, 1, 2, 3, 5, 8, 13: each number is the sum of the two before it.",,,
+1212,dsa,Strong number,2,mcq,"145 is a ""strong number"" because:",1! + 4! + 5! = 145|1 + 4 + 5 = 10|145 = 5 × 29|1² + 4² + 5² = 145,A,1 + 24 + 120 = 145: the sum of the factorials of its digits.,,,
+1213,dsa,Pattern printing,2,mcq,"What does this print?
+for (let i = 1; i <= 3; i++) console.log(""*"".repeat(i));","A triangle: ""*"", ""**"", ""***""|A 3 × 3 square of stars|""***"", ""**"", ""*""|Three stars on one line",A,"Row ""i"" prints ""i"" stars, so the rows grow by one star each time.",,,
+1214,dsa,Dry run,2,mcq,A trace table is used to:,Track each variable's value step by step as code runs|Measure how fast code runs|Draw a flowchart|Store test cases,A,"A trace table is a dry run on paper: one column per variable, one row per step.",,,
+1215,dsa,Dry run,2,mcq,"What does this print?
+let x = 1;
+for (let i = 0; i < 4; i++) x = x * 2;
+console.log(x);",8|16|4|32,B,"x doubles 4 times: 2, 4, 8, 16.",,,
+104,dsa,Binary search,3,mcq,What is the time complexity of binary search on a sorted array of n items?,O(n)|O(log n)|O(1)|O(n log n),B,Each step halves the part of the array left to search.,,,
+1301,dsa,Memory representation,3,mcq,The elements of an array are stored:,Next to each other in memory|At random places in memory|In a tree|Only on disk,A,Being side by side is why any index can be reached directly.,,,
+1302,dsa,Arrays,3,mcq,"What does this print?
+const a = [10, 20, 30];
+console.log(a[1]);",10|20|30|undefined,B,"Indexes start at 0, so ""a[1]"" is the second element.",,,
+1303,dsa,Traversal,3,mcq,"What does this print?
+const a = [3, 1, 4];
+let s = 0;
+for (const x of a) s += x;
+console.log(s);",8|314|3|4,A,The loop visits every element and adds it: 3 + 1 + 4 = 8.,,,
+1304,dsa,Insertion,3,mcq,Inserting a new element at the start of an array of n items takes:,O(1)|O(n)|O(log n)|O(n²),B,Every existing element has to shift one place to the right.,,,
+1305,dsa,Deletion,3,mcq,"What does this print?
+const a = [1, 2, 3, 4];
+a.splice(1, 1);
+console.log(a.join("",""));","1,3,4|2,3,4|1,2,4|1,2,3",A,"""splice(1, 1)"" removes 1 element starting at index 1, which is the 2.",,,
+1306,dsa,Update,3,mcq,"What does this print?
+const a = [5, 6, 7];
+a[2] = 9;
+console.log(a.join("",""));","5,6,7|5,6,9|9,6,7|5,9,7",B,Index 2 is the third element; it becomes 9.,,,
+1307,dsa,Linear search,3,mcq,"In the worst case, how many elements does linear search check in an array of n?",1|log n|n|n²,C,"If the item is last or missing, every element is checked.",,,
+1308,dsa,Binary search,3,mcq,Binary search only works when the array is:,Sorted|Of even length|Small|Free of zeros,A,Halving only makes sense if everything left of the middle is smaller and everything right is larger.,,,
+1309,dsa,Binary search,3,mcq,"At most how many comparisons does binary search need for 1,000 sorted items?","10|100|500|1,000",A,"Each comparison halves the range, and 2¹⁰ = 1,024 ≥ 1,000.",,,
+1310,dsa,Array problems,3,mcq,"What is the second largest distinct value in [4, 9, 2, 9, 7]?",9|7|4|2,B,The largest is 9 (twice); the next distinct value down is 7.,,,
+1311,dsa,Rotation,3,mcq,"Rotate [1, 2, 3, 4, 5] to the right by 2. What do you get?","[4, 5, 1, 2, 3]|[3, 4, 5, 1, 2]|[2, 3, 4, 5, 1]|[5, 4, 3, 2, 1]",A,The last 2 elements move to the front.,,,
+1312,dsa,Prefix sum,3,mcq,"What are the prefix sums of [2, 4, 1, 3]?","[2, 6, 7, 10]|[2, 4, 1, 3]|[10, 8, 4, 3]|[2, 8, 8, 24]",A,"Each entry is the total so far: 2, 2+4, 2+4+1, 2+4+1+3.",,,
+1313,dsa,Prefix sum,3,mcq,"Once prefix sums are built, the sum of any range i..j takes:",O(1)|O(n)|O(log n)|O(n²),A,It is one subtraction: prefix[j] − prefix[i − 1].,,,
+1314,dsa,Sliding window,3,mcq,"What is the largest sum of 3 consecutive numbers in [1, 4, 2, 10, 2, 3, 1, 0, 20]?",16|21|24|14,B,Slide a window of 3 and track the best: 1 + 0 + 20 = 21 beats 4 + 2 + 10 = 16.,,,
+1315,dsa,Frequency,3,mcq,"What does this print?
+const f = {};
+for (const x of [2, 3, 2, 2]) f[x] = (f[x] || 0) + 1;
+console.log(f[2]);",1|2|3|4,C,The object counts each value; 2 appears three times.,,,
+101,dsa,Big-O,4,mcq,What is the time complexity of reading arr[i] from an array?,O(1)|O(n)|O(log n)|O(n²),A,An array stores items next to each other in memory so any index is reached directly.,,,
+105,dsa,Brute force vs optimised,4,mcq,Which structure checks whether a word was seen before in O(1) time on average?,Hash set|Sorted array|Stack|Linked list,A,A hash set looks up a key by its hash in constant time on average.,,,
+1401,dsa,Algorithms,4,mcq,An algorithm is:,"A finite, clear set of steps that solves a problem|Any computer program|A programming language|A kind of data structure",A,An algorithm is the method; a program is one way to write it down.,,,
+1402,dsa,Algorithms,4,mcq,Which is NOT a property of a good algorithm?,It finishes after a finite number of steps|Each step is clear|It gives the correct output|It must be written in Python,D,An algorithm does not depend on a language.,,,
+1403,dsa,Brute force vs optimised,4,mcq,Checking every pair in an array to find two numbers that add up to a target takes:,O(n)|O(n log n)|O(n²)|O(1),C,There are about n × n / 2 pairs. A hash map brings it down to O(n).,,,
+1404,dsa,Big-O,4,mcq,"Roughly how many times does this loop run?
+for (let i = 1; i < n; i *= 2) { }",n|log n|n²|√n,B,"""i"" doubles each time, so it reaches n after about log₂ n steps.",,,
+1405,dsa,Big-O,4,mcq,"Two loops, each from 0 to n, one after the other (not nested). The time complexity is:",O(n)|O(n²)|O(2ⁿ)|O(log n),A,"n + n = 2n, and constants are dropped: O(n). Nested loops would be O(n²).",,,
+1406,dsa,Space complexity,4,mcq,Making a copy of an n-element array uses extra space of:,O(1)|O(n)|O(n²)|O(log n),B,The copy needs room for all n elements.,,,
+1407,dsa,Big-O,4,mcq,Which grows fastest as n gets large?,O(n²)|O(n log n)|O(2ⁿ)|O(n³),C,Exponential growth overtakes any power of n.,,,
+1408,dsa,Big-O,4,mcq,Listing every ordering (permutation) of n different items takes:,O(n)|O(n²)|O(2ⁿ)|O(n!),D,"There are n! orderings: n choices for the first, n − 1 for the second, and so on.",,,
+1409,dsa,"Best, average, worst case",4,mcq,What is the best case of linear search?,O(1)|O(n)|O(log n)|O(n²),A,The item is the first one checked.,,,
+1410,dsa,"Best, average, worst case",4,mcq,"When people give an algorithm's Big-O, they usually mean:",The worst case|The best case|The exact time in seconds|Memory only,A,The worst case is a guarantee: it never does worse than that.,,,
+1411,dsa,Big-O,4,mcq,"For n = 1,000, about how many steps does an O(n²) algorithm take?","1,000|10,000|1,000,000|1,000,000,000",C,"1,000 × 1,000 = 1,000,000. An O(n log n) one would take about 10,000.",,,
+106,dsa,Sorting,5,mcq,"What does this print?
 const a = [3, 1, 2];
 a.sort();
 console.log(a.join(""""));",312|123|321|132,B,"sort() puts the items in order 1, 2, 3, and join("""") gives ""123"".",,,
-107,dsa,Sorting,3,mcq,What is the worst-case time complexity of quicksort?,O(n log n)|O(n²)|O(n)|O(log n),B,"If the pivot is always the smallest or largest item, each split removes only one item.",,,
-108,dsa,Trees,3,mcq,Which traversal of a binary search tree visits the values in sorted order?,Preorder|Inorder|Postorder|Level order,B,"Inorder visits left subtree, node, then right subtree, which is ascending order in a BST.",,,
-109,dsa,Graphs,3,mcq,"In an unweighted graph, breadth-first search (BFS) from a node finds:",The shortest path by number of edges|The longest path|A minimum spanning tree|A topological order,A,BFS explores nodes in rings of distance 1 then 2 and so on so it reaches each node by the fewest edges.,,,
-110,dsa,Heaps,4,mcq,What is the time complexity of building a heap from n items bottom-up?,O(n)|O(n log n)|O(log n)|O(n²),A,"Most nodes are near the bottom and move only a little, so the total work adds up to O(n).",,,
-111,dsa,Graphs,4,mcq,When does Dijkstra's algorithm give wrong answers?,When the graph has cycles|When edges have negative weights|When the graph is undirected|When the graph is disconnected,B,"Dijkstra assumes a settled node's distance can never get smaller, which negative edges break.",,,
-112,dsa,Recursion,4,mcq,What does the recurrence T(n) = 2T(n/2) + n solve to?,O(n)|O(n log n)|O(n²)|O(log n),B,"There are log n levels and each level does n work in total, like merge sort.",,,
-201,code,Arrays,1,code,Write a function sumArray(nums) that returns the sum of all numbers in the array. An empty array has sum 0.,,,"Loop over the array and add each number to a running total.",sumArray,"function sumArray(nums) {
-  // your code here
-}","[{""args"":[[1,2,3]],""expected"":6},{""args"":[[]],""expected"":0},{""args"":[[-5,10,-2]],""expected"":3},{""args"":[[100]],""expected"":100}]"
-202,code,Strings,1,code,"Write a function reverseString(s) that returns the string reversed. For example, ""abc"" becomes ""cba"".",,,"Split into characters, reverse, and join, or build the result from the end.",reverseString,"function reverseString(s) {
-  // your code here
-}","[{""args"":[""abc""],""expected"":""cba""},{""args"":[""""],""expected"":""""},{""args"":[""racecar""],""expected"":""racecar""},{""args"":[""Hello World""],""expected"":""dlroW olleH""}]"
-203,code,Strings,2,code,"Write a function isPalindrome(s) that returns true if s reads the same forwards and backwards, ignoring case and anything that is not a letter or digit.",,,"Keep only letters and digits in lower case, then compare from both ends.",isPalindrome,"function isPalindrome(s) {
-  // your code here
-}","[{""args"":[""A man, a plan, a canal: Panama""],""expected"":true},{""args"":[""race a car""],""expected"":false},{""args"":["" ""],""expected"":true},{""args"":[""No lemon, no melon""],""expected"":true}]"
-204,code,Hashing,2,code,"Write a function twoSum(nums, target) that returns the indices [i, j] (with i < j) of the two numbers that add up to target. Exactly one answer exists.",,,"Store each number's index in a map, and for each new number check whether target minus it is already in the map.",twoSum,"function twoSum(nums, target) {
-  // your code here
-}","[{""args"":[[2,7,11,15],9],""expected"":[0,1]},{""args"":[[3,2,4],6],""expected"":[1,2]},{""args"":[[3,3],6],""expected"":[0,1]},{""args"":[[1,5,9,14],23],""expected"":[2,3]}]"
-205,code,Arrays,3,code,Write a function maxSubarray(nums) that returns the largest sum of any non-empty run of consecutive numbers in the array.,,,"Kadane's algorithm: keep the best sum ending here, which is either this number alone or this number plus the previous best.",maxSubarray,"function maxSubarray(nums) {
-  // your code here
-}","[{""args"":[[-2,1,-3,4,-1,2,1,-5,4]],""expected"":6},{""args"":[[1]],""expected"":1},{""args"":[[5,4,-1,7,8]],""expected"":23},{""args"":[[-3,-1,-2]],""expected"":-1}]"
-206,code,Stacks and queues,3,code,"Write a function validParentheses(s) that returns true if every bracket in s ( (), [], {} ) is closed by the same type in the right order.",,,"Push each opening bracket onto a stack; on a closing bracket, the top of the stack must be its match.",validParentheses,"function validParentheses(s) {
-  // your code here
-}","[{""args"":[""()[]{}""],""expected"":true},{""args"":[""(]""],""expected"":false},{""args"":[""([{}])""],""expected"":true},{""args"":[""((""],""expected"":false},{""args"":[""""],""expected"":true}]"
-207,code,Sliding window,4,code,Write a function longestUniqueSubstring(s) that returns the length of the longest part of s with no repeated characters.,,,"Use a sliding window with a map of each character's last index; move the left edge past any repeat.",longestUniqueSubstring,"function longestUniqueSubstring(s) {
-  // your code here
-}","[{""args"":[""abcabcbb""],""expected"":3},{""args"":[""bbbbb""],""expected"":1},{""args"":[""pwwkew""],""expected"":3},{""args"":[""""],""expected"":0},{""args"":[""dvdf""],""expected"":3}]"
-208,code,Graphs,4,code,"Write a function numberOfIslands(grid) that counts islands in a grid of ""1"" (land) and ""0"" (water). Land cells joined up, down, left or right form one island.",,,"Scan every cell; when you find unvisited land, count an island and flood-fill all land joined to it.",numberOfIslands,"function numberOfIslands(grid) {
-  // your code here
-}","[{""args"":[[[""1"",""1"",""0""],[""1"",""0"",""0""],[""0"",""0"",""1""]]],""expected"":2},{""args"":[[[""0""]]],""expected"":0},{""args"":[[[""1"",""0"",""1""],[""0"",""1"",""0""],[""1"",""0"",""1""]]],""expected"":5},{""args"":[[[""1"",""1""],[""1"",""1""]]],""expected"":1}]"
+107,dsa,Quick sort,5,mcq,What is the worst-case time complexity of quicksort?,O(n log n)|O(n²)|O(n)|O(log n),B,"If the pivot is always the smallest or largest item, each split removes only one item.",,,
+112,dsa,Merge sort,5,mcq,What does the recurrence T(n) = 2T(n/2) + n solve to?,O(n)|O(n log n)|O(n²)|O(log n),B,"There are log n levels and each level does n work in total, like merge sort.",,,
+1501,dsa,Bubble sort,5,mcq,"After one full pass of bubble sort (ascending) on [5, 1, 4, 2], the array is:","[1, 4, 2, 5]|[1, 2, 4, 5]|[5, 4, 2, 1]|[1, 5, 4, 2]",A,"Neighbours swap when out of order, so the 5 ""bubbles"" to the end: [1, 4, 2, 5].",,,
+1502,dsa,Selection sort,5,mcq,Selection sort works by:,Repeatedly picking the smallest remaining item and putting it in place|Swapping neighbours that are out of order|Splitting in halves and merging|Choosing a pivot and partitioning,A,"Each pass ""selects"" the minimum of what is left.",,,
+1503,dsa,Insertion sort,5,mcq,Insertion sort is fastest when the input is:,Already almost sorted|In reverse order|Random|All different,A,"Each item only moves a little, so it runs close to O(n).",,,
+1504,dsa,Merge sort,5,mcq,What is merge sort's worst-case time complexity?,O(n)|O(n log n)|O(n²)|O(log n),B,It always splits in half (log n levels) and merges n items per level.,,,
+1505,dsa,Merge sort,5,mcq,How much extra space does merge sort use on an array?,O(1)|O(log n)|O(n)|O(n²),C,Merging needs a temporary array as big as the input.,,,
+1506,dsa,Stable vs unstable,5,mcq,"A sort is called ""stable"" if:",Equal items keep their original order|It never crashes|It uses no extra memory|It always runs in O(n log n),A,"Stability matters when sorting records by one field, like students by marks.",,,
+1507,dsa,Stable vs unstable,5,mcq,Which of these is usually NOT stable?,Quick sort|Merge sort|Insertion sort|Bubble sort,A,Partitioning can jump equal items past each other.,,,
+1508,dsa,In-place vs out-place,5,mcq,Which sort is in-place (needs only O(1) extra space)?,Insertion sort|Merge sort on an array|Both|Neither,A,Insertion sort shifts items inside the same array; merge sort needs a second array.,,,
+1509,dsa,When to use which sort,5,mcq,Which is a good choice for 20 items that are already nearly sorted?,Insertion sort|Merge sort|Selection sort|Bubble sort without an early stop,A,"For small, nearly sorted input, insertion sort does very little work.",,,
+1510,dsa,Sorting,5,mcq,"What does this print?
+console.log([10, 9, 1].sort().join("",""));","1,9,10|1,10,9|10,9,1|9,10,1",B,"Without a compare function, ""sort()"" compares as text, and ""10"" comes before ""9"". Use sort((a, b) => a - b).",,,
+1511,dsa,Quick sort,5,mcq,What is quick sort's average time complexity?,O(n log n)|O(n²)|O(n)|O(log n),A,"With reasonable pivots, the array splits roughly in half each time.",,,
+1601,dsa,Linked list,6,mcq,A node in a singly linked list holds:,A value and a link to the next node|Only a value|An index|A whole array,A,"Nodes are chained by their ""next"" links; the last one points to null.",,,
+1602,dsa,Linked list,6,mcq,Reaching the k-th element of a linked list takes:,O(1)|O(k)|O(log k)|O(k²),B,"You must follow ""next"" links one by one from the head.",,,
+1603,dsa,Linked list,6,mcq,Adding a new node at the head of a linked list takes:,O(1)|O(n)|O(log n)|O(n²),A,"Point the new node at the old head, and it becomes the head. Nothing shifts.",,,
+1604,dsa,Linked list,6,mcq,Linked lists are better than arrays at:,Adding and removing at the front|Reading any element by index|Using less memory per item|Binary search,A,Arrays must shift everything; lists just relink.,,,
+1605,dsa,Linked list,6,mcq,"Reversing a singly linked list in place, how many pointers do you keep while walking it?","1|2|3 (previous, current, next)|n",C,"Save ""next"", point ""current"" back at ""previous"", then move both forward.",,,
+1606,dsa,Recursion,6,mcq,What is a base case in recursion?,The condition where the function stops calling itself|The first line of the program|The largest possible input|A loop counter,A,"Without a base case, the calls never end.",,,
+1607,dsa,Recursion,6,mcq,"What does this print?
+function f(n) {
+  return n <= 1 ? 1 : n * f(n - 1);
+}
+console.log(f(5));",15|120|24|5,B,This is factorial: 5 × 4 × 3 × 2 × 1 = 120.,,,
+1608,dsa,Recursion,6,mcq,"What does this print?
+function s(n) {
+  if (n === 0) return 0;
+  return n + s(n - 1);
+}
+console.log(s(4));",10|4|24|0,A,4 + 3 + 2 + 1 + 0 = 10.,,,
+1609,dsa,Recursion,6,mcq,"What does this print?
+function p(n) {
+  if (n === 0) return;
+  p(n - 1);
+  console.log(n);
+}
+p(3);","1, 2, 3 (one per line)|3, 2, 1 (one per line)|3|0, 1, 2, 3 (one per line)",A,"The print comes after the recursive call, so the smallest call prints first.",,,
+1610,dsa,Recursion,6,mcq,A recursive function with no base case will:,Keep calling itself until the call stack overflows|Return 0|Run once|Return undefined at once,A,"Every call waits on the call stack; with no end, the stack runs out.",,,
+1611,dsa,Recursion,6,mcq,"Plain recursive Fibonacci, fib(n) = fib(n − 1) + fib(n − 2), takes about:",O(n)|O(log n)|O(2ⁿ)|O(n²),C,"Each call makes two more, recomputing the same values again and again.",,,
+102,dsa,Stack,7,mcq,Which data structure follows Last In First Out (LIFO)?,Queue|Stack|Array|Linked list,B,"A stack removes the item added most recently, like a pile of plates.",,,
+1701,dsa,Stack operations,7,mcq,"What does this print?
+const s = [];
+s.push(1); s.push(2); s.push(3);
+s.pop();
+console.log(s[s.length - 1]);",1|2|3|undefined,B,"""pop"" removes the last one pushed (3), so 2 is now on top.",,,
+1702,dsa,Stack operations,7,mcq,Push and pop on a stack take:,O(1)|O(n)|O(log n)|O(n²),A,Both only touch the top.,,,
+1703,dsa,Balanced parentheses,7,mcq,Which string has balanced brackets?,([)]|(()|{[()]}|())(,C,"Every opening bracket closes in reverse order: ""("" then ""["" then ""{"".",,,
+1704,dsa,Next greater element,7,mcq,"What is the next greater element for each of [4, 5, 2, 25]? (−1 if none)","[5, 25, 25, −1]|[5, 25, −1, −1]|[25, 25, 25, −1]|[−1, 4, 5, 2]",A,"For each item, look right for the first bigger one: 4→5, 5→25, 2→25, 25→none.",,,
+1705,dsa,Previous smaller element,7,mcq,"What is the previous smaller element for each of [4, 10, 5, 8]? (−1 if none)","[−1, 4, 4, 5]|[−1, −1, 4, 5]|[4, 5, 8, −1]|[−1, 4, 10, 5]",A,"Look left for the nearest smaller value: none, 4, 4, 5.",,,
+1706,dsa,Stack using array,7,mcq,"""Stack underflow"" means:",Popping from an empty stack|Pushing onto a full stack|Reading the top item|Sorting the stack,A,Underflow is popping when empty; overflow is pushing when full.,,,
+1707,dsa,Expression evaluation,7,mcq,"What is the value of the postfix expression ""2 3 4 * +""?",14|20|24|9,A,"Push 2, 3, 4; ""*"" pops 3 and 4 to make 12; ""+"" pops 2 and 12 to make 14.",,,
+1708,dsa,Stack,7,mcq,"An editor's ""undo"" is best built with a:",Stack|Queue|Sorted array|Set,A,"Undo reverses the most recent change first: last in, first out.",,,
+1801,dsa,Queue,8,mcq,A queue follows:,"First In, First Out (FIFO)|Last In, First Out (LIFO)|Random order|Sorted order",A,Like a line at a ticket counter.,,,
+1802,dsa,Queue operations,8,mcq,"What does this print?
+const q = [];
+q.push(""a""); q.push(""b""); q.push(""c"");
+q.shift();
+console.log(q[0]);",a|b|c|undefined,B,"""shift"" removes from the front (""a""), so ""b"" is now first.",,,
+1803,dsa,Circular queue,8,mcq,A circular queue fixes which problem of a simple array queue?,Empty slots at the front can't be reused|It runs too fast|It can't hold numbers|It needs sorting,A,"The indexes wrap around, so freed slots at the front are used again.",,,
+1804,dsa,Circular queue,8,mcq,"In a circular queue of size 5, the index after 4 is:",0|5|1|4,A,next = (4 + 1) % 5 = 0.,,,
+1805,dsa,Queue using stack,8,mcq,"A queue made from two stacks has dequeue cost, averaged over many operations, of:",O(1)|O(n)|O(log n)|O(n²),A,"Each item moves from the ""in"" stack to the ""out"" stack only once.",,,
+1806,dsa,Deque,8,mcq,A deque (double-ended queue) lets you:,Add and remove at both ends|Only add at the back|Only remove from the front|Only read by index,A,It is a stack and a queue in one.,,,
+1807,dsa,Queue applications,8,mcq,Which of these uses a queue?,Print jobs waiting their turn|Undo in an editor|Checking balanced brackets|Reversing a word,A,Jobs are served in the order they arrive. The others use a stack.,,,
+1901,dsa,Types of errors,9,mcq,A missing closing bracket is which kind of error?,Syntax error|Logical error|Runtime error|Not an error,A,"The code breaks the language's grammar, so it cannot run at all.",,,
+1902,dsa,Types of errors,9,mcq,The code runs without crashing but gives the wrong answer. This is a:,Logical error|Syntax error|Compilation error|Hardware fault,A,"Logic errors are the hardest: nothing complains, the result is just wrong.",,,
+1903,dsa,Off-by-one errors,9,mcq,"What does this print?
+const a = [1, 2, 3];
+let s = 0;
+for (let i = 0; i <= a.length; i++) s += a[i];
+console.log(s);",6|NaN|3|It throws an error,B,"""<="" goes one step too far: a[3] is undefined, and 6 + undefined is NaN. Use ""<"".",,,
+1904,dsa,Null reference,9,mcq,"What happens when this runs?
+const user = null;
+console.log(user.name);",It throws a TypeError|It prints null|It prints undefined|It prints an empty line,A,"You cannot read a property of null. Check ""if (user)"" first, or use ""user?.name"".",,,
+1905,dsa,Debugging,9,mcq,"""Print debugging"" means:",Adding console.log lines to see values while the code runs|Printing the code on paper|Deleting code until it works|Running the code faster,A,Printing values at key points shows where they first go wrong.,,,
+1906,dsa,Debugging,9,mcq,"In a debugger, ""Step into"" on a line that calls a function:",Goes inside the function so you can run it line by line|Runs the whole function and stops after it|Stops the program|Restarts the program,A,"""Step over"" runs the call in one go; ""Step into"" walks through it.",,,
+1907,dsa,Integer overflow,9,mcq,"What does this print?
+console.log(2 ** 53 === 2 ** 53 + 1);",true|false|It throws an error|undefined,A,"JavaScript numbers lose precision above 2⁵³, so adding 1 changes nothing. Other languages overflow instead. Use BigInt for huge whole numbers.",,,
+1908,dsa,Wrong base case,9,mcq,"What happens when f(5) is called?
+function f(n) {
+  if (n === 0) return 1;
+  return n * f(n - 2);
+}",It never reaches the base case and the stack overflows|It returns 15|It returns 120|It returns 0,A,"5, 3, 1, −1, … skips 0. A safer base case is ""n <= 0"".",,,
+1909,dsa,Wrong loop conditions,9,mcq,"How many times does this loop run?
+let i = 10;
+while (i > 0) {
+  i++;
+}",It never ends|10 times|0 times|Once,A,"""i"" grows, so ""i > 0"" stays true. It should be ""i--"".",,,
+2001,dsa,Problem-solving framework,10,mcq,What is the first step of the problem-solving framework?,Understand the problem|Write the code|Optimise|Test,A,"Then: inputs and outputs, edge cases, brute force, complexity, optimise, dry run, code, test, refactor.",,,
+2002,dsa,Problem-solving framework,10,mcq,Why write a brute-force solution first?,It gives a correct answer to optimise and test against|It is always the fastest|Interviewers don't accept optimised code|It uses less memory,A,A simple correct solution is the baseline for anything cleverer.,,,
+2003,dsa,Edge cases,10,mcq,"Which is an edge case for ""find the largest number in an array""?",An empty array|An array of 5 numbers|A sorted array of 10 numbers|An array of positive numbers,A,"Also think of one element, all equal, and all negative.",,,
+2004,dsa,Code optimisation,10,mcq,"With a hash map, the two-sum problem takes:",O(n)|O(n²)|O(log n)|O(n log n),A,"For each number, check in O(1) whether its partner has been seen.",,,
+2005,dsa,Code optimisation,10,mcq,Kadane's algorithm finds:,The largest sum of a run of consecutive numbers|The shortest path in a graph|The median|Duplicate values,A,"At each number, either extend the current run or start a new one.",,,
+2006,dsa,Mock interview,10,mcq,"In an interview, when you're stuck, the best move is to:",Think aloud and try a small example by hand|Stay silent until you have the full answer|Start typing code at random|Ask to skip the question,A,Interviewers grade your thinking. A dry run on a small case often shows the way.,,,

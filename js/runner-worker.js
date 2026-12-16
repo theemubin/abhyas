@@ -1,12 +1,17 @@
 // Runs a learner's JavaScript against the test cases, inside a Web Worker so
 // a slow or endless loop can be stopped without freezing the page.
+//
+// A test either checks what the function returns ({"args", "expected"}) or
+// what it prints with console.log ({"args", "output"}), for pattern printing.
+// Printed output is compared line by line, ignoring spaces at line ends.
 
-function same(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+import { checkTest } from './judge.js';
 
 self.onmessage = (e) => {
   const { code, functionName, tests } = e.data;
-  const logs = [];
-  const console = { log: (...xs) => logs.push(xs.map(x => typeof x === 'string' ? x : JSON.stringify(x)).join(' ')) };
+  let logs = [];
+  const fmt = x => (x !== null && typeof x === 'object' ? JSON.stringify(x) : String(x));
+  const console = { log: (...xs) => logs.push(xs.map(fmt).join(' ')) };
   let fn;
   try {
     fn = new Function('console', `"use strict";\n${code}\n;return typeof ${functionName} === 'function' ? ${functionName} : undefined;`)(console);
@@ -18,14 +23,17 @@ self.onmessage = (e) => {
     self.postMessage({ error: `Write a function named ${functionName}.`, results: [], logs });
     return;
   }
+  const allLogs = [];
   const results = tests.map((t, i) => {
+    logs = [];
     try {
-      const args = structuredClone(t.args);
-      const got = fn(...args);
-      return { i, pass: same(got, t.expected), got, expected: t.expected, args: t.args };
+      const got = fn(...structuredClone(t.args));
+      const r = checkTest(t, got, logs);
+      if ('expected' in t) allLogs.push(...logs);
+      return { i, args: t.args, ...r };
     } catch (err) {
-      return { i, pass: false, error: err.message, expected: t.expected, args: t.args };
+      return { i, pass: false, error: err.message, args: t.args, expected: t.expected, output: t.output };
     }
   });
-  self.postMessage({ results, logs: logs.slice(0, 50) });
+  self.postMessage({ results, logs: allLogs.slice(0, 50) });
 };

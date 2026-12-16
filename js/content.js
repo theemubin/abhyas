@@ -4,16 +4,11 @@
 // leaves the app empty.
 
 import { parseCSV } from './csv.js';
+import { TRACKS, levelNums } from './tracks.js';
+export { TRACKS, TRACK_BLURB } from './tracks.js';
 
 export const COLUMNS = ['id', 'track', 'topic', 'level', 'type', 'question', 'options', 'answer',
   'explanation', 'function_name', 'starter_code', 'tests'];
-export const TRACKS = { aptitude: 'Aptitude', dsa: 'DSA Concepts', code: 'DSA Coding' };
-export const TRACK_BLURB = {
-  aptitude: 'Quant, reasoning and verbal, CAT, CSAT and placement style',
-  dsa: 'Complexity, data structures and reading code, as quick multiple choice',
-  code: 'Write real functions and check them against test cases',
-};
-export const LEVELS = { 1: 'Foundation', 2: 'Intermediate', 3: 'Advanced', 4: 'Expert' };
 
 // Turns a raw CSV row into a question, or returns an error string.
 export function normalise(row) {
@@ -35,7 +30,7 @@ export function normalise(row) {
   if (!q.id) return 'missing id';
   if (!TRACKS[q.track]) return `id ${q.id}: track must be aptitude, dsa or code`;
   if ((q.track === 'code') !== (q.type === 'code')) return `id ${q.id}: coding questions go in track code, and track code holds only coding questions`;
-  if (![1, 2, 3, 4].includes(q.level)) return `id ${q.id}: level must be 1 to 4`;
+  if (!levelNums(q.track).includes(q.level)) return `id ${q.id}: level must be ${levelNums(q.track)[0]} to ${levelNums(q.track).at(-1)} for ${q.track}`;
   if (!q.question) return `id ${q.id}: question is empty`;
   if (q.type === 'mcq') {
     if (q.options.length < 2) return `id ${q.id}: needs at least 2 options separated by |`;
@@ -44,8 +39,8 @@ export function normalise(row) {
   } else if (q.type === 'code') {
     if (!/^[A-Za-z_$][\w$]*$/.test(q.functionName)) return `id ${q.id}: function_name is not a valid name`;
     try { q.tests = JSON.parse(row.tests || '[]'); } catch { return `id ${q.id}: tests is not valid JSON`; }
-    if (!Array.isArray(q.tests) || !q.tests.length || !q.tests.every(t => Array.isArray(t.args) && 'expected' in t)) {
-      return `id ${q.id}: tests must be a list of {"args": [...], "expected": ...}`;
+    if (!Array.isArray(q.tests) || !q.tests.length || !q.tests.every(t => Array.isArray(t.args) && ('expected' in t || 'output' in t))) {
+      return `id ${q.id}: tests must be a list of {"args": [...], "expected": ...} or {"args": [...], "output": "..."}`;
     }
   } else return `id ${q.id}: type must be mcq or code`;
   return q;

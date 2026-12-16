@@ -155,3 +155,7 @@ code { background: var(--bg); padding: 1px 5px; border-radius: 5px; font-size: .
 .track-foot { display: flex; justify-content: space-between; align-items: center; }
 .chev { font-size: 1.8rem; line-height: 1; color: var(--accent); font-weight: 700; }
 a.card.track:active { transform: scale(.99); }
+.days { font-size: .75rem; color: var(--accent-2-dark); font-weight: 600; margin-left: 4px; white-space: nowrap; }
+.cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+.cmp pre { background: var(--bg); color: var(--ink); padding: 8px; border-radius: 8px; margin: 2px 0 0; font-size: .85rem; overflow-x: auto; }
+.snippet { background: #2b2140; color: #f4effa; padding: 12px 14px; border-radius: 10px; font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace; overflow-x: auto; margin: -4px 0 14px; white-space: pre; }
