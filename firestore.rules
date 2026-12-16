@@ -1,0 +1,48 @@
+rules_version = '2';
+// Who can read and write what. Deploy with: firebase deploy --only firestore:rules
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && exists(/databases/$(db)/documents/admins/$(request.auth.uid)); }
+    function isMemberOf(gid) { return signedIn() && exists(/databases/$(db)/documents/groups/$(gid)/members/$(request.auth.uid)); }
+    function isTeacherOf(gid) { return signedIn() && get(/databases/$(db)/documents/groups/$(gid)).data.teacherUid == request.auth.uid; }
+
+    // Questions: anyone can read, only admins write.
+    match /questions/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Admins are added by hand in the Firebase console.
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // Join codes point to a group.
+    match /codes/{code} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.teacherUid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    match /groups/{gid} {
+      allow read: if signedIn() && (resource.data.teacherUid == request.auth.uid || isMemberOf(gid));
+      allow create: if signedIn() && request.resource.data.teacherUid == request.auth.uid;
+      allow update, delete: if signedIn() && resource.data.teacherUid == request.auth.uid;
+
+      match /members/{uid} {
+        allow read: if isTeacherOf(gid) || (signedIn() && request.auth.uid == uid);
+        allow create, update: if signedIn() && request.auth.uid == uid;
+        allow delete: if isTeacherOf(gid) || (signedIn() && request.auth.uid == uid);
+      }
+
+      // Learners add their own attempts; only the teacher reads them.
+      match /attempts/{aid} {
+        allow read: if isTeacherOf(gid);
+        allow create: if isMemberOf(gid) && request.resource.data.uid == request.auth.uid;
+        allow update, delete: if false;
+      }
+    }
+  }
+}

@@ -1,0 +1,75 @@
+id,track,topic,level,type,question,options,answer,explanation,function_name,starter_code,tests
+1,aptitude,Percentages,1,mcq,What is 25% of 240?,50|60|70|80,B,"25% is one quarter, and 240 ÷ 4 = 60.",,,
+2,aptitude,Number series,1,mcq,"Find the next number: 2, 4, 8, 16, ?",24|30|32|34,C,Each number is double the one before it: 16 × 2 = 32.,,,
+3,aptitude,Profit and loss,1,mcq,A shirt bought for ₹400 is sold for ₹500. What is the profit percentage?,20%|25%|30%|15%,B,"Profit is ₹100 on a cost of ₹400, and 100 ÷ 400 = 25%.",,,
+4,aptitude,Coding-decoding,1,mcq,"If ""CAT"" is written as ""DBU"", how is ""DOG"" written?",EPH|EOH|DPH|FPH,A,"Each letter moves one place forward: D→E, O→P, G→H.",,,
+5,aptitude,Ratios,1,mcq,What is the ratio 30 : 45 in its simplest form?,2 : 3|3 : 2|1 : 2|3 : 4,A,Divide both by 15: 30 ÷ 15 = 2 and 45 ÷ 15 = 3.,,,
+6,aptitude,Speed and distance,1,mcq,A car covers 180 km in 3 hours. What is its average speed?,50 km/h|60 km/h|70 km/h|90 km/h,B,Speed = distance ÷ time = 180 ÷ 3 = 60 km/h.,,,
+7,aptitude,Verbal,1,mcq,"Choose the word closest in meaning to ""abundant"".",scarce|plentiful|rare|tiny,B,"""Abundant"" means present in large amounts, which is ""plentiful"".",,,
+8,aptitude,Averages,1,mcq,"What is the average of 10, 20, 30 and 40?",20|25|30|35,B,The total is 100 and there are 4 numbers: 100 ÷ 4 = 25.,,,
+9,aptitude,Time and work,2,mcq,"A can finish a job in 10 days and B in 15 days. Working together, how many days do they take?",5|6|7.5|8,B,"Together they do 1/10 + 1/15 = 5/30 = 1/6 of the job a day, so 6 days.",,,
+10,aptitude,Percentages,2,mcq,A price rises by 20% and then falls by 20%. What is the overall change?,No change|4% decrease|4% increase|2% decrease,B,"100 → 120 → 96, so the price ends 4% lower.",,,
+11,aptitude,Number series,2,mcq,"Find the next number: 3, 6, 11, 18, 27, ?",36|38|40|35,B,"The gaps are 3, 5, 7, 9, so the next gap is 11: 27 + 11 = 38.",,,
+12,aptitude,Blood relations,2,mcq,"Pointing to a man, Riya says, ""He is the son of my mother's only brother."" How is he related to Riya?",Brother|Uncle|Cousin|Nephew,C,"Her mother's brother is her uncle, and her uncle's son is her cousin.",,,
+13,aptitude,Speed and distance,2,mcq,A 150 m long train runs at 54 km/h. How long does it take to pass a pole?,8 seconds|10 seconds|12 seconds|15 seconds,B,"54 km/h = 15 m/s, and 150 ÷ 15 = 10 seconds.",,,
+14,aptitude,Interest,2,mcq,What is the simple interest on ₹5000 at 8% a year for 3 years?,₹1000|₹1200|₹1500|₹1800,B,SI = 5000 × 8 × 3 ÷ 100 = ₹1200.,,,
+15,aptitude,Syllogism,2,mcq,"All roses are flowers. Some flowers are red. Does it follow that some roses are red?",Definitely true|Definitely false|Cannot be determined|Only if all flowers are red,C,"The red flowers may or may not include any roses, so we cannot tell.",,,
+16,aptitude,Probability,2,mcq,Two dice are thrown. What is the probability that the sum is 7?,1/6|1/12|5/36|7/36,A,"6 of the 36 outcomes give 7 (1+6, 2+5, 3+4 and reversed), and 6/36 = 1/6.",,,
+17,aptitude,Permutations,3,mcq,"In how many ways can the letters of ""LEVEL"" be arranged?",30|60|120|20,A,"5 letters with L twice and E twice: 5! ÷ (2! × 2!) = 120 ÷ 4 = 30.",,,
+18,aptitude,Boats and streams,3,mcq,"A boat goes 12 km/h in still water and the stream flows at 4 km/h. How long does a 64 km trip downstream and back take?",10 hours|12 hours|14 hours|16 hours,B,"Downstream 16 km/h takes 4 hours, upstream 8 km/h takes 8 hours: 12 hours in all.",,,
+19,aptitude,Mixtures,3,mcq,60 litres of milk and water are in the ratio 2 : 1. How much water must be added to make the ratio 1 : 1?,10 litres|15 litres|20 litres|30 litres,C,"There are 40 L of milk and 20 L of water, so 20 L more water makes them equal.",,,
+20,aptitude,Interest,3,mcq,What is the compound interest on ₹10000 at 10% a year for 2 years?,₹2000|₹2100|₹2200|₹2050,B,"10000 × 1.1 × 1.1 = 12100, so the interest is ₹2100.",,,
+21,aptitude,Partnership,3,mcq,"A, B and C invest ₹20000, ₹30000 and ₹50000. Out of a profit of ₹25000, what is B's share?",₹6000|₹7500|₹10000|₹12500,B,"B put in 30000 of 100000, which is 30%, and 30% of 25000 = ₹7500.",,,
+22,aptitude,Data interpretation,3,mcq,"A company's sales were ₹80 lakh in 2023, ₹100 lakh in 2024 and ₹130 lakh in 2025. What was the growth from 2024 to 2025?",25%|30%|50%|62.5%,B,"Sales rose by 30 lakh on a base of 100 lakh, which is 30%.",,,
+23,aptitude,Clocks,3,mcq,What is the angle between the hour and minute hands at 3:40?,120°|130°|140°|150°,B,"The hour hand is at 90 + 40 × 0.5 = 110°, the minute hand at 240°: 240 − 110 = 130°.",,,
+24,aptitude,Number system,3,mcq,How many divisors does 360 have?,18|20|24|30,C,"360 = 2³ × 3² × 5, so it has (3+1)(2+1)(1+1) = 24 divisors.",,,
+25,aptitude,Pipes and cisterns,4,mcq,"Two pipes fill a tank in 12 and 15 hours, and an outlet empties it in 20 hours. With all three open, how long does the tank take to fill?",8 hours|10 hours|12 hours|15 hours,B,"1/12 + 1/15 − 1/20 = (5 + 4 − 3)/60 = 1/10, so 10 hours.",,,
+26,aptitude,Number system,4,mcq,What is the remainder when 2^100 is divided by 7?,1|2|4|6,B,"2³ = 8 leaves remainder 1, and 100 = 3 × 33 + 1, so 2^100 leaves the same remainder as 2¹, which is 2.",,,
+27,aptitude,Combinations,4,mcq,A committee of 3 is chosen from 5 men and 4 women. In how many ways can it have at least one woman?,64|74|80|84,B,"All committees: C(9,3) = 84. All-men: C(5,3) = 10. So 84 − 10 = 74.",,,
+28,aptitude,Percentages,4,mcq,Successive discounts of 20% and 10% equal which single discount?,28%|30%|25%|32%,A,"100 → 80 → 72, so the total discount is 28%.",,,
+29,aptitude,Speed and distance,4,mcq,A train passes a 300 m platform in 30 seconds and a man standing still in 15 seconds. How long is the train?,150 m|200 m|300 m|450 m,C,"Passing the man takes L/v = 15 and the platform (L + 300)/v = 30, so 300/v = 15 and L = 300 m.",,,
+30,aptitude,Time and work,4,mcq,"A is twice as fast as B, and together they finish a job in 18 days. How long would A take alone?",24 days|27 days|36 days|54 days,B,"If B does b a day, A does 2b, and 3b = 1/18, so b = 1/54 and A does 1/27: 27 days.",,,
+31,aptitude,Averages,4,mcq,The average of 5 consecutive odd numbers is 61. What is the largest of them?,63|65|67|69,B,"The numbers are 57, 59, 61, 63, 65, so the largest is 65.",,,
+32,aptitude,Number system,4,mcq,What is the unit digit of 7^2026?,1|3|7|9,D,"Unit digits of powers of 7 repeat 7, 9, 3, 1. 2026 leaves remainder 2 when divided by 4, so the digit is 9.",,,
+101,dsa,Complexity,1,mcq,What is the time complexity of reading arr[i] from an array?,O(1)|O(n)|O(log n)|O(n²),A,An array stores items next to each other in memory so any index is reached directly.,,,
+102,dsa,Stacks and queues,1,mcq,Which data structure follows Last In First Out (LIFO)?,Queue|Stack|Array|Linked list,B,"A stack removes the item added most recently, like a pile of plates.",,,
+103,dsa,Code reading,1,mcq,"What does this print?
+let s = 0;
+for (let i = 1; i <= 4; i++) { s += i; }
+console.log(s);",4|6|10|15,C,1 + 2 + 3 + 4 = 10.,,,
+104,dsa,Searching,2,mcq,What is the time complexity of binary search on a sorted array of n items?,O(n)|O(log n)|O(1)|O(n log n),B,Each step halves the part of the array left to search.,,,
+105,dsa,Hashing,2,mcq,Which structure checks whether a word was seen before in O(1) time on average?,Hash set|Sorted array|Stack|Linked list,A,A hash set looks up a key by its hash in constant time on average.,,,
+106,dsa,Code reading,2,mcq,"What does this print?
+const a = [3, 1, 2];
+a.sort();
+console.log(a.join(""""));",312|123|321|132,B,"sort() puts the items in order 1, 2, 3, and join("""") gives ""123"".",,,
+107,dsa,Sorting,3,mcq,What is the worst-case time complexity of quicksort?,O(n log n)|O(n²)|O(n)|O(log n),B,"If the pivot is always the smallest or largest item, each split removes only one item.",,,
+108,dsa,Trees,3,mcq,Which traversal of a binary search tree visits the values in sorted order?,Preorder|Inorder|Postorder|Level order,B,"Inorder visits left subtree, node, then right subtree, which is ascending order in a BST.",,,
+109,dsa,Graphs,3,mcq,"In an unweighted graph, breadth-first search (BFS) from a node finds:",The shortest path by number of edges|The longest path|A minimum spanning tree|A topological order,A,BFS explores nodes in rings of distance 1 then 2 and so on so it reaches each node by the fewest edges.,,,
+110,dsa,Heaps,4,mcq,What is the time complexity of building a heap from n items bottom-up?,O(n)|O(n log n)|O(log n)|O(n²),A,"Most nodes are near the bottom and move only a little, so the total work adds up to O(n).",,,
+111,dsa,Graphs,4,mcq,When does Dijkstra's algorithm give wrong answers?,When the graph has cycles|When edges have negative weights|When the graph is undirected|When the graph is disconnected,B,"Dijkstra assumes a settled node's distance can never get smaller, which negative edges break.",,,
+112,dsa,Recursion,4,mcq,What does the recurrence T(n) = 2T(n/2) + n solve to?,O(n)|O(n log n)|O(n²)|O(log n),B,"There are log n levels and each level does n work in total, like merge sort.",,,
+201,dsa,Arrays,1,code,Write a function sumArray(nums) that returns the sum of all numbers in the array. An empty array has sum 0.,,,"Loop over the array and add each number to a running total.",sumArray,"function sumArray(nums) {
+  // your code here
+}","[{""args"":[[1,2,3]],""expected"":6},{""args"":[[]],""expected"":0},{""args"":[[-5,10,-2]],""expected"":3},{""args"":[[100]],""expected"":100}]"
+202,dsa,Strings,1,code,"Write a function reverseString(s) that returns the string reversed. For example, ""abc"" becomes ""cba"".",,,"Split into characters, reverse, and join, or build the result from the end.",reverseString,"function reverseString(s) {
+  // your code here
+}","[{""args"":[""abc""],""expected"":""cba""},{""args"":[""""],""expected"":""""},{""args"":[""racecar""],""expected"":""racecar""},{""args"":[""Hello World""],""expected"":""dlroW olleH""}]"
+203,dsa,Strings,2,code,"Write a function isPalindrome(s) that returns true if s reads the same forwards and backwards, ignoring case and anything that is not a letter or digit.",,,"Keep only letters and digits in lower case, then compare from both ends.",isPalindrome,"function isPalindrome(s) {
+  // your code here
+}","[{""args"":[""A man, a plan, a canal: Panama""],""expected"":true},{""args"":[""race a car""],""expected"":false},{""args"":["" ""],""expected"":true},{""args"":[""No lemon, no melon""],""expected"":true}]"
+204,dsa,Hashing,2,code,"Write a function twoSum(nums, target) that returns the indices [i, j] (with i < j) of the two numbers that add up to target. Exactly one answer exists.",,,"Store each number's index in a map, and for each new number check whether target minus it is already in the map.",twoSum,"function twoSum(nums, target) {
+  // your code here
+}","[{""args"":[[2,7,11,15],9],""expected"":[0,1]},{""args"":[[3,2,4],6],""expected"":[1,2]},{""args"":[[3,3],6],""expected"":[0,1]},{""args"":[[1,5,9,14],23],""expected"":[2,3]}]"
+205,dsa,Arrays,3,code,Write a function maxSubarray(nums) that returns the largest sum of any non-empty run of consecutive numbers in the array.,,,"Kadane's algorithm: keep the best sum ending here, which is either this number alone or this number plus the previous best.",maxSubarray,"function maxSubarray(nums) {
+  // your code here
+}","[{""args"":[[-2,1,-3,4,-1,2,1,-5,4]],""expected"":6},{""args"":[[1]],""expected"":1},{""args"":[[5,4,-1,7,8]],""expected"":23},{""args"":[[-3,-1,-2]],""expected"":-1}]"
+206,dsa,Stacks and queues,3,code,"Write a function validParentheses(s) that returns true if every bracket in s ( (), [], {} ) is closed by the same type in the right order.",,,"Push each opening bracket onto a stack; on a closing bracket, the top of the stack must be its match.",validParentheses,"function validParentheses(s) {
+  // your code here
+}","[{""args"":[""()[]{}""],""expected"":true},{""args"":[""(]""],""expected"":false},{""args"":[""([{}])""],""expected"":true},{""args"":[""((""],""expected"":false},{""args"":[""""],""expected"":true}]"
+207,dsa,Sliding window,4,code,Write a function longestUniqueSubstring(s) that returns the length of the longest part of s with no repeated characters.,,,"Use a sliding window with a map of each character's last index; move the left edge past any repeat.",longestUniqueSubstring,"function longestUniqueSubstring(s) {
+  // your code here
+}","[{""args"":[""abcabcbb""],""expected"":3},{""args"":[""bbbbb""],""expected"":1},{""args"":[""pwwkew""],""expected"":3},{""args"":[""""],""expected"":0},{""args"":[""dvdf""],""expected"":3}]"
+208,dsa,Graphs,4,code,"Write a function numberOfIslands(grid) that counts islands in a grid of ""1"" (land) and ""0"" (water). Land cells joined up, down, left or right form one island.",,,"Scan every cell; when you find unvisited land, count an island and flood-fill all land joined to it.",numberOfIslands,"function numberOfIslands(grid) {
+  // your code here
+}","[{""args"":[[[""1"",""1"",""0""],[""1"",""0"",""0""],[""0"",""0"",""1""]]],""expected"":2},{""args"":[[[""0""]]],""expected"":0},{""args"":[[[""1"",""0"",""1""],[""0"",""1"",""0""],[""1"",""0"",""1""]]],""expected"":5},{""args"":[[[""1"",""1""],[""1"",""1""]]],""expected"":1}]"
