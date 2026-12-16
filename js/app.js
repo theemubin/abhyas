@@ -1,4 +1,4 @@
-import { parseQuestions, merge, toRow, normalise, COLUMNS, TRACKS, LEVELS } from './content.js';
+import { parseQuestions, merge, toRow, normalise, COLUMNS, TRACKS, TRACK_BLURB, LEVELS } from './content.js';
 import * as E from './engine.js';
 import * as S from './store.js';
 import { toCSV, parseCSV } from './csv.js';
@@ -36,15 +36,15 @@ function persist() { S.saveProgress(state.progress); }
 
 // ---------- router ----------
 const routes = {
-  '': home, 'q': questionScreen, 'progress': progressScreen, 'groups': groupsScreen,
+  '': home, 'q': questionScreen, 'path': pathScreen, 'progress': progressScreen, 'groups': groupsScreen,
   'teacher': teacherScreen, 'admin': adminScreen, 'settings': settingsScreen,
 };
 
 function route() {
   const [name, ...args] = location.hash.replace(/^#\/?/, '').split('/');
+  window.scrollTo(0, 0);
   (routes[name] || home)(...args.map(decodeURIComponent));
   document.querySelectorAll('nav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#/${name}` || (name === '' && a.getAttribute('href') === '#/')));
-  window.scrollTo(0, 0);
 }
 
 // ---------- home ----------
@@ -57,12 +57,15 @@ function home() {
     const status = E.levelStatus(state.questions, p, track)[lvl];
     const next = E.nextQuestion(state.questions, p, track);
     return `
-      <a class="card track" href="#/q/${track}">
-        <div class="track-head"><h2>${TRACKS[track]}</h2><span class="pill">Level ${lvl} · ${LEVELS[lvl]}</span></div>
-        <div class="bar"><span style="width:${status.total ? 100 * status.solved / status.total : 0}%"></span></div>
-        <p class="muted">${status.solved} of ${status.total} solved at this level</p>
-        <p class="next">${next ? `Next: ${esc(next.topic)}` : 'No questions yet'}</p>
-      </a>`;
+      <article class="card track">
+        <a class="track-link" href="#/path/${track}">
+          <div class="track-head"><h2>${TRACKS[track]}</h2><span class="pill">Level ${lvl} · ${LEVELS[lvl]}</span></div>
+          <p class="muted">${TRACK_BLURB[track]}</p>
+          <div class="bar"><span style="width:${status.total ? 100 * status.solved / status.total : 0}%"></span></div>
+          <p class="muted">${status.solved} of ${status.total} solved at this level · <span class="link-text">See your path →</span></p>
+        </a>
+        ${next ? `<a class="button primary block" href="#/q/${track}">Continue: ${esc(next.topic)}</a>` : '<p class="muted">No questions yet</p>'}
+      </article>`;
   }).join('');
   view().innerHTML = `
     <section class="hero">
@@ -77,16 +80,51 @@ function home() {
     ${cards}`;
 }
 
+// ---------- path ----------
+const LOCK = '<svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><rect x="2" y="9" width="16" height="12" rx="3" fill="#b9b4cf"/><path d="M6 9V6a4 4 0 0 1 8 0v3" fill="none" stroke="#b9b4cf" stroke-width="3"/></svg>';
+function pathScreen(track) {
+  if (!TRACKS[track]) return home();
+  const nodes = E.path(state.questions, state.progress, track);
+  const max = E.unlockedLevel(state.questions, state.progress, track);
+  const status = E.levelStatus(state.questions, state.progress, track);
+  const done = nodes.filter(n => n.state === 'done').length;
+  let html = '', i = 0;
+  for (const level of [1, 2, 3, 4]) {
+    const items = nodes.filter(n => n.q.level === level);
+    if (!items.length) continue;
+    const locked = level > max;
+    html += `<div class="stage ${locked ? 'locked' : ''} ${status[level].done ? 'cleared' : ''}">
+      <div class="stage-head"><span class="stage-num">${level}</span><div><b>${LEVELS[level]}</b><br><span class="muted">${locked ? `Finish ${LEVELS[level - 1]} to unlock` : `${status[level].solved} of ${status[level].total} solved${status[level].done ? ' · cleared' : ''}`}</span></div></div>
+      <ol class="trail">${items.map(n => {
+        const offset = [0, 1, 2, 1, 0, -1, -2, -1][i++ % 8];
+        const label = n.state === 'done' ? '✓' : n.state === 'locked' ? LOCK : String(i);
+        const inner = `<span class="dot">${label}</span><span class="node-topic">${esc(n.q.topic)}</span>`;
+        return `<li class="node ${n.state}" style="--x:${offset}">${n.state === 'locked' ? `<span class="node-btn" aria-label="Locked">${inner}</span>` : `<a class="node-btn" href="#/q/${track}/${n.q.id}" aria-label="${esc(n.q.topic)}${n.state === 'done' ? ', solved' : ''}">${inner}</a>`}</li>`;
+      }).join('')}</ol>
+    </div>`;
+  }
+  const next = E.nextQuestion(state.questions, state.progress, track);
+  view().innerHTML = `
+    <div class="q-head"><a href="#/" class="back">← Home</a><span class="pill">${done} of ${nodes.length} solved</span></div>
+    <h1>${TRACKS[track]}</h1>
+    <p class="muted">${TRACK_BLURB[track]}</p>
+    <div class="path">${html}</div>
+    ${next ? `<div class="sticky-cta"><a class="button primary block" href="#/q/${track}">${done ? 'Continue' : 'Start'}: ${esc(next.topic)}</a></div>` : ''}`;
+  const cur = view().querySelector('.node.current');
+  if (cur) cur.scrollIntoView({ block: 'center' });
+}
+
 // ---------- question ----------
 function questionScreen(track, id) {
   if (!TRACKS[track]) return home();
   let q = id ? state.questions.find(x => x.id === id) : E.nextQuestion(state.questions, state.progress, track);
   if (!q) { view().innerHTML = `<p class="card">No questions here yet.</p>`; return; }
+  if (q.track !== track || q.level > E.unlockedLevel(state.questions, state.progress, track)) { location.hash = `#/path/${track}`; return; }
   state.current = { q, openedAt: Date.now(), tries: 0, done: false };
   const solvedBefore = !!state.progress.solved[q.id];
   const head = `
     <div class="q-head">
-      <a href="#/" class="back">← Home</a>
+      <a href="#/path/${q.track}" class="back">← Path</a>
       <span class="pill">${TRACKS[q.track]} · Level ${q.level} · ${esc(q.topic)}</span>
     </div>
     ${(() => { const pos = E.positionInLevel(state.questions, state.progress, q); return `
@@ -309,8 +347,8 @@ async function teacherScreen(gid) {
     const prog = { attempts: m.attempts.map(a => ({ ...a })) };
     const s = E.summary([...m.attempts].sort((a, b) => a.ts - b.ts));
     const lastTs = Math.max(0, ...m.attempts.map(a => a.ts));
-    const lvl = t => Math.max(0, ...m.attempts.filter(a => a.track === t && a.correct).map(a => a.level));
-    return { ...m, ...s, streak: E.streak(prog), activeDays: days.size, last: lastTs ? new Date(lastTs).toLocaleDateString() : '—', aptLevel: lvl('aptitude'), dsaLevel: lvl('dsa') };
+    const lvl = t => Math.max(0, ...m.attempts.filter(a => (a.track === t || (t === 'code' && a.type === 'code')) && a.correct).map(a => a.level));
+    return { ...m, ...s, streak: E.streak(prog), activeDays: days.size, last: lastTs ? new Date(lastTs).toLocaleDateString() : '—', aptLevel: lvl('aptitude'), dsaLevel: lvl('dsa'), codeLevel: lvl('code') };
   }).sort((a, b) => b.solved - a.solved);
 
   // Solves per day for the last 14 days.
@@ -335,8 +373,8 @@ async function teacherScreen(gid) {
     <article class="card">
       <div class="track-head"><h2>Learners</h2><button class="ghost small" id="export">Export CSV</button></div>
       <div class="table-wrap"><table>
-        <thead><tr><th>Name</th><th>Solved</th><th>Accuracy</th><th>Avg time</th><th>Streak</th><th>Apt lvl</th><th>DSA lvl</th><th>Last active</th></tr></thead>
-        <tbody>${rows.map(r => `<tr><td>${esc(r.name)}</td><td>${r.solved}</td><td>${r.accuracy}%</td><td>${r.avgTimeSec}s</td><td>${r.streak}</td><td>${r.aptLevel || '—'}</td><td>${r.dsaLevel || '—'}</td><td>${r.last}</td></tr>`).join('') || '<tr><td colspan="8" class="muted">No learners yet. Share the code above.</td></tr>'}</tbody>
+        <thead><tr><th>Name</th><th>Solved</th><th>Accuracy</th><th>Avg time</th><th>Streak</th><th>Aptitude</th><th>Concepts</th><th>Coding</th><th>Last active</th></tr></thead>
+        <tbody>${rows.map(r => `<tr><td>${esc(r.name)}</td><td>${r.solved}</td><td>${r.accuracy}%</td><td>${r.avgTimeSec}s</td><td>${r.streak}</td><td>${r.aptLevel || '—'}</td><td>${r.dsaLevel || '—'}</td><td>${r.codeLevel || '—'}</td><td>${r.last}</td></tr>`).join('') || '<tr><td colspan="9" class="muted">No learners yet. Share the code above.</td></tr>'}</tbody>
       </table></div>
     </article>`;
   $('#export').addEventListener('click', () => {
@@ -420,7 +458,7 @@ function settingsScreen() {
   view().innerHTML = `
     <article class="card">
       <h2>Start at your level</h2>
-      <p class="muted">Already practise on a coding site? We can unlock DSA levels from your profile. It never moves you down.</p>
+      <p class="muted">Already practise on a coding site? We can unlock DSA levels in both DSA sections from your profile. It never moves you down.</p>
       <form id="cf" class="row"><input name="h" placeholder="Codeforces handle" required><button class="primary">Check</button></form>
       ${leetcodeAvailable() ? `<form id="lc" class="row"><input name="h" placeholder="LeetCode username" required><button class="primary">Check</button></form>` : ''}
       <p id="ext-result"></p>
@@ -435,8 +473,10 @@ function settingsScreen() {
     <p class="muted center">Free, no ads, works offline. <a href="privacy.html">Privacy</a></p>`;
   const setStart = (track, level, detail) => {
     const cur = E.unlockedLevel(state.questions, state.progress, track);
-    if (level > cur) { state.progress.startLevel[track] = level; persist(); }
-    $('#ext-result').innerHTML = `<span class="ok">${esc(detail)} → ${TRACKS[track]} level ${Math.max(level, cur)}.</span>`;
+    const tracks = track === 'dsa' ? ['dsa', 'code'] : [track];
+    for (const t of tracks) if (level > E.unlockedLevel(state.questions, state.progress, t)) state.progress.startLevel[t] = level;
+    persist();
+    $('#ext-result').innerHTML = `<span class="ok">${esc(detail)} → DSA Concepts and DSA Coding from level ${Math.max(level, cur)}.</span>`;
   };
   $('#cf').addEventListener('submit', async e => {
     e.preventDefault(); $('#ext-result').textContent = 'Checking…';

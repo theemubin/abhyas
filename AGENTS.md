@@ -4,7 +4,7 @@ Rules for anyone, person or AI, working in this repo. `CLAUDE.md` imports this f
 
 ## What this is
 
-Abhyas: a free, offline micro-learning app with two sections, **Aptitude** (CAT, UPSC CSAT and placement style) and **DSA**. Each section has four levels: Foundation, Intermediate, Advanced, Expert. Learners solve at least one question a day to keep their streak, and can solve as many as they like. Teachers create groups and see their learners' progress. Admins bulk upload and export questions.
+Abhyas: a free, offline micro-learning app with three sections: **Aptitude** (CAT, UPSC CSAT and placement style), **DSA Concepts** (multiple choice) and **DSA Coding** (write a function, checked against test cases). Each section is shown as a quest-style path: solved stops, the current stop, open stops and locked levels. Each section has four levels: Foundation, Intermediate, Advanced, Expert. Learners solve at least one question a day to keep their streak, and can solve as many as they like. Teachers create groups and see their learners' progress. Admins bulk upload and export questions.
 
 It is a static web app (PWA) on GitHub Pages. The same app goes to Play as an Android app through a Trusted Web Activity (`store/play-twa.md`).
 
@@ -13,7 +13,7 @@ It is a static web app (PWA) on GitHub Pages. The same app goes to Play as an An
 | Path | What |
 |---|---|
 | `index.html`, `css/style.css` | The page and its look |
-| `js/app.js` | Screens and routing (`#/`, `#/q/<track>`, `#/progress`, `#/groups`, `#/teacher/<id>`, `#/admin`, `#/settings`) |
+| `js/app.js` | Screens and routing (`#/`, `#/path/<track>`, `#/q/<track>`, `#/progress`, `#/groups`, `#/teacher/<id>`, `#/admin`, `#/settings`) |
 | `js/engine.js` | Levels, next question, streaks, stats. Pure functions, tested |
 | `js/content.js`, `js/csv.js` | Question format, CSV parse and export, validation |
 | `js/runner.js`, `js/runner-worker.js` | Runs learners' JavaScript against test cases in a Web Worker, with a 3 s limit |
@@ -48,7 +48,7 @@ It is a static web app (PWA) on GitHub Pages. The same app goes to Play as an An
 | Column | Notes |
 |---|---|
 | `id` | Unique and permanent. Aptitude 1–99…, DSA MCQ 101…, DSA code 201… by convention |
-| `track` | `aptitude` or `dsa` |
+| `track` | `aptitude`, `dsa` (DSA Concepts, MCQ only) or `code` (DSA Coding, code only) |
 | `topic` | Free text, e.g. `Percentages`, `Graphs` |
 | `level` | 1 to 4 |
 | `type` | `mcq` or `code` |

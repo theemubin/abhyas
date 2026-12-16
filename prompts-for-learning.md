@@ -19,3 +19,9 @@ Every prompt that changed this app, word for word. (Spoken prompts are transcrib
 > But continuing, no? It's continuing. I'm. I think I've solved around ten or so, but it's keep moving forward. I'm not able to so- see how much it is going to s- uh, be there.
 
 > Mhm. Yeah, I think we can. I think we can pause on every tenth question, and see. Let's move next. Let's move next, kind of thing.
+
+## 2026-12-16: three sections and a quest-style path
+
+> Right. So maybe we can divide this in three question, three sections. Uh, so right now in DS in two question, one for just MCQs, and uh, the compiler kind of question which needs compiler and different questions. So there can be two sections under DSA. So they can choose a path. Um, and uh, we need to also see that it shows as a path kind of uh, pattern, like as we move forward, like we keep unlocking and moving forward. Uh, just like a quest, uh, what happens in games. So think like that as well.
+
+> Keep pushing as you move forward.

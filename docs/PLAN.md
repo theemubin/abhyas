@@ -21,7 +21,7 @@ Practice apps for aptitude and DSA are either paywalled, full of ads, or a huge 
 
 **In**
 
-- Two sections, Aptitude and DSA, each with four levels (Foundation, Intermediate, Advanced, Expert).
+- Three sections, Aptitude, DSA Concepts (multiple choice) and DSA Coding (write code), each with four levels (Foundation, Intermediate, Advanced, Expert), shown as a quest-style path the learner unlocks stop by stop.
 - A micro-learning path: the next question is the first unsolved one at the lowest unlocked level. Finishing a level unlocks the next.
 - Daily streak: at least one correct answer a day. A daily goal of three, no daily limit.
 - Aptitude as multiple choice, CAT/CSAT/placement style.

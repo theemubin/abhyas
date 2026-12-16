@@ -7,7 +7,12 @@ import { parseCSV } from './csv.js';
 
 export const COLUMNS = ['id', 'track', 'topic', 'level', 'type', 'question', 'options', 'answer',
   'explanation', 'function_name', 'starter_code', 'tests'];
-export const TRACKS = { aptitude: 'Aptitude', dsa: 'DSA' };
+export const TRACKS = { aptitude: 'Aptitude', dsa: 'DSA Concepts', code: 'DSA Coding' };
+export const TRACK_BLURB = {
+  aptitude: 'Quant, reasoning and verbal, CAT, CSAT and placement style',
+  dsa: 'Complexity, data structures and reading code, as quick multiple choice',
+  code: 'Write real functions and check them against test cases',
+};
 export const LEVELS = { 1: 'Foundation', 2: 'Intermediate', 3: 'Advanced', 4: 'Expert' };
 
 // Turns a raw CSV row into a question, or returns an error string.
@@ -28,7 +33,8 @@ export function normalise(row) {
   };
   if (/^(1|true|yes)$/i.test(String(row.retired || '').trim())) q.retired = true;
   if (!q.id) return 'missing id';
-  if (!TRACKS[q.track]) return `id ${q.id}: track must be aptitude or dsa`;
+  if (!TRACKS[q.track]) return `id ${q.id}: track must be aptitude, dsa or code`;
+  if ((q.track === 'code') !== (q.type === 'code')) return `id ${q.id}: coding questions go in track code, and track code holds only coding questions`;
   if (![1, 2, 3, 4].includes(q.level)) return `id ${q.id}: level must be 1 to 4`;
   if (!q.question) return `id ${q.id}: question is empty`;
   if (q.type === 'mcq') {

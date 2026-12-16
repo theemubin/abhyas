@@ -13,7 +13,7 @@
 export const DAILY_GOAL = 3;
 
 export function emptyProgress() {
-  return { solved: {}, attempts: [], unlocked: { aptitude: 1, dsa: 1 }, startLevel: {} };
+  return { solved: {}, attempts: [], unlocked: { aptitude: 1, dsa: 1, code: 1 }, startLevel: {} };
 }
 
 export function dayKey(date = new Date()) {
@@ -79,6 +79,17 @@ export function checkpoint(progress, track) {
   const times = [...firstSolve.values()].sort((a, b) => a - b);
   const since = times.length > CHECKPOINT ? times[times.length - CHECKPOINT - 1] : 0;
   return { count, ...summary(progress.attempts.filter(a => a.track === track && a.ts > since)) };
+}
+
+// Every question in a section in path order, with its state for the map:
+// done, current (the next one to do) or locked.
+export function path(questions, progress, track) {
+  const max = unlockedLevel(questions, progress, track);
+  const next = nextQuestion(questions, progress, track);
+  return questions.filter(q => q.track === track).sort((a, b) => a.level - b.level || byOrder(a, b)).map(q => ({
+    q,
+    state: progress.solved[q.id] ? 'done' : (next && next.id === q.id && !progress.solved[next.id]) ? 'current' : q.level > max ? 'locked' : 'open',
+  }));
 }
 
 export function checkMcq(q, choiceLetter) {

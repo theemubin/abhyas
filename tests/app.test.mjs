@@ -16,7 +16,7 @@ test('question file has no errors', () => {
 });
 
 test('every track has questions at all four levels', () => {
-  for (const track of ['aptitude', 'dsa']) for (const level of [1, 2, 3, 4]) {
+  for (const track of ['aptitude', 'dsa', 'code']) for (const level of [1, 2, 3, 4]) {
     assert.ok(questions.some(q => q.track === track && q.level === level), `${track} level ${level}`);
   }
 });
@@ -123,4 +123,23 @@ test('a checkpoint comes after every 10 solves in a section', () => {
   assert.equal(E.checkpoint(p, 'dsa'), null);
   p = E.recordAttempt(questions, p, apt[10], { correct: true, timeMs: 1, now: t++ }).progress;
   assert.equal(E.checkpoint(p, 'aptitude'), null);
+});
+
+test('coding questions live in their own section', () => {
+  assert.ok(questions.filter(q => q.track === 'code').every(q => q.type === 'code'));
+  assert.ok(questions.filter(q => q.track !== 'code').every(q => q.type === 'mcq'));
+  const r = parseQuestions('id,track,topic,level,type,question,options,answer\n9,dsa,X,1,code,Q,,\n');
+  assert.equal(r.questions.length, 0);
+});
+
+test('the path marks done, current, open and locked stops', () => {
+  let p = E.emptyProgress();
+  const first = E.path(questions, p, 'aptitude');
+  assert.equal(first[0].state, 'current');
+  assert.ok(first.filter(n => n.q.level === 2).every(n => n.state === 'locked'));
+  p = E.recordAttempt(questions, p, first[0].q, { correct: true, timeMs: 1 }).progress;
+  const after = E.path(questions, p, 'aptitude');
+  assert.equal(after[0].state, 'done');
+  assert.equal(after[1].state, 'current');
+  assert.equal(after[2].state, 'open');
 });
