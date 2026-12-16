@@ -57,6 +57,30 @@ export function nextQuestion(questions, progress, track, { topic = null, skip = 
   return pool.sort((a, b) => (progress.solved[a.id] || 0) - (progress.solved[b.id] || 0))[0] || null;
 }
 
+// Where a question sits in its level, for "Question 4 of 13".
+export function positionInLevel(questions, progress, q) {
+  const qs = questions.filter(x => x.track === q.track && x.level === q.level).sort(byOrder);
+  const solved = qs.filter(x => progress.solved[x.id]).length;
+  return { n: progress.solved[q.id] ? qs.findIndex(x => x.id === q.id) + 1 : Math.min(solved + 1, qs.length), total: qs.length, solved };
+}
+
+// Every CHECKPOINT questions solved in a section, the learner gets a pause
+// with a short recap before moving on.
+export const CHECKPOINT = 10;
+
+export function checkpoint(progress, track) {
+  const ids = Object.keys(progress.solved);
+  const solvedInTrack = new Set(progress.attempts.filter(a => a.track === track && a.correct && ids.includes(a.qid)).map(a => a.qid));
+  const count = solvedInTrack.size;
+  if (!count || count % CHECKPOINT !== 0) return null;
+  // The attempts since the previous checkpoint.
+  const firstSolve = new Map();
+  for (const a of progress.attempts) if (a.track === track && a.correct && !firstSolve.has(a.qid)) firstSolve.set(a.qid, a.ts);
+  const times = [...firstSolve.values()].sort((a, b) => a - b);
+  const since = times.length > CHECKPOINT ? times[times.length - CHECKPOINT - 1] : 0;
+  return { count, ...summary(progress.attempts.filter(a => a.track === track && a.ts > since)) };
+}
+
 export function checkMcq(q, choiceLetter) {
   return String(choiceLetter).toUpperCase() === q.answer;
 }

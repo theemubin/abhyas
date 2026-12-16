@@ -97,3 +97,30 @@ test('no daily limit, and the goal counts distinct questions', () => {
   assert.equal(t.solved, 5);
   assert.ok(t.streakSafe);
 });
+
+test('position in level counts up as questions are solved', () => {
+  let p = E.emptyProgress();
+  const lvl1 = questions.filter(q => q.track === 'aptitude' && q.level === 1);
+  let pos = E.positionInLevel(questions, p, lvl1[0]);
+  assert.deepEqual([pos.n, pos.total, pos.solved], [1, lvl1.length, 0]);
+  p = E.recordAttempt(questions, p, lvl1[0], { correct: true, timeMs: 1 }).progress;
+  pos = E.positionInLevel(questions, p, lvl1[1]);
+  assert.deepEqual([pos.n, pos.solved], [2, 1]);
+});
+
+test('a checkpoint comes after every 10 solves in a section', () => {
+  let p = E.emptyProgress();
+  const apt = questions.filter(q => q.track === 'aptitude');
+  let t = 1;
+  for (let i = 0; i < 9; i++) p = E.recordAttempt(questions, p, apt[i], { correct: true, timeMs: 2000, now: t++ }).progress;
+  assert.equal(E.checkpoint(p, 'aptitude'), null);
+  p = E.recordAttempt(questions, p, apt[9], { correct: false, timeMs: 1000, now: t++ }).progress;
+  assert.equal(E.checkpoint(p, 'aptitude'), null); // a wrong answer is not a solve
+  p = E.recordAttempt(questions, p, apt[9], { correct: true, timeMs: 4000, now: t++ }).progress;
+  const cp = E.checkpoint(p, 'aptitude');
+  assert.equal(cp.count, 10);
+  assert.equal(cp.accuracy, 90);
+  assert.equal(E.checkpoint(p, 'dsa'), null);
+  p = E.recordAttempt(questions, p, apt[10], { correct: true, timeMs: 1, now: t++ }).progress;
+  assert.equal(E.checkpoint(p, 'aptitude'), null);
+});

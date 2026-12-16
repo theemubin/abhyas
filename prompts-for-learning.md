@@ -13,3 +13,9 @@ Every prompt that changed this app, word for word. (Spoken prompts are transcrib
 > the basic uh, things so wondering if that is possible for example the dsa uh, level 1 or dsa level 2 is done so all the questions there are and fixed question but later on we can add question and that's the functionality i want but it's a very micro learning app where uh, it just picks up from a lower level of uh, uh, problem solving and goes forward. So two sections in that. One is aptitude and another is data, data uh, structure and algorithm.
 
 > Actually, more than more than three question can be done per day. Uh, that's my say, but at least one to ensure the streak uh, for the on the app.
+
+## 2026-12-16: progress counter and a pause every 10 questions
+
+> But continuing, no? It's continuing. I'm. I think I've solved around ten or so, but it's keep moving forward. I'm not able to so- see how much it is going to s- uh, be there.
+
+> Mhm. Yeah, I think we can. I think we can pause on every tenth question, and see. Let's move next. Let's move next, kind of thing.

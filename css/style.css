@@ -68,3 +68,7 @@ th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line
 th { color: var(--muted); font-weight: 600; }
 .errors { font-size: .85rem; color: var(--bad); }
 code { background: var(--bg); padding: 1px 5px; border-radius: 5px; font-size: .85em; }
+.q-progress { display: flex; justify-content: space-between; font-size: .85rem; color: var(--muted); margin: 2px 0 4px; }
+.bar.thin { height: 5px; margin: 0 0 12px; }
+.checkpoint { background: #f0edfd; border-radius: 12px; padding: 14px; margin-top: 12px; }
+.checkpoint h3 { margin-top: 0; }

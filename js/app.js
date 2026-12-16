@@ -89,6 +89,9 @@ function questionScreen(track, id) {
       <a href="#/" class="back">← Home</a>
       <span class="pill">${TRACKS[q.track]} · Level ${q.level} · ${esc(q.topic)}</span>
     </div>
+    ${(() => { const pos = E.positionInLevel(state.questions, state.progress, q); return `
+    <div class="q-progress"><span>Question ${pos.n} of ${pos.total} in ${LEVELS[q.level]}</span><span>${pos.solved} solved</span></div>
+    <div class="bar thin"><span style="width:${pos.total ? 100 * pos.solved / pos.total : 0}%"></span></div>`; })()}
     ${solvedBefore ? '<p class="muted">Revision: you solved this before.</p>' : ''}`;
   if (q.type === 'mcq') {
     view().innerHTML = `${head}
@@ -132,8 +135,22 @@ function finish(correct) {
 
 function nextButtons(track, levelUp) {
   const today = E.todayStats(state.progress);
+  const cp = E.checkpoint(state.progress, track);
+  const lvlMsg = levelUp ? `<p class="levelup">Level ${levelUp - 1} done. ${LEVELS[levelUp]} level unlocked.</p>` : '';
+  if (cp) return `
+    ${lvlMsg}
+    <div class="checkpoint">
+      <h3>${cp.count} ${TRACKS[track]} questions solved</h3>
+      <p class="muted">Take a breather. Here's how your last stretch went.</p>
+      <div class="stats">
+        <div><b>${cp.accuracy}%</b><span>first-try accuracy</span></div>
+        <div><b>${cp.avgTimeSec}s</b><span>average time</span></div>
+        <div><b>${E.streak(state.progress)}</b><span>day streak</span></div>
+      </div>
+    </div>
+    <div class="row"><a class="button primary" href="#/q/${track}" id="next">Let's move next</a><a class="button ghost" href="#/">Stop for today</a></div>`;
   return `
-    ${levelUp ? `<p class="levelup">Level ${levelUp - 1} done. ${LEVELS[levelUp]} level unlocked.</p>` : ''}
+    ${lvlMsg}
     <p class="muted">${today.solved} of ${today.goal} solved today${today.streakSafe ? ' · streak kept' : ''}</p>
     <div class="row"><a class="button primary" href="#/q/${track}" id="next">Next question</a><a class="button ghost" href="#/">Home</a></div>`;
 }
