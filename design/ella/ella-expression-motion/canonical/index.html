@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ella · Expression guide</title>
+  <link rel="icon" href="../../../landing/images/logo.svg">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="moods.js"></script>
+  <script defer src="draw.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="guide.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+      <symbol id="back" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+      <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4.5Q6 3 7.5 4l12 7q1.5 1 0 2l-12 7Q6 21 6 19.5Z"/></symbol>
+      <symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor"/></symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="M3.5 5v5h5M4 9a8.5 8.5 0 1 1 .5 7"/></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" stroke-width="3"/></symbol>
+    </defs>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <div class="brand"><img src="../../../landing/images/logo.svg" alt="">Ella</div>
+      <h1>Expression guide</h1>
+      <a class="button" href="overview.png" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Overview PNG</span>
+      </a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="viewer" aria-label="Selected expression">
+      <div class="stage">
+        <div class="art">
+          <figure>
+            <div id="model"></div>
+            <figcaption>Full body</figcaption>
+          </figure>
+          <figure>
+            <div class="card">
+              <svg viewBox="0 0 420 420" aria-hidden="true"><use href="#live"/></svg>
+            </div>
+            <figcaption>In a card</figcaption>
+          </figure>
+        </div>
+        <div class="crop-control">
+          <label for="crop">Crop height</label>
+          <input type="range" id="crop" min="264" max="306" value="273">
+          <output for="crop" id="height"></output>
+          <button id="reset-crop" aria-label="Reset crop height" title="Reset crop height">
+            <svg class="icon"><use href="#reset"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="details">
+        <div class="stepper">
+          <span id="count"></span>
+          <button class="round" aria-label="Previous mood" id="prev"><svg class="icon"><use href="#back"/></svg></button>
+          <button class="round" aria-label="Next mood" id="next"><svg class="icon"><use href="#back"/></svg></button>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <h2 id="mood"></h2>
+          <p id="line"></p>
+          <dl>
+            <dt>When</dt><dd id="when"></dd>
+            <dt>Motion <span id="timing"></span></dt><dd id="motion"></dd>
+          </dl>
+        </div>
+        <div class="actions">
+          <button class="button primary" id="animate">
+            <svg class="icon"><use href="#play"/></svg><span>Play motion</span>
+          </button>
+          <a class="button" id="asset" download>
+            <svg class="icon"><use href="#download"/></svg>Save SVG
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="gallery" aria-label="Mood library">
+      <div class="gallery-title">
+        <h2>All expressions</h2>
+        <div class="segmented" role="group" aria-label="Thumbnail view">
+          <button aria-pressed="true" data-mode="full">Full body</button>
+          <button aria-pressed="false" data-mode="card">In a card</button>
+        </div>
+      </div>
+      <div class="grid" id="poses"></div>
+    </section>
+  </main>
+</body>
+</html>

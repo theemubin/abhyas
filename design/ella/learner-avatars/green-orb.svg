@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 100 100" role="img" aria-labelledby="title description">
+<title id="title">Green Orb</title>
+<desc id="description">A round character with level dot eyes just below center and a small kidney-bean smirk below-right, rising to the right, kin to Purple Pebble's mouth; following the rightmost orange reference character, recolored Ella green.</desc>
+<g id="body">
+  <defs>
+    <clipPath id="green-body">
+      <circle cx="48" cy="48" r="48"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#green-body)">
+    <circle cx="48" cy="48" r="48" fill="#68B506"/>
+    <path fill="#61A709" d="M96 43 C89 68 69 88 29 96 H104 V32 Z"/>
+  </g>
+</g>
+<g id="face" fill="#000000">
+  <g id="eyes">
+    <circle id="eye-left" cx="27" cy="52" r="6"/>
+    <circle id="eye-right" cx="52" cy="52" r="6"/>
+  </g>
+  <path id="mouth" d="M50.2 79.9 C48.3 74.7 54.1 71.4 58.4 73.4 C62.6 75.3 66.7 73.8 68.7 69.6 C70.7 65.4 76.6 65.6 77.4 71.1 C78.7 77.7 71.1 82.8 67 84.3 C60.8 86.5 52.4 86.1 50.2 79.9 Z"/>
+</g>
+</svg>

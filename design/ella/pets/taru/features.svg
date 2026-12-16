@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="320" height="420" viewBox="0 0 320 420">
+  <title>Taru's spots, rosettes, ears, tail and expressions in grown coordinates</title>
+  <defs>
+    <g id="ear-baby">
+      <path fill="#F6AD55" d="M112 196 C98 203 82 193 80 179 C78 167 84 157 96 156 C109 154 120 164 122 178Z"/>
+      <path fill="#825139" d="M101 188 C92 189 85 181 85 173 C85 167 89 163 95 163 C104 162 113 171 112 180Z"/>
+    </g>
+    <g id="ear-young">
+      <path fill="#F6AD55" d="M108 199 C94 201 80 190 76 174 C73 164 78 156 87 155 C101 153 116 163 122 177Z"/>
+      <path fill="#714631" d="M99 189 C89 186 81 178 80 169 C79 163 82 160 88 160 C98 160 108 168 111 176Z"/>
+      <path fill="#F9CE91" d="M90 180 C85 175 84 167 88 166 C94 164 101 171 103 176Z"/>
+    </g>
+    <g id="ear-grown">
+      <path fill="#F6AD55" d="M106 203 C92 202 81 196 74 185 C68 176 67 165 72 160 C77 154 86 153 96 157 C108 162 117 171 122 179Z"/>
+      <path fill="#68402D" d="M98 193 C88 192 79 184 75 174 C73 168 74 162 79 160 C89 156 104 166 113 177Z"/>
+      <path fill="#FFDC9D" d="M88 183 C82 179 78 171 82 167 C87 164 97 169 104 176 L99 186Z"/>
+    </g>
+
+    <g id="tail-baby">
+      <path fill="#EA9E47" d="M246 347 C261 350 273 347 277 340 C281 333 276 329 278 321 C280 314 290 313 294 321 C306 344 289 367 265 372 L248 373Z"/>
+      <path fill="#69422C" d="M277 340 C281 333 276 329 278 321 C280 314 290 313 294 321 C297 327 298 333 297 338 C290 335 282 336 277 340Z"/>
+      <ellipse fill="#925A2F" cx="273" cy="356" rx="4.8" ry="3.4" transform="rotate(-24 273 356)"/>
+    </g>
+    <g id="tail-young">
+      <path fill="#EA9E47" d="M246 348 C266 349 281 338 282 322 C283 311 278 304 276 296 C273 284 280 269 290 268 C299 267 305 272 304 279 C304 285 298 287 295 290 C292 293 296 301 299 309 C306 332 297 353 280 364 C269 372 256 375 245 374Z"/>
+      <path fill="#69422C" d="M276 296 C273 284 280 269 290 268 C299 267 305 272 304 279 C304 285 298 287 295 290 C293 292 294 295 294 297 C288 294 282 294 276 296Z"/>
+      <path fill="#89552F" d="M284 309 C287 304 292 306 294 310 C296 313 294 316 290 316 Q282 315 284 309Z M286 335 C287 331 292 329 294 332 C297 336 292 341 288 341 Q285 341 286 335Z M265 356 Q270 349 274 352 C277 355 272 360 268 360 Q263 360 265 356Z"/>
+    </g>
+    <g id="tail-grown">
+      <path fill="#EA9E47" d="M242 347 C262 346 280 339 284 324 C289 304 274 289 268 271 C263 256 266 241 276 231 C283 224 293 224 298 230 C303 237 299 244 292 247 C287 249 285 254 287 262 C290 273 301 288 305 304 C311 329 303 350 283 362 C269 371 255 375 242 375Z"/>
+      <path fill="#62402D" d="M268 271 C263 256 266 241 276 231 C283 224 293 224 298 230 C303 237 299 244 292 247 C287 249 285 254 287 262 C288 265 289 269 291 272 C284 268 275 268 268 271Z"/>
+      <path fill="#FFDE9F" d="M276 231 C282 225 290 224 295 227 C300 230 301 235 299 239 C296 236 293 234 290 233 C285 231 281 231 276 231Z"/>
+      <path fill="#82502D" d="M276 279 C279 276 284 277 286 280 C288 283 286 285 282 285 Q275 284 276 279Z M292 295 Q296 288 300 296 C303 301 301 304 297 303 Q291 302 292 295Z M291 320 C292 316 296 314 298 317 C300 321 297 327 294 327 Q289 326 291 320Z M274 346 C277 342 282 341 283 345 C284 349 279 352 275 351 Q272 350 274 346Z"/>
+    </g>
+
+    <!-- Rosettes are irregular clusters with clear coat showing at their centres. -->
+    <g id="seed" fill="#80502F"><path d="M-5 0 C-5 -4 0 -6 4 -4 C7 -2 6 1 3 3 C-1 6 -6 5 -5 0Z"/></g>
+    <g id="bean" fill="#80502F"><path d="M-7 0 C-6 -5 -2 -7 1 -6 C3 -6 3 -4 5 -3 C9 0 5 5 1 6 C-3 8 -9 5 -7 0Z"/></g>
+    <g id="rosette-open" fill="#74482C">
+      <path fill="#EAA047" d="M-11 -1 C-10 -7 -5 -10 2 -8 C9 -8 12 -2 10 4 C9 10 2 10 -3 8 C-10 7 -12 4 -11 -1Z"/>
+      <path d="M-9 7 C-14 5 -14 -1 -11 -6 C-8 -11 -2 -12 1 -10 C4 -8 2 -5 -2 -5 C-6 -5 -7 -2 -7 2 C-7 5 -6 8 -9 7Z"/>
+      <path d="M5 -6 C8 -8 12 -4 12 1 C13 6 9 10 5 10 C1 11 -2 9 -1 6 C0 4 5 5 6 1 C7 -2 3 -4 5 -6Z"/>
+    </g>
+    <g id="rosette-long" fill="#74482C">
+      <path d="M-9 6 C-14 5 -14 -3 -9 -8 C-5 -11 0 -11 1 -8 C3 -5 -3 -5 -5 -2 C-8 1 -6 5 -9 6Z"/>
+      <path d="M4 -4 C7 -8 10 -5 11 -1 C14 4 11 10 6 11 C1 12 -3 10 -3 7 C-3 4 3 6 5 3 C7 0 2 -1 4 -4Z"/>
+    </g>
+    <g id="rosette-three" fill="#74482C">
+      <path fill="#EAA047" d="M-10 -2 C-8 -8 -3 -9 3 -9 C9 -9 12 -3 10 3 C9 8 5 11 -1 9 C-8 9 -12 4 -10 -2Z"/>
+      <path d="M-11 5 C-15 2 -12 -4 -10 -7 C-7 -10 -3 -10 -3 -7 C-3 -4 -7 -4 -7 0 C-7 4 -8 7 -11 5Z"/>
+      <path d="M0 -9 C2 -12 8 -11 10 -7 C12 -4 10 -2 8 -3 C5 -6 0 -4 0 -9Z"/>
+      <path d="M7 1 C11 -2 13 2 11 6 C9 11 2 12 -2 10 C-6 8 -5 5 -2 5 C1 6 4 6 7 1Z"/>
+    </g>
+    <g id="spots-baby">
+      <use xlink:href="#seed" transform="translate(153 176) rotate(-32) scale(.76)"/>
+      <use xlink:href="#seed" transform="translate(168 180) rotate(-5) scale(.60)"/>
+      <use xlink:href="#seed" transform="translate(94 239) rotate(30) scale(.62)"/>
+      <use xlink:href="#seed" transform="translate(225 239) rotate(-19) scale(.62)"/>
+      <use xlink:href="#bean" transform="translate(91 289) rotate(-31) scale(1.05)"/>
+      <use xlink:href="#seed" transform="translate(78 305) scale(.72)"/>
+      <use xlink:href="#bean" transform="translate(84 340) rotate(45) scale(1 .76)"/>
+      <use xlink:href="#bean" transform="translate(224 295) rotate(40)"/>
+      <use xlink:href="#seed" transform="translate(239 306) rotate(28) scale(.8)"/>
+      <use xlink:href="#bean" transform="translate(234 333) rotate(25) scale(.79 1)"/>
+    </g>
+    <g id="spots-young">
+      <use xlink:href="#seed" transform="translate(149 172) rotate(-38) scale(.83)"/>
+      <use xlink:href="#seed" transform="translate(163 181) rotate(-29) scale(.70)"/>
+      <use xlink:href="#seed" transform="translate(176 171) rotate(39) scale(.62)"/>
+      <use xlink:href="#bean" transform="translate(93 238) rotate(31) scale(.58)"/>
+      <use xlink:href="#seed" transform="translate(105 246) rotate(12) scale(.54)"/>
+      <use xlink:href="#bean" transform="translate(225 237) rotate(-26) scale(.65)"/>
+      <use xlink:href="#seed" transform="translate(216 247) rotate(-8) scale(.55)"/>
+      <use xlink:href="#rosette-open" transform="translate(95 292) rotate(-22) scale(.88)"/>
+      <use xlink:href="#seed" transform="translate(75 308) rotate(-38) scale(.85)"/>
+      <use xlink:href="#rosette-long" transform="translate(85 332) rotate(28) scale(.82)"/>
+      <use xlink:href="#bean" transform="translate(107 351) rotate(-11) scale(.58)"/>
+      <use xlink:href="#rosette-long" transform="translate(225 291) rotate(49) scale(.85)"/>
+      <use xlink:href="#bean" transform="translate(246 309) rotate(-32) scale(.78)"/>
+      <use xlink:href="#rosette-open" transform="translate(234 333) rotate(7) scale(.92)"/>
+      <use xlink:href="#seed" transform="translate(212 351) rotate(-28) scale(.70)"/>
+    </g>
+    <g id="spots-grown">
+      <use xlink:href="#seed" transform="translate(143 174) rotate(-48) scale(.90)"/>
+      <use xlink:href="#seed" transform="translate(158 167) rotate(-15) scale(.80)"/>
+      <use xlink:href="#seed" transform="translate(163 182) rotate(-34) scale(.74)"/>
+      <use xlink:href="#seed" transform="translate(178 172) rotate(42) scale(.79)"/>
+      <use xlink:href="#bean" transform="translate(90 230) rotate(46) scale(.71)"/>
+      <use xlink:href="#seed" transform="translate(100 237) rotate(25) scale(.69)"/>
+      <use xlink:href="#seed" transform="translate(83 244) rotate(-8) scale(.55)"/>
+      <use xlink:href="#bean" transform="translate(229 229) rotate(-58) scale(.73)"/>
+      <use xlink:href="#seed" transform="translate(221 236) rotate(-7) scale(.7)"/>
+      <use xlink:href="#seed" transform="translate(237 242) rotate(-19) scale(.56)"/>
+      <use xlink:href="#seed" transform="translate(91 273) rotate(-33) scale(.86)"/>
+      <use xlink:href="#rosette-open" transform="translate(114 293) rotate(-31) scale(.94)"/>
+      <use xlink:href="#rosette-long" transform="translate(77 302) rotate(17) scale(.79 1.05)"/>
+      <use xlink:href="#seed" transform="translate(94 316) rotate(47) scale(.68)"/>
+      <use xlink:href="#rosette-three" transform="translate(101 339) rotate(-15) scale(1.07)"/>
+      <use xlink:href="#rosette-long" transform="translate(70 351) rotate(-39) scale(.77 .92)"/>
+      <use xlink:href="#bean" transform="translate(97 365) rotate(-18) scale(.61)"/>
+      <use xlink:href="#seed" transform="translate(232 270) rotate(18) scale(.92)"/>
+      <use xlink:href="#rosette-three" transform="translate(214 290) rotate(42) scale(.89)"/>
+      <use xlink:href="#rosette-open" transform="translate(244 304) rotate(54) scale(.84 .98)"/>
+      <use xlink:href="#seed" transform="translate(218 316) rotate(-11) scale(.73)"/>
+      <use xlink:href="#rosette-long" transform="translate(216 339) rotate(-19) scale(1.02)"/>
+      <use xlink:href="#rosette-open" transform="translate(251 352) rotate(32) scale(.83)"/>
+      <use xlink:href="#bean" transform="translate(224 366) rotate(33) scale(.61)"/>
+    </g>
+
+    <g id="muzzle-baby">
+      <path fill="#FFF0D4" d="M160 238 C151 229 140 228 132 233 C124 238 123 249 129 256 C134 263 143 264 149 264 C155 271 167 271 173 264 C185 265 193 258 194 250 C196 238 188 230 177 230 C170 230 164 234 160 238Z"/>
+    </g>
+    <g id="muzzle-young">
+      <path fill="#FFF0D4" d="M160 238 C150 229 138 227 128 233 C118 239 120 253 126 260 C132 266 141 266 148 266 C155 274 168 274 175 265 C189 266 198 259 199 249 C201 238 192 228 180 229 C171 229 165 233 160 238Z"/>
+      <g fill="#9D6B47"><circle cx="132" cy="247" r="1.9"/><circle cx="138" cy="251" r="1.6"/><circle cx="188" cy="247" r="1.9"/><circle cx="182" cy="251" r="1.6"/></g>
+    </g>
+    <g id="muzzle-grown">
+      <path fill="#FFF0D4" d="M160 238 C148 229 138 226 125 232 C114 238 113 249 119 258 C125 268 137 269 148 267 C155 276 169 276 176 267 C190 269 203 261 205 251 C208 238 197 228 183 228 C174 228 166 232 160 238Z"/>
+      <g fill="#9D6B47"><circle cx="129" cy="245" r="2"/><circle cx="136" cy="249" r="2"/><circle cx="129" cy="253" r="1.6"/><circle cx="191" cy="245" r="2"/><circle cx="184" cy="249" r="2"/><circle cx="191" cy="253" r="1.6"/></g>
+    </g>
+    <g id="whiskers" fill="#8A5836">
+      <path d="M127 249 C119 248 111 247 103 248 Q101 248 101 247 Q102 245 105 245 C114 244 121 245 127 248 Q129 249 127 249Z"/>
+      <path d="M127 255 C118 256 111 259 106 261 Q103 262 104 260 C108 256 117 254 126 253 Q129 253 127 255Z"/>
+    </g>
+    <g id="nose">
+      <path fill="#513325" d="M148 234 C153 232 167 232 172 234 Q175 236 172 240 L164 247 Q160 250 156 247 L147 240 Q144 236 148 234Z"/>
+      <path fill="#996548" d="M149 235 Q155 233 161 234 Q163 235 160 236 L151 237 Q148 237 149 235Z"/>
+    </g>
+    <g id="eye-happy">
+      <path fill="#FFFDF8" d="M-18 -2 C-18 -12 -11 -18 -1 -18 C10 -19 18 -11 18 0 C18 10 12 18 2 18 C-8 19 -18 12 -18 -2Z"/>
+      <g data-part="pupil"><circle fill="#2E2521" cx="1.8" cy=".7" r="11.8"/><circle fill="#FFFDF8" cx="-3.1" cy="-5.2" r="4.1"/></g>
+    </g>
+    <g id="eye-excited">
+      <ellipse fill="#FFFDF8" rx="18.6" ry="20.1"/>
+      <g data-part="pupil"><circle fill="#2E2521" cx="1.7" cy=".2" r="12.9"/><circle fill="#FFFDF8" cx="-3.5" cy="-6" r="4.6"/></g>
+    </g>
+    <g id="eye-proud">
+      <path fill="#FFFDF8" d="M-17 -2 C-10 -3 2 -8 10 -9 Q15 -9 17 -5 C21 5 12 16 2 16 C-8 17 -16 10 -17 3 Q-18 0 -17 -2Z"/>
+      <g data-part="pupil"><path fill="#2E2521" d="M-7 -4 Q1 -7 7 -8 C11 -6 13 -2 12 3 C12 9 6 12 1 12 C-5 12 -10 7 -9 1 Q-9 -2 -7 -4Z"/><circle fill="#FFFDF8" cx="-.7" cy="-2.8" r="3.1"/></g>
+    </g>
+    <g id="eye-sleepy">
+      <path fill="#513325" d="M-16 -1 Q-15 -4 -12 -2 C-6 4 3 7 12 0 Q16 -3 17 0 C16 5 9 11 1 12 C-6 12 -13 7 -16 2Z"/>
+    </g>
+    <g id="eye-thinking">
+      <ellipse fill="#FFFDF8" rx="17.5" ry="17.8"/>
+      <g data-part="pupil"><circle fill="#2E2521" cx="6.3" cy="-4.4" r="10.4"/><circle fill="#FFFDF8" cx="3.0" cy="-9" r="3.5"/></g>
+    </g>
+    <g id="brow"><path fill="#98582E" d="M-9 1 C-7 -4 0 -6 6 -5 C9 -4 10 -2 7 -1 C3 0 -1 -1 -5 2 Q-10 5 -9 1Z"/></g>
+    <g id="mouth-happy">
+      <path fill="#513325" d="M158 246 Q160 244 162 246 L162 251 C166 257 173 256 179 251 Q182 248 182 251 C181 257 173 262 167 260 Q163 259 160 256 C156 261 150 262 145 260 Q140 258 139 254 Q138 251 141 252 C147 258 154 258 158 251Z"/>
+    </g>
+    <g id="mouth-excited">
+      <path fill="#513325" d="M158 246 H162 L162 251 C168 256 177 253 182 249 Q185 248 184 253 C183 263 173 272 161 272 C149 272 139 264 137 254 Q135 249 139 251 C145 254 153 255 158 251Z"/>
+      <path fill="#FFFDF8" d="M142 254 Q146 255 150 255 L148 260 Q147 262 145 260Z"/>
+      <path fill="#EEA073" d="M152 269 C156 263 170 262 176 267 Q165 276 152 269Z"/>
+    </g>
+    <g id="mouth-proud">
+      <path fill="#513325" d="M158 246 Q160 244 162 246 L162 252 C168 256 175 251 180 245 Q183 242 184 245 C183 253 174 261 167 261 Q162 261 159 256 C154 260 146 260 142 257 Q139 254 142 254 C147 256 154 257 158 251Z"/>
+    </g>
+    <g id="mouth-sleepy">
+      <path fill="#513325" d="M158 246 Q160 244 162 246 L162 253 C167 254 170 258 169 263 C168 268 164 270 159 269 C153 268 151 264 152 259 Q153 255 158 253Z"/>
+    </g>
+    <g id="mouth-thinking">
+      <path fill="#513325" d="M158 246 Q160 244 162 246 L162 251 Q163 257 168 256 C172 255 177 256 179 259 Q181 263 178 262 C174 260 172 259 169 261 Q161 263 158 256 Q155 258 151 257 Q148 256 150 254 Q155 255 158 251Z"/>
+    </g>
+  </defs>
+  <use xlink:href="#spots-grown"/><use xlink:href="#tail-grown"/>
+  <use xlink:href="#ear-grown"/><use xlink:href="#ear-grown" transform="translate(320 0) scale(-1 1)"/>
+  <use xlink:href="#eye-happy" transform="translate(127 218)"/><use xlink:href="#eye-happy" transform="translate(193 218)"/>
+  <use xlink:href="#muzzle-grown"/><use xlink:href="#nose"/><use xlink:href="#mouth-happy"/>
+</svg>

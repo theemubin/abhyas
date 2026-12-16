@@ -146,3 +146,17 @@ test('the week row marks days with a correct answer', () => {
   assert.deepEqual(w.slice(-2).map(d => d.done), [true, false]);
   assert.ok(w[6].today);
 });
+
+test('streak badges and shells', () => {
+  const q = questions[0];
+  let p = E.emptyProgress();
+  for (const d of [1, 2, 3]) p = E.recordAttempt(questions, p, questions[d], { correct: true, timeMs: 1, now: new Date(2026, 11, d, 9).getTime() }).progress;
+  assert.deepEqual(E.earnedStreakBadges(p), [3]);
+  assert.equal(E.unseenStreakBadge(p), 3);
+  p.badgesSeen.push('streak-3');
+  assert.equal(E.unseenStreakBadge(p), null);
+  assert.equal(E.shells(questions, p), 3);
+  const lesson = E.lessonPath(questions, p, 'aptitude')[0];
+  for (const x of lesson.questions) p = E.recordAttempt(questions, p, x, { correct: true, timeMs: 1 }).progress;
+  assert.equal(E.shells(questions, p), Object.keys(p.solved).length + E.SHELLS_PER_LESSON);
+});

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 134 134" role="img" aria-labelledby="title description">
+<title id="title">Blue Gem</title>
+<desc id="description">A softly rounded diamond in Ella blue, with level dot eyes and a small closed smile. An original sixth character in the same geometric avatar family.</desc>
+<g id="body">
+  <defs>
+    <clipPath id="blue-body">
+      <path d="M52 7 Q65 -6 78 7 L123 52 Q136 65 123 78 L78 123 Q65 136 52 123 L7 78 Q-6 65 7 52 Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#blue-body)">
+    <path fill="#5B7DEF" d="M52 7 Q65 -6 78 7 L123 52 Q136 65 123 78 L78 123 Q65 136 52 123 L7 78 Q-6 65 7 52 Z"/>
+    <path fill="#5674DB" d="M122 45 C114 84 79 115 31 130 H140 V40 Z"/>
+  </g>
+</g>
+<g id="face" fill="#000000">
+  <g id="eyes">
+    <circle id="eye-left" cx="50" cy="56" r="6"/>
+    <circle id="eye-right" cx="80" cy="56" r="6"/>
+  </g>
+  <path id="mouth" d="M55 75 C58 87 72 87 75 75" fill="none" stroke="#000000" stroke-width="4.5" stroke-linecap="round"/>
+</g>
+</svg>
+

@@ -42,7 +42,7 @@ jobs:
       - name: Keep only the files the site needs
         run: |
           mkdir _site
-          cp -r index.html privacy.html manifest.webmanifest sw.js css js content icons _site/
+          cp -r index.html privacy.html manifest.webmanifest sw.js css js content icons assets _site/
           [ -d .well-known ] && cp -r .well-known _site/ || true
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1254" height="1254" viewBox="0 0 1254 1254" role="img" aria-labelledby="title">
+  <title id="title">Closer · Grumble inspects a fountain pen</title>
+  <g id="frame" transform="translate(-99 -70) scale(1.066)" inkscape:groupmode="layer" inkscape:label="Teal frame" data-name="Teal frame">
+    <path id="lower-lip" fill="#008478" d="M494 143 H818 C1025.7 143 1153 270.3 1153 478 V802 C1153 1009.7 1025.7 1137 818 1137 H494 C286.3 1137 159 1009.7 159 802 V478 C159 270.3 286.3 143 494 143 Z"/>
+    <path id="rim" fill="#02B59C" d="M494 119 H818 C1025.7 119 1153 246.3 1153 454 V778 C1153 985.7 1025.7 1113 818 1113 H494 C286.3 1113 159 985.7 159 778 V454 C159 246.3 286.3 119 494 119 Z"/>
+    <path id="inset" fill="#B5F6E4" d="M494 167 H818 C994.96 167 1105 277.04 1105 454 V778 C1105 954.96 994.96 1065 818 1065 H494 C317.04 1065 207 954.96 207 778 V454 C207 277.04 317.04 167 494 167 Z"/>
+    <path id="top-glint" d="M984.39 181.04 C1010.9 195.29 1034.15 213.37 1053.8 234.95" fill="none" stroke="#D6FFED" stroke-width="26" stroke-linecap="round"/>
+    <path id="bottom-glint" d="M303.93 1036.63 C279.33 1019.94 258.14 999.49 240.68 975.61" fill="none" stroke="#D6FFED" stroke-width="26" stroke-linecap="round"/>
+  </g>
+  <g id="grumble-and-pen" transform="translate(-99 -70) scale(1.066)" inkscape:groupmode="layer" inkscape:label="Grumble and fountain pen" data-name="Grumble and fountain pen">
+    <defs>
+      <clipPath id="window" clipPathUnits="userSpaceOnUse">
+        <path d="M494 167 H818 C994.96 167 1105 277.04 1105 454 V778 C1105 954.96 994.96 1065 818 1065 H494 C317.04 1065 207 954.96 207 778 V454 C207 277.04 317.04 167 494 167 Z"/>
+      </clipPath>
+    </defs>
+    <g id="portrait" clip-path="url(#window)">
+      <g id="grumble" transform="translate(481 692) rotate(7) scale(-4.99 4.99) translate(-159 -112)" fill="none">
+      
+      <path
+        fill="#5B7DEF"
+        d="M28 202 C15 184 11 164 19 146 C27 129 42 119 62 122
+           C84 126 96 112 109 86 C127 50 147 24 171 24
+           C204 23 220 49 223 79 C226 99 236 111 252 120
+           L252 202 Z"
+      />
+      <g fill="#fffdf8">
+        <path d="M129 103 L153 112 C154 125 148 133 140 132 C131 131 127 119 129 103 Z" />
+        <path d="M165 112 L188 103 C191 118 187 131 178 132 C170 134 164 125 165 112 Z" />
+      </g>
+      <g fill="#211910">
+        <path d="M137 108 L150 113 C151 123 138 126 137 116 Z" />
+        <path d="M168 113 L181 108 L182 116 C182 126 168 125 168 113 Z" />
+      </g>
+      <g stroke="#211910" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M127 93 Q138 95 151 102" />
+        <path d="M167 102 Q179 95 190 93" />
+        <path d="M147 151 Q152 146 157 151 Q161 155 165 151 Q169 147 174 152" />
+      </g>
+      </g>
+    </g>
+    <g id="fountain-pen" transform="translate(498 1192) rotate(-46) scale(0.966 1.125)">
+      <path id="barrel" fill="#21327C" d="M322 -53 C422 -64 551 -63 713 -59 L713 59 C551 63 422 64 322 53 Q297 0 322 -53 Z"/>
+      <path id="glimmer" fill="#6395F2" d="M389 -34 Q469 -40 583 -37 C597 -37 598 -16 583 -16 Q492 -17 390 -13 C375 -13 375 -33 389 -34 Z"/>
+      <path id="posted-cap" fill="#142569" d="M680 -72 Q823 -85 937 -81 C996 -79 1041 -60 1041 0 C1041 60 996 79 937 81 Q823 85 680 72 C645 71 645 -71 680 -72 Z"/>
+      <path id="band" fill="#FFCE28" d="M663 -71 C685 -58 685 58 663 71 Q679 74 696 73 C725 70 725 -70 696 -73 Q679 -74 663 -71 Z"/>
+      <ellipse id="band-under" cx="665" cy="0" rx="16" ry="71" fill="#101E5B"/>
+      <path id="barrel-end" fill="#21327C" d="M627 -60 H662 C679 -60 679 60 662 60 H627 Z"/>
+      <path id="pocket-clip-depth" fill="#101E5B" d="M798 -15 Q871 -17 942 -13 C989 -11 1011 3 1000 29 C995 45 974 48 968 32 Q965 19 947 18 L798 17 C774 28 757 24 757 5 C757 -12 778 -20 798 -15 Z"/>
+      <path id="pocket-clip" fill="#FFCE28" d="M800 -29 C857 -31 909 -32 957 -27 C978 -25 998 -19 998 2 C998 21 975 29 967 13 Q963 2 947 1 Q881 -3 803 0 C778 17 750 11 750 -11 C750 -35 779 -42 800 -29 Z"/>
+      <path id="grip-ring" fill="#FFCE28" d="M309 -53 C323 -56 332 -55 338 -54 C361 -51 361 51 338 54 C332 55 323 56 309 53 Z"/>
+      <path id="grip" fill="#142569" d="M189 -44 Q246 -36 309 -53 C330 -53 330 53 309 53 Q246 36 189 44 Z"/>
+      <path id="nib-rim" fill="#FFCE28" d="M184 -46 L203 -46 C227 -45 227 45 203 46 L184 46 Z"/>
+      <ellipse id="nib-seat" cx="184" cy="0" rx="14" ry="46" fill="#ED9018"/>
+      <path id="gold-nib" fill="#FFCE28" d="M7 -8 Q58 -31 86 -57 Q94 -64 104 -59 Q145 -37 183 -36 C196 -36 196 36 183 36 Q145 37 104 59 Q94 64 86 57 Q58 31 7 8 Q-4 0 7 -8 Z"/>
+      <path id="ink-slit" fill="#45200D" d="M10 0 Q50 -4 103 -7 V7 Q50 4 10 0 Z"/>
+      <circle id="breather" fill="#45200D" cx="109" cy="0" r="15"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="420" viewBox="0 0 320 420">
+  <title>Nuka, baby and proud</title>
+  <g id="stage" transform="matrix(0.72 0 0 0.72 44.8 113.12)">
+    <g id="wear-back" />
+    <g id="tail">
+      <path fill="#B8CDED" d="M253 348 C259 339 268 339 271 346 C275 354 268 363 256 365 L249 359Z" />
+    </g>
+    <g id="ears">
+      <g id="ear-left">
+        <circle fill="#DCE7FC" cx="99" cy="175.5" r="20" />
+        <circle fill="#9CB1DB" cx="98.5" cy="174" r="9.5" />
+      </g>
+      <g id="ear-right" transform="translate(320 0) scale(-1 1)">
+        <circle fill="#DCE7FC" cx="99" cy="175.5" r="20" />
+        <circle fill="#9CB1DB" cx="98.5" cy="174" r="9.5" />
+      </g>
+    </g>
+    <g id="feet" fill="#B8CAEA">
+      <path d="M97 372 Q106 366 129 374 L133 389 Q135 403 122 404 H100 Q91 404 92 395 Z" />
+      <path d="M223 372 Q214 366 191 374 L187 389 Q185 403 198 404 H220 Q229 404 228 395 Z" />
+    </g>
+    <g id="arms" fill="#CADAF4">
+      <path d="M78 288 C68 284 59 293 54 308 C49 320 49 331 55 334 C62 338 70 326 78 311 Z" />
+      <path d="M242 288 C252 284 261 293 266 308 C271 320 271 331 265 334 C258 338 250 326 242 311 Z" />
+    </g>
+    <g id="body">
+      <path fill="#DCE7FC" d="M160 150 C196 150 227 170 243 209 C251 229 255 257 257 284 C260 311 263 334 262 350 C261 372 246 386 218 389 C189 392 131 392 102 389 C74 386 59 372 58 350 C57 334 60 311 63 284 C65 257 69 229 77 209 C93 170 124 150 160 150 Z" />
+      <path fill="#C8D8F3" d="M262 339 Q262.4 345 262 350 C261 372 246 386 218 389 C189 392 131 392 102 389 C167 390 231 374 262 339 Z" />
+    </g>
+    <g id="wear-body" />
+    <g id="wear-neck" />
+    <g id="muzzle">
+      <path fill="#F8FBFF" d="M160 224 C169 224 172 229 180 235 C189 241 190 253 184 261 C178 269 166 271 160 271 C146 271 136 267 133 257 C130 248 134 239 141 234 C148 228 150 224 160 224Z" />
+    </g>
+    <g id="brows">
+      <g id="brow-left" transform="translate(124 197) rotate(12)">
+        <path fill="#91A8D1" d="M-8 0 C-6 -5 2 -7 7 -5 Q10 -4 8 -2 C4 0 0 -1 -5 2 Q-10 4 -8 0Z" />
+      </g>
+      <g id="brow-right" transform="translate(196 194) rotate(-12) scale(-1 1)">
+        <path fill="#91A8D1" d="M-8 0 C-6 -5 2 -7 7 -5 Q10 -4 8 -2 C4 0 0 -1 -5 2 Q-10 4 -8 0Z" />
+      </g>
+    </g>
+    <g id="eyes">
+      <g id="eye-left" transform="translate(127 218)">
+        <path fill="#29364B" d="M-14 3 C-13 -4 -7 -10 0 -10 C7 -10 12 -6 15 0 Q17 4 14 5 C12 6 10 3 8 2 C2 -3 -5 -2 -10 4 Q-14 8 -14 3Z" />
+      </g>
+      <g id="eye-right" transform="translate(193 218)">
+        <path fill="#29364B" d="M-14 3 C-13 -4 -7 -10 0 -10 C7 -10 12 -6 15 0 Q17 4 14 5 C12 6 10 3 8 2 C2 -3 -5 -2 -10 4 Q-14 8 -14 3Z" />
+      </g>
+    </g>
+    <g id="nose" transform="translate(160 250) scale(0.82) translate(-160 -250)">
+      <path fill="#28374B" d="M145 235 C148 231 154 231 160 231 C168 231 175 231 177 236 C179 242 171 249 164 252 Q160 254 156 252 C150 249 141 241 145 235Z" />
+      <path fill="#6B7C93" d="M149 236 Q152 233 158 234 Q160 235 158 236 Q154 236 151 238 Q148 239 149 236Z" />
+    </g>
+    <g id="mouth" transform="translate(160 250) scale(0.82) translate(-160 -250)">
+      <path fill="#28374B" d="M159 250 Q160 248 162 250 L162 256 C167 258 174 255 179 248 Q181 246 182 248 C182 254 174 262 166 262 Q162 262 159 260 Q153 263 149 260 Q147 257 150 257 Q155 259 159 256Z" />
+    </g>
+    <g id="wear-face" />
+    <g id="wear-head" />
+  </g>
+</svg>

@@ -4,7 +4,7 @@ Rules for anyone, person or AI, working in this repo. `CLAUDE.md` imports this f
 
 ## What this is
 
-Abhyas: a free, offline micro-learning app with three sections: **Aptitude** (CAT, UPSC CSAT and placement style), **DSA Concepts** (multiple choice) and **DSA Coding** (write a function, checked against test cases). Each section is a Duolingo-style path of short lessons (5 questions each, `LESSON_SIZE` in `js/engine.js`). Only the current lesson is playable; the next unlocks when it is done. In a lesson, a wrong answer sends the question to the back, so a lesson ends when every question is answered correctly. Finished lessons can be replayed as practice. The home screen shows the streak, the last 7 days and a Continue button per section. Each section has four levels: Foundation, Intermediate, Advanced, Expert. Learners solve at least one question a day to keep their streak, and can solve as many as they like. Teachers create groups and see their learners' progress. Admins bulk upload and export questions.
+Abhyas: a free, offline micro-learning app with three sections: **Aptitude** (CAT, UPSC CSAT and placement style), **DSA Concepts** (multiple choice) and **DSA Coding** (write a function, checked against test cases). Each section is a Duolingo-style path of short lessons (5 questions each, `LESSON_SIZE` in `js/engine.js`). Only the current lesson is playable; the next unlocks when it is done. In a lesson, a wrong answer sends the question to the back, so a lesson ends when every question is answered correctly. Finished lessons can be replayed as practice. Rewards: shells (1 per question solved, 5 per lesson), a daily chest on the lesson-complete screen, streak badges at 3, 7, 14, 30, 50, 100 and 365 days, and a level badge for each level. The home screen shows the streak, the last 7 days and a Continue button per section. Each section has four levels: Foundation, Intermediate, Advanced, Expert. Learners solve at least one question a day to keep their streak, and can solve as many as they like. Teachers create groups and see their learners' progress. Admins bulk upload and export questions.
 
 It is a static web app (PWA) on GitHub Pages. The same app goes to Play as an Android app through a Trusted Web Activity (`store/play-twa.md`).
 
@@ -22,6 +22,8 @@ It is a static web app (PWA) on GitHub Pages. The same app goes to Play as an An
 | `js/config.js` | Firebase config and the LeetCode proxy URL. Empty means those features are hidden |
 | `content/questions.csv` | Bundled questions |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Offline support and install |
+| `assets/` | Runtime art and fonts from Ella: `badges/` (streak-3…365, level-1…4, 256 px WebP), `rewards/` (chest, shell), `avatars/`, `fonts/` |
+| `design/ella/` | Copy of Ella's `design_src` artwork sources, not served |
 | `tests/` | `npm test` |
 | `docs/` | Plan and setup |
 | `store/` | Play listing, Data safety, release notes, TWA steps |
@@ -36,7 +38,7 @@ It is a static web app (PWA) on GitHub Pages. The same app goes to Play as an An
 6. **Every code question needs a reference solution** in `tests/reference-solutions.mjs`. The tests check each test case against it.
 7. **Run `npm test` before every push.** CI runs it too and blocks deploys that fail.
 8. **Bump `VERSION` in `sw.js`** when you add or rename a shell file, so installed apps pick it up.
-9. **The look:** one light theme, Baloo 2 headings, Inter body, our own buttons and cards, no decorative emoji, one main action per screen.
+9. **The look:** Ella's design system. Ella's palette (purple `#9347DD`, orange `#FF7A00`, green `#68B506`, pink `#FF3181`, ink `#262626`, background `#F3F9EB`), Baloo 2 headings, Synonym body (bundled in `assets/fonts/`, no font CDN), our own buttons and cards, no decorative emoji, one main action per screen. Art comes from Ella: `design/ella/` is a full copy of `navgurukul/ella_mobile/design_src` (sources); `assets/` holds the small runtime copies the app uses (streak and level badges, the daily chest, the shell coin, learner avatars). Re-export from `design/ella/` rather than editing `assets/` by hand.
 10. **Explanations quote the words they talk about.**
 11. **Release notes are written by people** in `store/release-notes.txt`, in plain words for learners. Never mention code, AI or Claude.
 12. **Prompt log.** Add each prompt that changed the app to `prompts-for-learning.md`, word for word (or to the private prompts repo if this repo is public).

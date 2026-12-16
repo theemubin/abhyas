@@ -13,7 +13,7 @@
 export const DAILY_GOAL = 3;
 
 export function emptyProgress() {
-  return { solved: {}, attempts: [], unlocked: { aptitude: 1, dsa: 1, code: 1 }, startLevel: {} };
+  return { solved: {}, attempts: [], unlocked: { aptitude: 1, dsa: 1, code: 1 }, startLevel: {}, badgesSeen: [] };
 }
 
 export function dayKey(date = new Date()) {
@@ -112,6 +112,29 @@ export function week(progress, today = new Date()) {
     out.push({ key: dayKey(d), label: 'SMTWTFS'[d.getDay()], done: days.has(dayKey(d)), today: i === 0 });
   }
   return out;
+}
+
+// Rewards, using Ella's art: streak badges at these day counts, and shells
+// (the coin): 1 for each question solved, 5 more for each lesson finished.
+export const STREAK_BADGES = [3, 7, 14, 30, 50, 100, 365];
+export const SHELLS_PER_SOLVE = 1;
+export const SHELLS_PER_LESSON = 5;
+
+export function earnedStreakBadges(progress) {
+  const best = bestStreak(progress);
+  return STREAK_BADGES.filter(d => best >= d);
+}
+
+// The newest streak badge the learner has not been shown yet.
+export function unseenStreakBadge(progress) {
+  const seen = new Set(progress.badgesSeen || []);
+  return earnedStreakBadges(progress).filter(d => !seen.has(`streak-${d}`)).pop() || null;
+}
+
+export function shells(questions, progress) {
+  const tracks = [...new Set(questions.map(q => q.track))];
+  const lessonsDone = tracks.reduce((n, t) => n + lessonPath(questions, progress, t).filter(l => l.state === 'done').length, 0);
+  return Object.keys(progress.solved).length * SHELLS_PER_SOLVE + lessonsDone * SHELLS_PER_LESSON;
 }
 
 export function checkMcq(q, choiceLetter) {

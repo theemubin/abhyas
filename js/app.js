@@ -9,6 +9,9 @@ import { codeforcesLevel, leetcodeLevel, leetcodeAvailable } from './external.js
 const $ = (sel, root = document) => root.querySelector(sel);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const view = () => $('#view');
+const AVATARS = { 'purple-pebble': 'Purple Pebble', 'orange-capsule': 'Orange Capsule', 'blue-gem': 'Blue Gem', 'pink-capsule': 'Pink Capsule', 'green-orb': 'Green Orb', 'teal-arch': 'Teal Arch' };
+const avatar = () => { const a = S.load('da.avatar', 'purple-pebble'); return AVATARS[a] ? a : 'purple-pebble'; };
+const shellIcon = '<img src="assets/rewards/shell.svg" alt="" width="26" height="26">';
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
 const state = { questions: [], progress: S.loadProgress(), user: null, admin: false, current: null };
@@ -72,10 +75,12 @@ function home() {
       <div class="streak ${today.streakSafe ? 'safe' : ''}">
         <span class="big">${st}</span><span>day streak</span>
       </div>
-      <div>
+      <div style="flex:1">
         <p class="goal">${today.solved >= today.goal ? `${today.solved} solved today · goal met` : `${today.solved} of ${today.goal} solved today`}</p>
         <p class="muted">${today.streakSafe ? 'Streak kept for today. Keep going if you like.' : 'Solve one question to keep your streak.'}</p>
+        <span class="shells" title="Shells">${shellIcon}${E.shells(state.questions, p)}</span>
       </div>
+      <a href="#/settings" aria-label="Change avatar"><img class="avatar" src="assets/avatars/${avatar()}.svg" alt="${AVATARS[avatar()]}"></a>
     </section>
     <div class="week card">${E.week(p).map(d => `<div class="day ${d.done ? 'done' : ''} ${d.today ? 'today' : ''}"><span class="day-dot">${d.done ? '✓' : ''}</span><span>${d.label}</span></div>`).join('')}</div>
     ${cards}`;
@@ -98,7 +103,7 @@ function pathScreen(track) {
     if (!items.length) continue;
     const locked = level > max;
     html += `<div class="stage ${locked ? 'locked' : ''} ${status[level].done ? 'cleared' : ''}">
-      <div class="stage-head"><span class="stage-num">${level}</span><div><b>${LEVELS[level]}</b><br><span class="muted">${locked ? `Finish ${LEVELS[level - 1]} to unlock` : `${items.filter(n => n.state === 'done').length} of ${items.length} lessons done${status[level].done ? ' · cleared' : ''}`}</span></div></div>
+      <div class="stage-head"><img class="stage-badge" src="assets/badges/level-${level}.webp" alt="Level ${level} badge"><div><b>${LEVELS[level]}</b><br><span class="muted">${locked ? `Finish ${LEVELS[level - 1]} to unlock` : `${items.filter(n => n.state === 'done').length} of ${items.length} lessons done${status[level].done ? ' · cleared' : ''}`}</span></div></div>
       <ol class="trail">${items.map(n => {
         const offset = [0, 1, 2, 1, 0, -1, -2, -1][i++ % 8];
         const label = n.state === 'done' ? STAR : n.state === 'locked' ? LOCK : String(n.number);
@@ -270,13 +275,18 @@ function lessonComplete() {
   const today = E.todayStats(state.progress);
   const st = E.streak(state.progress);
   const next = E.currentLesson(state.questions, state.progress, s.track);
+  const earned = s.results.filter(r => r.correct).length && !s.review ? new Set(s.results.filter(r => r.correct).map(r => r.qid)).size * E.SHELLS_PER_SOLVE + E.SHELLS_PER_LESSON : 0;
+  const badge = E.unseenStreakBadge(state.progress);
+  if (badge) { state.progress.badgesSeen = [...(state.progress.badgesSeen || []), `streak-${badge}`]; persist(); }
   state.session = null;
   view().innerHTML = `
     <section class="complete">
-      <div class="complete-badge">${STAR}</div>
+      <div class="chest" id="chest"><img class="closed" src="assets/rewards/chest-daily-closed.svg" alt=""><img class="open" src="assets/rewards/chest-daily-open.svg" alt=""></div>
       <h1>${s.review ? 'Practice done' : 'Lesson complete'}</h1>
       <p class="muted">${TRACKS[s.track]} · Lesson ${s.number} · ${LEVELS[s.level]}</p>
-      ${s.levelUp ? `<p class="levelup">${LEVELS[s.levelUp - 1]} cleared. ${LEVELS[s.levelUp]} unlocked.</p>` : ''}
+      ${earned ? `<p class="reward">+${earned} <img src="assets/rewards/shell.svg" alt="shells"> shells</p>` : ''}
+      ${badge ? `<div class="new-badge"><img src="assets/badges/streak-${badge}.webp" alt=""><h3>New badge: ${badge}-day streak</h3><p class="muted">${badge} days in a row. Keep it glowing.</p></div>` : ''}
+      ${s.levelUp ? `<img class="stage-badge" style="width:96px;height:96px" src="assets/badges/level-${s.levelUp}.webp" alt=""><p class="levelup">${LEVELS[s.levelUp - 1]} cleared. ${LEVELS[s.levelUp]} unlocked.</p>` : ''}
       <div class="stats card">
         <div><b>${sum.accuracy}%</b><span>first-try accuracy</span></div>
         <div><b>${sum.avgTimeSec}s</b><span>average time</span></div>
@@ -286,6 +296,7 @@ function lessonComplete() {
       ${next ? `<a class="button primary block" href="#/lesson/${s.track}/${next.key}">Next: lesson ${next.number}</a>` : `<p class="ok">You've finished every lesson here. New ones appear as questions are added.</p>`}
       <a class="button ghost block" href="#/path/${s.track}">Back to the path</a>
     </section>`;
+  setTimeout(() => $('#chest')?.classList.add('opened'), 900);
 }
 
 // ---------- progress ----------
@@ -321,6 +332,10 @@ function progressScreen() {
       <div class="streak safe"><span class="big">${E.streak(p)}</span><span>day streak</span></div>
       <div><p class="goal">Best streak: ${plural(E.bestStreak(p), 'day')}</p><p class="muted">${plural(E.correctDays(p).size, 'day')} with at least one solve</p></div>
     </section>
+    <article class="card">
+      <h2>Streak badges</h2>
+      <div class="badge-shelf">${E.STREAK_BADGES.map(d => `<div class="${E.earnedStreakBadges(p).includes(d) ? '' : 'locked'}"><img src="assets/badges/streak-${d}.webp" alt="${d}-day streak badge${E.earnedStreakBadges(p).includes(d) ? '' : ', not earned yet'}" loading="lazy"><br>${d} days</div>`).join('')}</div>
+    </article>
     ${sections}`;
 }
 
@@ -502,6 +517,10 @@ function settingsScreen() {
   const p = state.progress;
   view().innerHTML = `
     <article class="card">
+      <h2>Your avatar</h2>
+      <div class="avatar-pick">${Object.entries(AVATARS).map(([k, n]) => `<button data-avatar="${k}" class="${avatar() === k ? 'chosen' : ''}"><img src="assets/avatars/${k}.svg" alt="">${n}</button>`).join('')}</div>
+    </article>
+    <article class="card">
       <h2>Start at your level</h2>
       <p class="muted">Already practise on a coding site? We can unlock DSA levels in both DSA sections from your profile. It never moves you down.</p>
       <form id="cf" class="row"><input name="h" placeholder="Codeforces handle" required><button class="primary">Check</button></form>
@@ -538,6 +557,7 @@ function settingsScreen() {
     persist();
     settingsScreen();
   }));
+  view().querySelectorAll('[data-avatar]').forEach(b => b.addEventListener('click', () => { S.save('da.avatar', b.dataset.avatar); settingsScreen(); }));
   $('#backup').addEventListener('click', () => S.exportProgressFile(state.progress));
   $('#restore').addEventListener('change', async e => {
     try { state.progress = await S.importProgressFile(e.target.files[0]); persist(); alert('Progress restored.'); location.hash = '#/'; }

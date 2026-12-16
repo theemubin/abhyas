@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 140 132" role="img" aria-labelledby="title description">
+<title id="title">Purple Pebble</title>
+<desc id="description">Closed curved eyes and small tilted bean-shaped smile below the right eye, following the middle purple reference character.</desc>
+<g id="body"><defs><clipPath id="purple-body"><path d="M23 128 C4 128 -4 113 3 95 C9 72 30 31 47 13 C61 -1 75 -4 90 5 C109 18 119 47 132 97 C138 113 130 128 111 128 Z"/></clipPath></defs>
+<g clip-path="url(#purple-body)">
+  <path fill="#9347DD" d="M23 128 C4 128 -4 113 3 95 C9 72 30 31 47 13 C61 -1 75 -4 90 5 C109 18 119 47 132 97 C138 113 130 128 111 128 Z"/>
+  <path fill="#7E3CBE" d="M136 76 C121 102 93 125 45 128 H144 V65 Z"/>
+</g></g>
+<g id="face" fill="#000000">
+  <g id="eyes" fill="none" stroke="#000000" stroke-width="4" stroke-linecap="round">
+    <path id="eye-left" d="M44 50 C45 60 58 60 60 50"/>
+    <path id="eye-right" d="M72 50 C73 60 86 60 88 50"/>
+  </g>
+  <path id="mouth" d="M82 74 C87 73 88 69 89 67 C92 61 99 64 98 70 C97 80 87 87 79 86 C71 86 70 80 74 77 C76 75 79 75 82 74 Z"/>
+</g>
+</svg>
+

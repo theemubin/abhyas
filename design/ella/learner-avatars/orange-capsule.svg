@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 90 167" role="img" aria-labelledby="title description">
+<title id="title">Orange Capsule</title>
+<desc id="description">A tall capsule with a round top and a flat bottom with soft corners, level dot eyes high on the body and a round mouth below the left eye, following the tall yellow reference character, recolored Ella orange.</desc>
+<g id="body"><defs><clipPath id="orange-body"><path d="M43 0 A43 43 0 0 1 86 43 V145 A18 18 0 0 1 68 163 H18 A18 18 0 0 1 0 145 V43 A43 43 0 0 1 43 0 Z"/></clipPath></defs>
+<g clip-path="url(#orange-body)">
+  <path fill="#FF7A00" d="M43 0 A43 43 0 0 1 86 43 V145 A18 18 0 0 1 68 163 H18 A18 18 0 0 1 0 145 V43 A43 43 0 0 1 43 0 Z"/>
+  <path fill="#E96C04" d="M86 77 C83 113 69 150 17 163 H86 Z"/>
+</g></g>
+<g id="face" fill="#000000">
+  <g id="eyes">
+    <circle id="eye-left" cx="36" cy="41" r="6"/>
+    <circle id="eye-right" cx="61" cy="41" r="6"/>
+  </g>
+  <circle id="mouth" cx="33" cy="60" r="7.5"/>
+</g>
+</svg>

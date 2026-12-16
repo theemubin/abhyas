@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1254" height="1254" viewBox="0 0 1254 1254" role="img" aria-labelledby="title">
+  <title id="title">Debater · Zig takes the other side</title>
+  <g id="frame" inkscape:groupmode="layer" inkscape:label="Raspberry frame" data-name="Raspberry frame">
+    <path id="lower-lip" fill="#B51051" d="M124.732 241.981 A166 166 0 0 1 286.996 111 L937.004 111 A166 166 0 0 1 1099.268 241.981 L1181.508 623.05 A158 158 0 0 1 1126.525 779.147 L705.796 1120.01 A149 149 0 0 1 518.204 1120.01 L97.475 779.147 A158 158 0 0 1 42.492 623.05 Z"/>
+    <path id="raspberry-rim" fill="#ED206B" d="M124.732 217.981 A166 166 0 0 1 286.996 87 L937.004 87 A166 166 0 0 1 1099.268 217.981 L1181.508 599.05 A158 158 0 0 1 1126.525 755.147 L705.796 1096.01 A149 149 0 0 1 518.204 1096.01 L97.475 755.147 A158 158 0 0 1 42.492 599.05 Z"/>
+    <path id="blush-inset" fill="#FFD5E5" d="M171.652 228.107 A118 118 0 0 1 286.996 135 L937.004 135 A118 118 0 0 1 1052.348 228.107 L1134.589 609.176 A110 110 0 0 1 1096.309 717.851 L675.58 1058.714 A101 101 0 0 1 548.42 1058.714 L127.691 717.851 A110 110 0 0 1 89.411 609.176 Z"/>
+    <path id="left-glint" d="M168.913 174.131 A142 142 0 0 1 234.814 120.936" fill="none" stroke="#FFB9D7" stroke-width="26" stroke-linecap="round"/>
+    <path id="right-glint" d="M989.186 120.936 A142 142 0 0 1 1055.087 174.131" fill="none" stroke="#FFB9D7" stroke-width="26" stroke-linecap="round"/>
+  </g>
+  <g id="zig-and-megaphone" inkscape:groupmode="layer" inkscape:label="Zig and megaphone" data-name="Zig and megaphone">
+    <defs>
+      <clipPath id="portrait-window" clipPathUnits="userSpaceOnUse">
+        <path d="M171.652 228.107 A118 118 0 0 1 286.996 135 L937.004 135 A118 118 0 0 1 1052.348 228.107 L1134.589 609.176 A110 110 0 0 1 1096.309 717.851 L675.58 1058.714 A101 101 0 0 1 548.42 1058.714 L127.691 717.851 A110 110 0 0 1 89.411 609.176 Z"/>
+        <path d="M326 0 H903 V395 H326 Z"/>
+      </clipPath>
+    </defs>
+    <g id="portrait" clip-path="url(#portrait-window)">
+      <g id="zig" transform="translate(-263 -28) scale(5.56)" fill="none">
+  <path fill="#68B506" d="M45 202 C25 172 38 120 80 71 C102 45 134 17 146 16 C156 15 159 25 154 36 C170 21 186 9 191 14 C197 21 188 42 181 53 C196 38 207 29 216 37 C234 54 248 80 253 99 L253 202 Z"/>
+  <g fill="#FFFDF8">
+    <ellipse cx="120" cy="101" rx="10" ry="11"/>
+    <ellipse cx="168" cy="101" rx="10" ry="11"/>
+  </g>
+  <g fill="#211910">
+    <circle cx="124" cy="105" r="7.5"/>
+    <circle cx="172" cy="105" r="7.5"/>
+  </g>
+  <g stroke="#211910" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M109 84 L128 78"/>
+    <path d="M160 73 Q173 64 185 73"/>
+    <path d="M135 135 C151 141 173 137 184 121"/>
+    <path d="M178 116 Q184 125 194 123"/>
+  </g>
+      </g>
+    </g>
+    <g id="megaphone" transform="translate(1082 813) rotate(-13) scale(1.05)">
+      <g id="grip" transform="translate(2 0) rotate(-3 -403 62)">
+        <path id="handle" fill="#FFBF00" d="M-446 62 H-339 L-413.29 237 q-11 26 -39 26 h-46 q-30 0 -18 -30 Z"/>
+        <path id="handle-edge" d="M-367 62 H-339 L-413.29 237 q-11 26 -39 26 h-28 q28 0 39 -26 Z" fill="#E79506"/>
+      </g>
+      <path id="barrel" fill="#531951" d="M-466 -94 C-523 -94 -562 -53 -562 0 C-562 53 -523 94 -466 94 H-326 V-94 Z"/>
+      <path id="collar" fill="#FFBF00" d="M-350 -100 C-410 -100 -410 100 -350 100 H-309 V-100 Z"/>
+      <path id="horn" fill="#FFF0C5" d="M-310 -100 C-207 -108 -67 -213 0 -218 V218 C-67 213 -207 108 -310 100 C-365 100 -365 -100 -310 -100 Z"/>
+      <ellipse id="bell" fill="#531951" rx="116" ry="218"/>
+      <ellipse id="opening" fill="#A04799" cx="4" rx="69" ry="170"/>
+      <path id="speaker-centre" fill="#531951" d="M-79 -61 L-10 -40 C17 -32 17 32 -10 40 L-79 61 Z"/>
+    </g>
+  </g>
+</svg>

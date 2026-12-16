@@ -31,3 +31,9 @@ Every prompt that changed this app, word for word. (Spoken prompts are transcrib
 > Have you worked on the the street part kind of thing? or something like that?
 
 > What- Request kind of thing like his like have you seen Duolingo? How it moves forward like daily, like you unlock and you move forward, you unlock and move forward.
+
+## 2026-12-16: Ella's design
+
+> Just read this https://github.com/navgurukul/ella_mobile/tree/main/design_src
+
+> Yes copy everything which is in design to our repo

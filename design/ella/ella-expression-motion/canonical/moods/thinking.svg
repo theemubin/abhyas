@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="420" height="420" viewBox="0 0 420 420" role="img">
+  <title>Ella · Thinking</title>
+  <desc>Looks up and tips one ear. 3.2 s loop.</desc>
+  <g transform="translate(210 376) scale(1 1) translate(0 -156) rotate(8) translate(-210 -220)">
+    <g id="earL" inkscape:groupmode="layer" inkscape:label="earL" transform="rotate(5 278 106)">
+      <rect x="256" y="46" width="44" height="82" rx="22" fill="#9347DD"/>
+    </g>
+    <g id="earR" inkscape:groupmode="layer" inkscape:label="earR" transform="rotate(64 311 119)">
+      <rect x="290" y="61" width="42" height="79" rx="21" fill="#9347DD"/>
+    </g>
+    <g id="body" inkscape:groupmode="layer" inkscape:label="body" fill="#9347DD">
+      <ellipse cx="210" cy="220" rx="164" ry="156"/>
+    </g>
+    <g id="eyeL" inkscape:groupmode="layer" inkscape:label="eyeL" transform="translate(160 189) translate(-10 -11) rotate(6)">
+      <path d="M-18 0 C-18 -11.046 -9.941 -20 0 -20 C9.941 -20 18 -11.046 18 0 C18 11.046 9.941 20 0 20 C-9.941 20 -18 11.046 -18 0 Z" fill="#262626" stroke="#262626" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="glintL" inkscape:groupmode="layer" inkscape:label="glintL" transform="translate(160 189) translate(-10 -11) rotate(6) translate(-6.9 -4.75) scale(0.966)" opacity="1">
+      <path d="M-1.25 -9.4 Q0 -12.6 1.25 -9.4 C2.75 -4.4 4.65 -2.85 8.5 -1.4 Q12 0 8.5 1.4 C4.65 2.85 2.75 4.4 1.25 9.4 Q0 12.6 -1.25 9.4 C-2.75 4.4 -4.65 2.85 -8.5 1.4 Q-12 0 -8.5 -1.4 C-4.65 -2.85 -2.75 -4.4 -1.25 -9.4 Z" fill="#FFFFFF"/>
+    </g>
+    <g id="lidL" inkscape:groupmode="layer" inkscape:label="lidL" transform="translate(160 189) translate(-10 -11) rotate(6)">
+      <path d="M-34 -40 H34 V-36 Q0 -36 -34 -36 Z" fill="#9347DD"/>
+    </g>
+    <g id="browL" inkscape:groupmode="layer" inkscape:label="browL" transform="translate(160 149) translate(0 -11) rotate(-10)" opacity="1">
+      <path d="M-15 2 Q0 -10 15 2" fill="none" stroke="#262626" stroke-width="7" stroke-linecap="round"/>
+    </g>
+    <g id="cheekL" inkscape:groupmode="layer" inkscape:label="cheekL" transform="translate(125 225)" opacity="0">
+      <ellipse cx="0" cy="0" rx="0" ry="0" fill="#FF3181"/>
+    </g>
+    <g id="eyeR" inkscape:groupmode="layer" inkscape:label="eyeR" transform="translate(260 189) translate(-10 -11) rotate(6)">
+      <path d="M-13 0 C-13 -7.732 -7.18 -14 0 -14 C7.18 -14 13 -7.732 13 0 C13 7.732 7.18 14 0 14 C-7.18 14 -13 7.732 -13 0 Z" fill="#262626" stroke="#262626" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="glintR" inkscape:groupmode="layer" inkscape:label="glintR" transform="translate(260 189) translate(-10 -11) rotate(6) translate(-5.4 -3.61) scale(0.756)" opacity="1">
+      <path d="M-1.25 -9.4 Q0 -12.6 1.25 -9.4 C2.75 -4.4 4.65 -2.85 8.5 -1.4 Q12 0 8.5 1.4 C4.65 2.85 2.75 4.4 1.25 9.4 Q0 12.6 -1.25 9.4 C-2.75 4.4 -4.65 2.85 -8.5 1.4 Q-12 0 -8.5 -1.4 C-4.65 -2.85 -2.75 -4.4 -1.25 -9.4 Z" fill="#FFFFFF"/>
+    </g>
+    <g id="lidR" inkscape:groupmode="layer" inkscape:label="lidR" transform="translate(260 189) translate(-10 -11) rotate(6)">
+      <path d="M-34 -40 H34 V-36 Q0 -36 -34 -36 Z" fill="#9347DD"/>
+    </g>
+    <g id="browR" inkscape:groupmode="layer" inkscape:label="browR" transform="translate(260 149) translate(0 -5) rotate(2)" opacity="1">
+      <path d="M-15 2 Q0 -7 15 2" fill="none" stroke="#262626" stroke-width="7" stroke-linecap="round"/>
+    </g>
+    <g id="cheekR" inkscape:groupmode="layer" inkscape:label="cheekR" transform="translate(295 225)" opacity="0">
+      <ellipse cx="0" cy="0" rx="0" ry="0" fill="#FF3181"/>
+    </g>
+    <g id="mouth" inkscape:groupmode="layer" inkscape:label="mouth" transform="translate(210 231) rotate(-22.918)">
+      <path id="lip" d="M-13.68 -1.613 C-12.996 1.67 -6.498 3.312 0 3.312 C6.498 3.312 12.996 1.67 13.68 -1.613 C12.996 1.67 6.498 3.312 0 3.312 C-6.498 3.312 -12.996 1.67 -13.68 -1.613 Z" fill="#262626" stroke="#262626" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <clipPath id="opening"><use xlink:href="#lip"/></clipPath>
+      <g clip-path="url(#opening)">
+        <ellipse cx="0" cy="3.312" rx="7.934" ry="0" fill="#FF3181"/>
+        <rect x="-11.765" y="2.312" width="23.53" height="1" rx="1.92" fill="#FFFFFF" opacity="0"/>
+      </g>
+    </g>
+  </g>
+</svg>

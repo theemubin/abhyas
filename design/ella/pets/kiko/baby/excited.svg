@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="420" viewBox="0 0 320 420">
+  <title>Kiko, baby and excited</title>
+  <g id="stage" transform="matrix(0.72 0 0 0.72 44.8 113.12)">
+    <g id="wear-back" />
+    <g id="tail">
+      <path id="edge-baby" fill="#65C0B6" d="M12 293 C11 282 16 274 26 274 C37 273 43 280 43 291 L42 303 C41 324 53 340 70 349 C80 354 88 355 98 354 L99 375 C83 379 67 375 53 367 C25 352 11 327 12 302 Z" />
+      <clipPath id="clip-baby">
+        <path d="M12 293 C11 282 16 274 26 274 C37 273 43 280 43 291 L42 303 C41 324 53 340 70 349 C80 354 88 355 98 354 L99 375 C83 379 67 375 53 367 C25 352 11 327 12 302 Z" />
+      </clipPath>
+      <g clip-path="url(#clip-baby)" fill="#306D66">
+        <path d="M1 262 H55 V293 Q26 298 0 291 Z" />
+        <path d="M60.8 302.9 Q28.9 315.2 -4.6 321.6 L-0.8 335.1 Q32.8 328.6 64.6 316.4 Z" />
+        <path d="M67.8 321.6 Q51.3 351.5 29.8 378.0 L42.2 386.4 Q63.7 359.9 80.2 330.0 Z" />
+      </g>
+    </g>
+    <g id="ears">
+      <g id="ear-left">
+        <path fill="#59B9B0" d="M107 179 C97 173 88 169 82 173 C74 178 78 194 86 205 L105 199 Z" />
+      </g>
+      <g id="ear-right" transform="translate(320 0) scale(-1 1)">
+        <path fill="#59B9B0" d="M107 179 C97 173 88 169 82 173 C74 178 78 194 86 205 L105 199 Z" />
+      </g>
+    </g>
+    <g id="feet" fill="#469D95">
+      <path d="M97 372 Q106 366 129 374 L133 389 Q135 403 122 404 H100 Q91 404 92 395 Z" />
+      <path d="M223 372 Q214 366 191 374 L187 389 Q185 403 198 404 H220 Q229 404 228 395 Z" />
+    </g>
+    <g id="arms" fill="#50ADA5">
+      <path d="M78 288 C68 284 59 293 54 308 C49 320 49 331 55 334 C62 338 70 326 78 311 Z" />
+      <path d="M242 288 C252 284 261 293 266 308 C271 320 271 331 265 334 C258 338 250 326 242 311 Z" />
+    </g>
+    <g id="body">
+      <path fill="#59B9B0" d="M160 150 C196 150 227 170 243 209 C251 229 255 257 257 284 C260 311 263 334 262 350 C261 372 246 386 218 389 C189 392 131 392 102 389 C74 386 59 372 58 350 C57 334 60 311 63 284 C65 257 69 229 77 209 C93 170 124 150 160 150 Z" />
+      <path fill="#50AFA6" d="M262 339 Q262.4 345 262 350 C261 372 246 386 218 389 C189 392 131 392 102 389 C167 390 231 374 262 339 Z" />
+    </g>
+    <g id="wear-body" />
+    <g id="wear-neck" />
+    <g id="face-masks">
+      <g id="mask-left">
+        <path fill="#306D66" d="M103 202 C105 194 113 192 123 195 L135 199 C148 203 153 212 151 224 C149 237 139 245 127 245 C113 246 101 238 100 226 C98 220 100 210 103 202 Z" />
+      </g>
+      <g id="mask-right" transform="translate(320 0) scale(-1 1)">
+        <path fill="#306D66" d="M103 202 C105 194 113 192 123 195 L135 199 C148 203 153 212 151 224 C149 237 139 245 127 245 C113 246 101 238 100 226 C98 220 100 210 103 202 Z" />
+      </g>
+    </g>
+    <g id="eyes">
+      <g id="eye-left" transform="translate(127 218)">
+        <ellipse fill="#FFFDF8" rx="19" ry="20.8" />
+        <g data-part="pupil">
+          <ellipse fill="#211B1A" cx="1.8" cy="1" rx="12.9" ry="13.6" />
+          <circle fill="#FFFFFF" cx="-5.4" cy="-6.2" r="4.7" />
+        </g>
+      </g>
+      <g id="eye-right" transform="translate(193 218)">
+        <ellipse fill="#FFFDF8" rx="19" ry="20.8" />
+        <g data-part="pupil" transform="translate(-4 0)">
+          <ellipse fill="#211B1A" cx="1.8" cy="1" rx="12.9" ry="13.6" />
+          <circle fill="#FFFFFF" cx="-5.4" cy="-6.2" r="4.7" />
+        </g>
+      </g>
+    </g>
+    <g id="nose">
+      <path fill="#173D38" d="M152 237 Q160 235.5 168 237 Q170.5 238 168.5 240.5 C164 245.5 160.5 246.5 157 245.5 Q152 244 150 240 Q148.5 238 152 237 Z" />
+    </g>
+    <g id="mouth">
+      <path fill="#211B1A" d="M146 254 Q162 258 178 251 Q181 249 181 253 C180 265 173 272 162 272 C153 272 146 267 143 258 Q142 254 146 254 Z" />
+      <path fill="#FF84B4" d="M153 270 Q163 261 174 268 Q165 275 153 270 Z" />
+    </g>
+    <g id="wear-face" />
+    <g id="wear-head" />
+  </g>
+</svg>
