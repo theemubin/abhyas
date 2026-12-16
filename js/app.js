@@ -36,7 +36,7 @@ function persist() { S.saveProgress(state.progress); }
 
 // ---------- router ----------
 const routes = {
-  '': home, 'q': questionScreen, 'path': pathScreen, 'progress': progressScreen, 'groups': groupsScreen,
+  '': home, 'q': continueScreen, 'path': pathScreen, 'lesson': lessonScreen, 'progress': progressScreen, 'groups': groupsScreen,
   'teacher': teacherScreen, 'admin': adminScreen, 'settings': settingsScreen,
 };
 
@@ -64,7 +64,7 @@ function home() {
           <div class="bar"><span style="width:${status.total ? 100 * status.solved / status.total : 0}%"></span></div>
           <p class="muted">${status.solved} of ${status.total} solved at this level · <span class="link-text">See your path →</span></p>
         </a>
-        ${next ? `<a class="button primary block" href="#/q/${track}">Continue: ${esc(next.topic)}</a>` : '<p class="muted">No questions yet</p>'}
+        ${(() => { const cur = E.currentLesson(state.questions, p, track); return cur ? `<a class="button primary block" href="#/lesson/${track}/${cur.key}">${cur.solved ? 'Continue' : 'Start'} lesson ${cur.number}</a>` : next ? `<a class="button ghost block" href="#/path/${track}">Practise again</a>` : '<p class="muted">No questions yet</p>'; })()}
       </article>`;
   }).join('');
   view().innerHTML = `
@@ -73,64 +73,94 @@ function home() {
         <span class="big">${st}</span><span>day streak</span>
       </div>
       <div>
-        <p class="goal">${today.solved} of ${today.goal} solved today</p>
+        <p class="goal">${today.solved >= today.goal ? `${today.solved} solved today · goal met` : `${today.solved} of ${today.goal} solved today`}</p>
         <p class="muted">${today.streakSafe ? 'Streak kept for today. Keep going if you like.' : 'Solve one question to keep your streak.'}</p>
       </div>
     </section>
+    <div class="week card">${E.week(p).map(d => `<div class="day ${d.done ? 'done' : ''} ${d.today ? 'today' : ''}"><span class="day-dot">${d.done ? '✓' : ''}</span><span>${d.label}</span></div>`).join('')}</div>
     ${cards}`;
 }
 
 // ---------- path ----------
 const LOCK = '<svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><rect x="2" y="9" width="16" height="12" rx="3" fill="#b9b4cf"/><path d="M6 9V6a4 4 0 0 1 8 0v3" fill="none" stroke="#b9b4cf" stroke-width="3"/></svg>';
+const STAR = '<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="#fff"/></svg>';
+const topicsOf = l => [...new Set(l.questions.map(q => q.topic))].slice(0, 2).join(' · ');
+
 function pathScreen(track) {
   if (!TRACKS[track]) return home();
-  const nodes = E.path(state.questions, state.progress, track);
+  const nodes = E.lessonPath(state.questions, state.progress, track);
   const max = E.unlockedLevel(state.questions, state.progress, track);
   const status = E.levelStatus(state.questions, state.progress, track);
   const done = nodes.filter(n => n.state === 'done').length;
   let html = '', i = 0;
   for (const level of [1, 2, 3, 4]) {
-    const items = nodes.filter(n => n.q.level === level);
+    const items = nodes.filter(n => n.level === level);
     if (!items.length) continue;
     const locked = level > max;
     html += `<div class="stage ${locked ? 'locked' : ''} ${status[level].done ? 'cleared' : ''}">
-      <div class="stage-head"><span class="stage-num">${level}</span><div><b>${LEVELS[level]}</b><br><span class="muted">${locked ? `Finish ${LEVELS[level - 1]} to unlock` : `${status[level].solved} of ${status[level].total} solved${status[level].done ? ' · cleared' : ''}`}</span></div></div>
+      <div class="stage-head"><span class="stage-num">${level}</span><div><b>${LEVELS[level]}</b><br><span class="muted">${locked ? `Finish ${LEVELS[level - 1]} to unlock` : `${items.filter(n => n.state === 'done').length} of ${items.length} lessons done${status[level].done ? ' · cleared' : ''}`}</span></div></div>
       <ol class="trail">${items.map(n => {
         const offset = [0, 1, 2, 1, 0, -1, -2, -1][i++ % 8];
-        const label = n.state === 'done' ? '✓' : n.state === 'locked' ? LOCK : String(i);
-        const inner = `<span class="dot">${label}</span><span class="node-topic">${esc(n.q.topic)}</span>`;
-        return `<li class="node ${n.state}" style="--x:${offset}">${n.state === 'locked' ? `<span class="node-btn" aria-label="Locked">${inner}</span>` : `<a class="node-btn" href="#/q/${track}/${n.q.id}" aria-label="${esc(n.q.topic)}${n.state === 'done' ? ', solved' : ''}">${inner}</a>`}</li>`;
+        const label = n.state === 'done' ? STAR : n.state === 'locked' ? LOCK : String(n.number);
+        const sub = n.state === 'current' ? `<span class="node-count">${n.solved} of ${n.questions.length}</span>` : '';
+        const inner = `<span class="dot" style="--p:${n.solved / n.questions.length}">${label}</span><span class="node-topic">Lesson ${n.number}<br>${esc(topicsOf(n))}</span>${sub}`;
+        return `<li class="node ${n.state}" style="--x:${offset}">${n.state === 'locked' ? `<span class="node-btn" aria-label="Lesson ${n.number}, locked">${inner}</span>` : `<a class="node-btn" href="#/lesson/${track}/${n.key}" aria-label="Lesson ${n.number}${n.state === 'done' ? ', done, practise again' : ''}">${inner}</a>`}</li>`;
       }).join('')}</ol>
     </div>`;
   }
-  const next = E.nextQuestion(state.questions, state.progress, track);
+  const cur = E.currentLesson(state.questions, state.progress, track);
   view().innerHTML = `
-    <div class="q-head"><a href="#/" class="back">← Home</a><span class="pill">${done} of ${nodes.length} solved</span></div>
+    <div class="q-head"><a href="#/" class="back">← Home</a><span class="pill">${done} of ${nodes.length} lessons</span></div>
     <h1>${TRACKS[track]}</h1>
     <p class="muted">${TRACK_BLURB[track]}</p>
     <div class="path">${html}</div>
-    ${next ? `<div class="sticky-cta"><a class="button primary block" href="#/q/${track}">${done ? 'Continue' : 'Start'}: ${esc(next.topic)}</a></div>` : ''}`;
-  const cur = view().querySelector('.node.current');
-  if (cur) cur.scrollIntoView({ block: 'center' });
+    ${cur ? `<div class="sticky-cta"><a class="button primary block" href="#/lesson/${track}/${cur.key}">${cur.solved ? 'Continue' : 'Start'} lesson ${cur.number}</a></div>` : ''}`;
+  const node = view().querySelector('.node.current');
+  if (node) node.scrollIntoView({ block: 'center' });
 }
 
-// ---------- question ----------
-function questionScreen(track, id) {
-  if (!TRACKS[track]) return home();
-  let q = id ? state.questions.find(x => x.id === id) : E.nextQuestion(state.questions, state.progress, track);
-  if (!q) { view().innerHTML = `<p class="card">No questions here yet.</p>`; return; }
-  if (q.track !== track || q.level > E.unlockedLevel(state.questions, state.progress, track)) { location.hash = `#/path/${track}`; return; }
-  state.current = { q, openedAt: Date.now(), tries: 0, done: false };
-  const solvedBefore = !!state.progress.solved[q.id];
-  const head = `
+// "Continue" from home: open the current lesson.
+function continueScreen(track) {
+  const cur = TRACKS[track] && E.currentLesson(state.questions, state.progress, track);
+  location.replace(cur ? `#/lesson/${track}/${cur.key}` : `#/path/${track}`);
+}
+
+// ---------- lesson ----------
+// A lesson plays its questions one after another. A wrong answer sends the
+// question to the back of the lesson, so the lesson ends only when every
+// question has been answered correctly. Done lessons can be replayed.
+function lessonScreen(track, key) {
+  const node = TRACKS[track] && E.lessonPath(state.questions, state.progress, track).find(l => l.key === key);
+  if (!node || node.state === 'locked') { location.replace(`#/path/${track || ''}`); return; }
+  const s = state.session;
+  if (!s || s.track !== track || s.key !== key || !s.queue.length) {
+    const review = node.state === 'done';
+    const queue = node.questions.filter(q => review || !state.progress.solved[q.id]).map(q => q.id);
+    state.session = { track, key, number: node.number, level: node.level, review, queue, total: queue.length, results: [], levelUp: null };
+  }
+  renderStep();
+}
+
+function lessonHead() {
+  const s = state.session;
+  const doneCount = s.total - s.queue.length;
+  return `
     <div class="q-head">
-      <a href="#/path/${q.track}" class="back">← Path</a>
-      <span class="pill">${TRACKS[q.track]} · Level ${q.level} · ${esc(q.topic)}</span>
+      <a href="#/path/${s.track}" class="back">← Path</a>
+      <span class="pill">Lesson ${s.number} · ${LEVELS[s.level]}${s.review ? ' · practice' : ''}</span>
     </div>
-    ${(() => { const pos = E.positionInLevel(state.questions, state.progress, q); return `
-    <div class="q-progress"><span>Question ${pos.n} of ${pos.total} in ${LEVELS[q.level]}</span><span>${pos.solved} solved</span></div>
-    <div class="bar thin"><span style="width:${pos.total ? 100 * pos.solved / pos.total : 0}%"></span></div>`; })()}
-    ${solvedBefore ? '<p class="muted">Revision: you solved this before.</p>' : ''}`;
+    <div class="q-progress"><span>${TRACKS[s.track]}</span><span>${doneCount} of ${s.total}</span></div>
+    <div class="bar lesson"><span style="width:${s.total ? 100 * doneCount / s.total : 0}%"></span></div>`;
+}
+
+function renderStep() {
+  const s = state.session;
+  if (!s.queue.length) return lessonComplete();
+  const q = state.questions.find(x => x.id === s.queue[0]);
+  if (!q) { s.queue.shift(); return renderStep(); }
+  state.current = { q, openedAt: Date.now(), tries: 0, done: false };
+  const again = s.results.some(r => r.qid === q.id);
+  const head = lessonHead() + (again ? '<p class="muted">Back again: you missed this one earlier in the lesson.</p>' : '');
   if (q.type === 'mcq') {
     view().innerHTML = `${head}
       <article class="card">
@@ -145,78 +175,69 @@ function questionScreen(track, id) {
         <p class="question">${esc(q.question)}</p>
         <p class="muted">Write JavaScript. Your function is checked against ${q.tests.length} test cases on your device.</p>
         <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off">${esc(S.load('da.draft.' + q.id, q.starterCode))}</textarea>
-        <div class="row"><button id="run" class="primary">Run tests</button><button id="hint" class="ghost">Hint</button></div>
+        <div class="row"><button id="run" class="primary">Run tests</button><button id="hint" class="ghost">Hint</button><button id="skip" class="ghost">Skip for now</button></div>
         <div id="feedback"></div>
       </article>`;
     const ta = $('#code');
     ta.addEventListener('keydown', e => {
-      if (e.key === 'Tab') { e.preventDefault(); const s = ta.selectionStart; ta.setRangeText('  ', s, ta.selectionEnd, 'end'); }
+      if (e.key === 'Tab') { e.preventDefault(); const st = ta.selectionStart; ta.setRangeText('  ', st, ta.selectionEnd, 'end'); }
     });
     ta.addEventListener('input', () => S.save('da.draft.' + q.id, ta.value));
     $('#run').addEventListener('click', answerCode);
     $('#hint').addEventListener('click', () => { $('#feedback').innerHTML = `<p class="hint">${esc(q.explanation)}</p>`; });
+    $('#skip').addEventListener('click', () => {
+      if (s.queue.length > 1) s.queue.push(s.queue.shift());
+      else { location.hash = `#/path/${s.track}`; return; }
+      renderStep();
+    });
   }
+  window.scrollTo(0, 0);
 }
 
 function finish(correct) {
   const cur = state.current;
+  const s = state.session;
+  const before = E.unlockedLevel(state.questions, state.progress, cur.q.track);
   const { progress, attempt } = E.recordAttempt(state.questions, state.progress, cur.q, {
     correct, timeMs: Date.now() - cur.openedAt, tries: cur.tries,
   });
-  const before = E.unlockedLevel(state.questions, state.progress, cur.q.track);
   state.progress = progress;
   persist();
   C.shareAttempt(attempt);
+  s.results.push(attempt);
   const after = E.unlockedLevel(state.questions, state.progress, cur.q.track);
-  return after > before ? after : null;
+  if (after > before) s.levelUp = after;
+  // Correct: the question leaves the lesson. Wrong: it goes to the back.
+  const id = s.queue.shift();
+  if (!correct) s.queue.push(id);
 }
 
-function nextButtons(track, levelUp) {
-  const today = E.todayStats(state.progress);
-  const cp = E.checkpoint(state.progress, track);
-  const lvlMsg = levelUp ? `<p class="levelup">Level ${levelUp - 1} done. ${LEVELS[levelUp]} level unlocked.</p>` : '';
-  if (cp) return `
-    ${lvlMsg}
-    <div class="checkpoint">
-      <h3>${cp.count} ${TRACKS[track]} questions solved</h3>
-      <p class="muted">Take a breather. Here's how your last stretch went.</p>
-      <div class="stats">
-        <div><b>${cp.accuracy}%</b><span>first-try accuracy</span></div>
-        <div><b>${cp.avgTimeSec}s</b><span>average time</span></div>
-        <div><b>${E.streak(state.progress)}</b><span>day streak</span></div>
-      </div>
-    </div>
-    <div class="row"><a class="button primary" href="#/q/${track}" id="next">Let's move next</a><a class="button ghost" href="#/">Stop for today</a></div>`;
-  return `
-    ${lvlMsg}
-    <p class="muted">${today.solved} of ${today.goal} solved today${today.streakSafe ? ' · streak kept' : ''}</p>
-    <div class="row"><a class="button primary" href="#/q/${track}" id="next">Next question</a><a class="button ghost" href="#/">Home</a></div>`;
+function continueButton(label = 'Continue') {
+  return `<div class="row"><button class="primary block" id="continue">${label}</button></div>`;
+}
+
+function bindContinue() {
+  const b = $('#continue');
+  if (b) { b.addEventListener('click', renderStep); b.focus({ preventScroll: true }); }
 }
 
 function answerMcq(btn) {
   const cur = state.current;
   if (cur.done) return;
   cur.tries++;
-  const correct = E.checkMcq(cur.q, btn.dataset.letter);
-  // First answer decides correctness, so the record is honest.
   cur.done = true;
+  const correct = E.checkMcq(cur.q, btn.dataset.letter);
   view().querySelectorAll('.option').forEach(b => {
     b.disabled = true;
     if (b.dataset.letter === cur.q.answer) b.classList.add('right');
   });
   if (!correct) btn.classList.add('wrong');
-  const levelUp = finish(correct);
+  finish(correct);
   $('#feedback').innerHTML = `
-    <p class="${correct ? 'ok' : 'bad'}">${correct ? 'Correct.' : `Not quite. The answer is ${cur.q.answer}.`}</p>
+    <p class="${correct ? 'ok' : 'bad'}">${correct ? 'Correct.' : `Not quite. The answer is ${cur.q.answer}. This one comes back later in the lesson.`}</p>
     <p class="explain">${esc(cur.q.explanation)}</p>
-    ${correct ? nextButtons(cur.q.track, levelUp) : `<div class="row"><button class="primary" id="retry">Try another</button><a class="button ghost" href="#/">Home</a></div>`}`;
-  const retry = $('#retry');
-  if (retry) retry.addEventListener('click', () => {
-    const other = E.nextQuestion(state.questions, state.progress, cur.q.track, { skip: [cur.q.id] });
-    location.hash = other ? `#/q/${cur.q.track}/${other.id}` : '#/';
-  });
-  const next = $('#next');
-  if (next) next.addEventListener('click', e => { if (location.hash === `#/q/${cur.q.track}`) { e.preventDefault(); route(); } });
+    ${continueButton()}`;
+  bindContinue();
 }
 
 async function answerCode() {
@@ -235,12 +256,36 @@ async function answerCode() {
   if (res.logs?.length) html += `<pre class="logs">${esc(res.logs.join('\n'))}</pre>`;
   if (all && !cur.done) {
     cur.done = true;
-    const levelUp = finish(true);
-    html += nextButtons(cur.q.track, levelUp);
+    finish(true);
+    ['run', 'skip', 'hint'].forEach(id => $('#' + id)?.remove());
+    html += continueButton();
   }
   $('#feedback').innerHTML = html;
-  const next = $('#next');
-  if (next) next.addEventListener('click', e => { if (location.hash === `#/q/${cur.q.track}`) { e.preventDefault(); route(); } });
+  bindContinue();
+}
+
+function lessonComplete() {
+  const s = state.session;
+  const sum = E.summary(s.results);
+  const today = E.todayStats(state.progress);
+  const st = E.streak(state.progress);
+  const next = E.currentLesson(state.questions, state.progress, s.track);
+  state.session = null;
+  view().innerHTML = `
+    <section class="complete">
+      <div class="complete-badge">${STAR}</div>
+      <h1>${s.review ? 'Practice done' : 'Lesson complete'}</h1>
+      <p class="muted">${TRACKS[s.track]} · Lesson ${s.number} · ${LEVELS[s.level]}</p>
+      ${s.levelUp ? `<p class="levelup">${LEVELS[s.levelUp - 1]} cleared. ${LEVELS[s.levelUp]} unlocked.</p>` : ''}
+      <div class="stats card">
+        <div><b>${sum.accuracy}%</b><span>first-try accuracy</span></div>
+        <div><b>${sum.avgTimeSec}s</b><span>average time</span></div>
+        <div><b>${st}</b><span>day streak</span></div>
+      </div>
+      <p class="muted">${today.solved} solved today${today.streakSafe ? ' · streak kept' : ''}</p>
+      ${next ? `<a class="button primary block" href="#/lesson/${s.track}/${next.key}">Next: lesson ${next.number}</a>` : `<p class="ok">You've finished every lesson here. New ones appear as questions are added.</p>`}
+      <a class="button ghost block" href="#/path/${s.track}">Back to the path</a>
+    </section>`;
 }
 
 // ---------- progress ----------

@@ -4,7 +4,7 @@ Rules for anyone, person or AI, working in this repo. `CLAUDE.md` imports this f
 
 ## What this is
 
-Abhyas: a free, offline micro-learning app with three sections: **Aptitude** (CAT, UPSC CSAT and placement style), **DSA Concepts** (multiple choice) and **DSA Coding** (write a function, checked against test cases). Each section is shown as a quest-style path: solved stops, the current stop, open stops and locked levels. Each section has four levels: Foundation, Intermediate, Advanced, Expert. Learners solve at least one question a day to keep their streak, and can solve as many as they like. Teachers create groups and see their learners' progress. Admins bulk upload and export questions.
+Abhyas: a free, offline micro-learning app with three sections: **Aptitude** (CAT, UPSC CSAT and placement style), **DSA Concepts** (multiple choice) and **DSA Coding** (write a function, checked against test cases). Each section is a Duolingo-style path of short lessons (5 questions each, `LESSON_SIZE` in `js/engine.js`). Only the current lesson is playable; the next unlocks when it is done. In a lesson, a wrong answer sends the question to the back, so a lesson ends when every question is answered correctly. Finished lessons can be replayed as practice. The home screen shows the streak, the last 7 days and a Continue button per section. Each section has four levels: Foundation, Intermediate, Advanced, Expert. Learners solve at least one question a day to keep their streak, and can solve as many as they like. Teachers create groups and see their learners' progress. Admins bulk upload and export questions.
 
 It is a static web app (PWA) on GitHub Pages. The same app goes to Play as an Android app through a Trusted Web Activity (`store/play-twa.md`).
 
@@ -13,7 +13,7 @@ It is a static web app (PWA) on GitHub Pages. The same app goes to Play as an An
 | Path | What |
 |---|---|
 | `index.html`, `css/style.css` | The page and its look |
-| `js/app.js` | Screens and routing (`#/`, `#/path/<track>`, `#/q/<track>`, `#/progress`, `#/groups`, `#/teacher/<id>`, `#/admin`, `#/settings`) |
+| `js/app.js` | Screens and routing (`#/`, `#/path/<track>`, `#/lesson/<track>/<level>-<n>`, `#/q/<track>` = continue, `#/progress`, `#/groups`, `#/teacher/<id>`, `#/admin`, `#/settings`) |
 | `js/engine.js` | Levels, next question, streaks, stats. Pure functions, tested |
 | `js/content.js`, `js/csv.js` | Question format, CSV parse and export, validation |
 | `js/runner.js`, `js/runner-worker.js` | Runs learners' JavaScript against test cases in a Web Worker, with a 3 s limit |

@@ -2,7 +2,7 @@
 // Questions are fetched network-first so edits arrive, with the cache as
 // the fallback when offline. Bump VERSION when shell files change.
 
-const VERSION = 'v3';
+const VERSION = 'v4';
 const SHELL = [
   './', 'index.html', 'privacy.html', 'css/style.css', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png',
   'js/app.js', 'js/content.js', 'js/csv.js', 'js/engine.js', 'js/store.js', 'js/runner.js', 'js/runner-worker.js',

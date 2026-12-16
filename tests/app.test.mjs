@@ -108,22 +108,6 @@ test('position in level counts up as questions are solved', () => {
   assert.deepEqual([pos.n, pos.solved], [2, 1]);
 });
 
-test('a checkpoint comes after every 10 solves in a section', () => {
-  let p = E.emptyProgress();
-  const apt = questions.filter(q => q.track === 'aptitude');
-  let t = 1;
-  for (let i = 0; i < 9; i++) p = E.recordAttempt(questions, p, apt[i], { correct: true, timeMs: 2000, now: t++ }).progress;
-  assert.equal(E.checkpoint(p, 'aptitude'), null);
-  p = E.recordAttempt(questions, p, apt[9], { correct: false, timeMs: 1000, now: t++ }).progress;
-  assert.equal(E.checkpoint(p, 'aptitude'), null); // a wrong answer is not a solve
-  p = E.recordAttempt(questions, p, apt[9], { correct: true, timeMs: 4000, now: t++ }).progress;
-  const cp = E.checkpoint(p, 'aptitude');
-  assert.equal(cp.count, 10);
-  assert.equal(cp.accuracy, 90);
-  assert.equal(E.checkpoint(p, 'dsa'), null);
-  p = E.recordAttempt(questions, p, apt[10], { correct: true, timeMs: 1, now: t++ }).progress;
-  assert.equal(E.checkpoint(p, 'aptitude'), null);
-});
 
 test('coding questions live in their own section', () => {
   assert.ok(questions.filter(q => q.track === 'code').every(q => q.type === 'code'));
@@ -132,14 +116,33 @@ test('coding questions live in their own section', () => {
   assert.equal(r.questions.length, 0);
 });
 
-test('the path marks done, current, open and locked stops', () => {
+
+test('lessons unlock one at a time, like a Duolingo path', () => {
   let p = E.emptyProgress();
-  const first = E.path(questions, p, 'aptitude');
-  assert.equal(first[0].state, 'current');
-  assert.ok(first.filter(n => n.q.level === 2).every(n => n.state === 'locked'));
-  p = E.recordAttempt(questions, p, first[0].q, { correct: true, timeMs: 1 }).progress;
-  const after = E.path(questions, p, 'aptitude');
-  assert.equal(after[0].state, 'done');
-  assert.equal(after[1].state, 'current');
-  assert.equal(after[2].state, 'open');
+  const path0 = E.lessonPath(questions, p, 'aptitude');
+  assert.ok(path0.every(l => l.questions.length <= E.LESSON_SIZE && l.questions.every(q => q.level === l.level)));
+  assert.equal(path0[0].state, 'current');
+  assert.ok(path0.slice(1).every(l => l.state === 'locked'));
+  for (const q of path0[0].questions) p = E.recordAttempt(questions, p, q, { correct: true, timeMs: 1 }).progress;
+  const path1 = E.lessonPath(questions, p, 'aptitude');
+  assert.equal(path1[0].state, 'done');
+  assert.equal(path1[1].state, 'current');
+  assert.equal(E.nextQuestion(questions, p, 'aptitude').id, path1[1].questions[0].id);
+});
+
+test('a chosen start level makes that level current and earlier lessons optional', () => {
+  const p = { ...E.emptyProgress(), startLevel: { dsa: 3 } };
+  const path = E.lessonPath(questions, p, 'dsa');
+  assert.equal(E.currentLesson(questions, p, 'dsa').level, 3);
+  assert.ok(path.filter(l => l.level < 3).every(l => l.state === 'open'));
+  assert.equal(E.nextQuestion(questions, p, 'dsa').level, 3);
+});
+
+test('the week row marks days with a correct answer', () => {
+  const q = questions[0];
+  const p = E.recordAttempt(questions, E.emptyProgress(), q, { correct: true, timeMs: 1, now: new Date(2026, 11, 15, 9).getTime() }).progress;
+  const w = E.week(p, new Date(2026, 11, 16, 9));
+  assert.equal(w.length, 7);
+  assert.deepEqual(w.slice(-2).map(d => d.done), [true, false]);
+  assert.ok(w[6].today);
 });

@@ -25,3 +25,9 @@ Every prompt that changed this app, word for word. (Spoken prompts are transcrib
 > Right. So maybe we can divide this in three question, three sections. Uh, so right now in DS in two question, one for just MCQs, and uh, the compiler kind of question which needs compiler and different questions. So there can be two sections under DSA. So they can choose a path. Um, and uh, we need to also see that it shows as a path kind of uh, pattern, like as we move forward, like we keep unlocking and moving forward. Uh, just like a quest, uh, what happens in games. So think like that as well.
 
 > Keep pushing as you move forward.
+
+## 2026-12-16: Duolingo-style lessons and daily streak row
+
+> Have you worked on the the street part kind of thing? or something like that?
+
+> What- Request kind of thing like his like have you seen Duolingo? How it moves forward like daily, like you unlock and you move forward, you unlock and move forward.

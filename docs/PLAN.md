@@ -28,7 +28,8 @@ Practice apps for aptitude and DSA are either paywalled, full of ads, or a huge 
 - DSA as multiple choice (complexity, code reading, choosing a structure) and as coding problems checked against test cases on the device (JavaScript).
 - A starting level from a Codeforces handle (official API) or a LeetCode username (through a small proxy).
 - Progress, accuracy by topic, average time to answer.
-- A counter on every question ("Question 4 of 8 in Foundation") and a pause after every 10 solves in a section with a short recap, then "Let's move next" or "Stop for today".
+- Duolingo-style lessons of 5 questions: a lesson progress bar, missed questions come back at the end, and a "Lesson complete" screen with first-try accuracy, average time and streak, then "Next lesson" or "Back to the path". (This replaced the first idea of a pause every 10 questions; LESSON_SIZE can be set to 10.)
+- A 7-day streak row on the home screen.
 - Teacher groups: a teacher creates a group and shares a 6-letter code; learners sign in with Google and join; the teacher sees solves per day, active learners, accuracy by topic, and a table of each learner's solves, accuracy, average time, streak, level and last activity, with CSV export.
 - Admin: bulk upload questions from CSV (prepared in a Google Sheet), export all questions, download a template.
 - Offline, free, no ads, backup and restore of progress as a file.

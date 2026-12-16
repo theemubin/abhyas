@@ -51,7 +51,8 @@ export function nextQuestion(questions, progress, track, { topic = null, skip = 
   const pool = questions
     .filter(q => q.track === track && q.level <= max && (!topic || q.topic === topic) && !skip.includes(q.id))
     .sort((a, b) => a.level - b.level || byOrder(a, b));
-  const fresh = pool.find(q => !progress.solved[q.id]);
+  const start = progress.startLevel?.[track] || 1;
+  const fresh = pool.find(q => !progress.solved[q.id] && q.level >= start) || pool.find(q => !progress.solved[q.id]);
   if (fresh) return fresh;
   // Everything unlocked is solved: revise the one solved longest ago.
   return pool.sort((a, b) => (progress.solved[a.id] || 0) - (progress.solved[b.id] || 0))[0] || null;
@@ -64,32 +65,53 @@ export function positionInLevel(questions, progress, q) {
   return { n: progress.solved[q.id] ? qs.findIndex(x => x.id === q.id) + 1 : Math.min(solved + 1, qs.length), total: qs.length, solved };
 }
 
-// Every CHECKPOINT questions solved in a section, the learner gets a pause
-// with a short recap before moving on.
-export const CHECKPOINT = 10;
+// Lessons: each level is cut into short lessons of LESSON_SIZE questions,
+// like stops on a Duolingo path. Only one lesson is "current" at a time;
+// later ones stay locked until it is done. Lessons below a chosen start
+// level stay "open" (optional) rather than blocking.
+export const LESSON_SIZE = 5;
 
-export function checkpoint(progress, track) {
-  const ids = Object.keys(progress.solved);
-  const solvedInTrack = new Set(progress.attempts.filter(a => a.track === track && a.correct && ids.includes(a.qid)).map(a => a.qid));
-  const count = solvedInTrack.size;
-  if (!count || count % CHECKPOINT !== 0) return null;
-  // The attempts since the previous checkpoint.
-  const firstSolve = new Map();
-  for (const a of progress.attempts) if (a.track === track && a.correct && !firstSolve.has(a.qid)) firstSolve.set(a.qid, a.ts);
-  const times = [...firstSolve.values()].sort((a, b) => a - b);
-  const since = times.length > CHECKPOINT ? times[times.length - CHECKPOINT - 1] : 0;
-  return { count, ...summary(progress.attempts.filter(a => a.track === track && a.ts > since)) };
+export function lessons(questions, track) {
+  const out = [];
+  for (const level of [1, 2, 3, 4]) {
+    const qs = questions.filter(q => q.track === track && q.level === level).sort(byOrder);
+    for (let i = 0; i < qs.length; i += LESSON_SIZE) {
+      const n = i / LESSON_SIZE + 1;
+      out.push({ key: `${level}-${n}`, level, n, questions: qs.slice(i, i + LESSON_SIZE) });
+    }
+  }
+  return out;
 }
 
-// Every question in a section in path order, with its state for the map:
-// done, current (the next one to do) or locked.
-export function path(questions, progress, track) {
+export function lessonPath(questions, progress, track) {
   const max = unlockedLevel(questions, progress, track);
-  const next = nextQuestion(questions, progress, track);
-  return questions.filter(q => q.track === track).sort((a, b) => a.level - b.level || byOrder(a, b)).map(q => ({
-    q,
-    state: progress.solved[q.id] ? 'done' : (next && next.id === q.id && !progress.solved[next.id]) ? 'current' : q.level > max ? 'locked' : 'open',
-  }));
+  const start = progress.startLevel?.[track] || 1;
+  let current = false, number = 0;
+  return lessons(questions, track).map(l => {
+    const solved = l.questions.filter(q => progress.solved[q.id]).length;
+    let state;
+    if (solved === l.questions.length) state = 'done';
+    else if (l.level < start) state = 'open';
+    else if (!current && l.level <= max) { state = 'current'; current = true; }
+    else state = 'locked';
+    return { ...l, number: ++number, solved, state };
+  });
+}
+
+export function currentLesson(questions, progress, track) {
+  const path = lessonPath(questions, progress, track);
+  return path.find(l => l.state === 'current') || path.find(l => l.state === 'open') || null;
+}
+
+// Last 7 days for the streak row on the home screen.
+export function week(progress, today = new Date()) {
+  const days = correctDays(progress);
+  const out = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(today); d.setDate(d.getDate() - i);
+    out.push({ key: dayKey(d), label: 'SMTWTFS'[d.getDay()], done: days.has(dayKey(d)), today: i === 0 });
+  }
+  return out;
 }
 
 export function checkMcq(q, choiceLetter) {
